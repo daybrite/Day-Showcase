@@ -1,9 +1,5 @@
 # Rust build products
 /target
-# Not committed, matching every other Day app repo: the day dependency floats on `main`, and a
-# lock resolved against a local checkout (`day patch`) records paths meaningless on any other
-# machine.
-Cargo.lock
 
 # day build outputs: per-target cargo dirs, staged assets, jniLibs, screenshots, dist artifacts,
 # and the Xcode, Gradle and hvigor host projects Day generates (with what their tools write
@@ -11,7 +7,7 @@ Cargo.lock
 build/
 
 # Machine-local: `day patch --local <day-checkout>` writes this to build against a checkout
-# instead of the git dependency. CI has no such file and resolves git.
+# instead of the published dependencies. Release builds use the checked-in Cargo.lock.
 /.cargo/config.toml
 
 # SwiftPM build products of the app's own Swift package (docs/swiftui.md); `day build` compiles

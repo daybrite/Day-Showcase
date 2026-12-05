@@ -162,7 +162,7 @@ target; on the web, `day launch` passes it in the page address. Without the vari
 loads the pictures and the video from the network. `resource/assets/nasa/README.md` lists the
 source and credit of each file.
 
-To build against a local `day` checkout instead of the pinned git revision, let the CLI write and
+To build against a local `day` checkout instead of the published Day crates, let the CLI write and
 verify the patch table. [Developing Day and an app together](https://daybrite.dev/docs/local-development)
 covers the workflow of changing a `day` crate and its showcase demonstration in one sitting:
 
@@ -172,16 +172,14 @@ day patch --local /path/to/day
 
 ### CI and framework updates
 
-This app's CI uses `update-day-deps: true` in `daybrite/actions`. Preflight resolves the latest
-commit on the Day branch the app tracks, then pins every build in that run to that same commit.
-Local `day patch` overrides are gitignored and do not affect CI.
+Dependabot checks Cargo dependencies daily and groups lockfile updates into Day crates and
+other crates. CI tests each pull request and release tag with the checked-in `Cargo.lock`
+and the matching published Day CLI. The nightly build checks the newest compatible crates.
+A manual **ci** run with **day-main** enabled tests compatibility with Day's main branch.
 
-When changing the framework and Showcase together, publish the framework fix before starting
-Showcase CI. A run already in progress keeps its original Day revision, even if the framework
-branch advances while its builds are running. Check preflight's summary for the chosen revision
-and each build's **Track the day revision preflight resolved** step to confirm what was tested.
-To pick up a newer revision, start a new **ci** run from GitHub Actions, or choose **Re-run all
-jobs** on a completed run. **Re-run failed jobs** reuses the successful preflight's old revision.
+To refresh the release lock locally, run `cargo update` followed by `cargo metadata --locked`
+in a clean checkout without a `day patch` override. Review the lockfile changes alongside
+the test results before tagging a release.
 
 Hosted Windows runners have no audio output, so `dayscript/speech.yaml` exercises Speak/Stop
 without asserting successful playback on WinUI. On a Windows desktop with an installed voice

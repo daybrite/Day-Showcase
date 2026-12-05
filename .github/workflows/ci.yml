@@ -37,14 +37,9 @@ jobs:
     secrets: inherit
     with:
       targets: windows-winui, macos-appkit, linux-gtk, linux-qt, ios-uikit, android-material, harmony-arkui, web-dom
-      # Build against the tip of the day branch the app tracks, not the revision the committed
-      # lock pins: a sample app exists to prove the current framework still builds it, and a
-      # lock left at an older revision would silently stop testing day at all. The revision is
-      # resolved once per run, so every leg compiles the same one. Refresh the lock locally
-      # (`cargo update -p day`) when a new framework API lands, so a local build matches.
-      # Publish framework fixes before starting this workflow. To pick up a newer Day revision
-      # afterward, start a fresh run or re-run ALL jobs; failed-jobs-only reuses preflight's SHA.
-      day-deps: ${{ inputs.day-main && 'main' || 'auto' }}
+      # Test PRs and tags with the checked-in lock and matching Day CLI.
+      # Scheduled runs test the newest published crates. Manual runs can opt into Day main.
+      day-deps: app
       target-packages: |
         windows-winui: webview2-runtime
       scripts: dayscript/walkthrough.yaml dayscript/layout-reactive.yaml dayscript/list.yaml dayscript/speech.yaml dayscript/tree.yaml dayscript/network.yaml dayscript/async-data.yaml dayscript/sidebar-sections.yaml dayscript/map.yaml
