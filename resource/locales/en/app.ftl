@@ -1080,7 +1080,7 @@ cursors_native_none = This toolkit names no shapes beyond the shared set.
 
 # Permission reasons: what iOS and HarmonyOS show when the app asks (Day.toml [permissions]).
 permission_camera = Preview and take a photo on the Camera page.
-permission_location_when_in_use = Show your coordinates live on the Device & sensors page.
+permission_location_when_in_use = Show your coordinates and look up their place name on the Location page.
 permission_motion = Show live accelerometer, gyroscope and magnetometer traces on the Device & sensors page.
 permission_NSPhotoLibraryAddUsageDescription = Save a snapshot to your photo library when you choose Save Image.
 permission_NSBluetoothAlwaysUsageDescription = Show how Day asks for Bluetooth — the showcase never connects to a device.
@@ -1467,7 +1467,7 @@ detail_lottie = Vector animations, played, paused and scrubbed
 detail_map = Vector tiles on the canvas beside the platform's maps
 detail_web_view = A bundled site and the live web, with JavaScript both ways
 detail_menus = Menus, context menus, alerts, sheets and prompts
-detail_system = Battery, sensors, location, device facts and appearance
+detail_system = Battery, sensors, device facts and appearance
 detail_network = Requests, uploads, downloads, proxies and connectivity
 detail_notify = Local notifications and the app's badge
 detail_push = Remote notifications through a relay you can try

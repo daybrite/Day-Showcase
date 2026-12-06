@@ -1063,7 +1063,7 @@ cursors_native_none = 本工具包没有共享集之外的形状。
 
 # 权限说明：应用请求权限时 iOS 和 HarmonyOS 显示的文字。
 permission_camera = 在“相机”页面预览并拍照。
-permission_location_when_in_use = 在“设备与传感器”页面实时显示您的坐标。
+permission_location_when_in_use = 在“定位”页面显示您的坐标并查询对应的地点名称。
 permission_motion = 在“设备与传感器”页面实时显示加速度计、陀螺仪和磁力计曲线。
 permission_NSPhotoLibraryAddUsageDescription = 当你选择存储图像时，将拍摄的照片存入照片图库。
 permission_NSBluetoothAlwaysUsageDescription = 演示 Day 如何请求蓝牙权限——展示应用从不连接任何设备。
@@ -1441,7 +1441,7 @@ detail_lottie = 矢量动画，可播放、暂停和拖动进度
 detail_map = 画布上的矢量瓦片，与平台地图并列
 detail_web_view = 打包的站点与实时网页，JavaScript 双向调用
 detail_menus = 菜单、上下文菜单、警告框、面板与输入提示
-detail_system = 电池、传感器、定位、设备信息与外观
+detail_system = 电池、传感器、设备信息与外观
 detail_network = 请求、上传、下载、代理与连接状态
 detail_notify = 本地通知与应用角标
 detail_push = 通过可试用的中继服务发送远程通知

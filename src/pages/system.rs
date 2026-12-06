@@ -2,9 +2,9 @@ use day::prelude::*;
 
 use crate::widgets::battery_line;
 
-/// Device & sensors (docs/battery.md, docs/sensors.md, docs/location.md): what the window's
+/// Device & sensors (docs/battery.md, docs/sensors.md): what the window's
 /// environment reports, then every headless device-state part as a card: the motion sensors,
-/// the location fix, the device identity, and the battery drawing with its preview controls.
+/// the device identity, and the battery drawing with its preview controls.
 pub(crate) fn system_page() -> AnyPiece {
     crate::widgets::page_cards(
         crate::res::str::nav_system(),
@@ -35,7 +35,6 @@ pub(crate) fn system_page() -> AnyPiece {
                     day::id!(sensor_gyro),
                 )
                 .any(),
-                location_section().any(),
                 device_section().any(),
                 battery_section().any(),
             ],
@@ -662,169 +661,59 @@ fn strip_chart(
 /// A permission row: its live status, and a button that either asks or opens Settings.
 ///
 /// Raw motion sensors need no permission on iOS or Android (docs/sensors.md), so on most targets
-/// this reads `ungated / granted` and the button is hidden. The rows that really prompt are the
+/// this reports that no permission is required and the button is hidden. The rows that really prompt are the
 /// web on iOS Safari, and HarmonyOS with its declared `ohos.permission.ACCELEROMETER`.
-fn permission_row(
+pub(super) fn permission_row(
     title: day::LocalizedText,
     perm: day_part_permissions::Permission,
     id: day::ElementId,
 ) -> impl Piece + use<> {
     use day_part_permissions as perms;
-    let status = Signal::new(format!(
-        "{} / {}",
-        perms::gate(perm).label(),
-        perms::status(perm).label()
-    ));
-    let refresh = move || {
-        status.set(format!(
-            "{} / {}",
-            perms::gate(perm).label(),
-            perms::status(perm).label()
-        ))
-    };
-    // `can_prompt` decides which affordance to show: asking when the answer is already final would
-    // do nothing, and Settings is the only remedy then.
-    let can_prompt = perms::can_prompt(perm);
-    // Where the platform has no such gate at all, neither asking nor Settings can change anything,
-    // so offer no affordance rather than a button that does nothing.
-    let gated = perms::gate(perm) != perms::Gate::Absent;
-    let action_label = if can_prompt {
-        crate::res::str::perm_request()
-    } else {
-        crate::res::str::perm_open_settings()
-    };
+    let status = Signal::new(perms::status(perm));
+    let gate = perms::gate(perm);
+    let gated = gate == perms::Gate::Prompts;
     labeled(
         title,
         // Status text plus a Request/Settings button outgrew a phone-portrait row; the
         // button clipped at the panel's edge, so the pair stacks on a Compact window
         // (docs/size-classes.md).
         adaptive((
-            label(move || status.get()).id(id.clone()),
+            label(move || {
+                crate::res::str::permission_readout(crate::res::str::PermissionReadout {
+                    gate: gate.label(),
+                    status: status.get().label(),
+                })
+                .format()
+            })
+            .id(id.clone()),
             when(
                 move || gated,
                 move || {
-                    button(action_label.clone())
-                        .bordered()
-                        .action(move || {
-                            if can_prompt {
-                                // The completion runs on an unspecified thread; a Setter
-                                // crosses back.
-                                let set = status.setter();
-                                perms::request(perm, move |s| {
-                                    set.set(format!(
-                                        "{} / {}",
-                                        perms::gate(perm).label(),
-                                        s.label()
-                                    ))
-                                });
-                            } else {
-                                perms::open_settings(perm);
-                                refresh();
-                            }
-                        })
-                        .id(day::id!(permission_action, id.as_str()))
+                    button(move || {
+                        let _ = status.get();
+                        if perms::can_prompt(perm) {
+                            crate::res::str::perm_request().format()
+                        } else {
+                            crate::res::str::perm_open_settings().format()
+                        }
+                    })
+                    .bordered()
+                    .action(move || {
+                        if perms::can_prompt(perm) {
+                            // The completion runs on an unspecified thread; a Setter
+                            // crosses back.
+                            let set = status.setter();
+                            perms::request(perm, move |s| set.set(s));
+                        } else {
+                            perms::open_settings(perm);
+                            status.set(perms::status(perm));
+                        }
+                    })
+                    .id(day::id!(permission_action, id.as_str()))
                 },
             ),
         ))
         .spacing(Space::S),
-    )
-}
-
-/// Live location (docs/location.md): a permission row, a Start/Stop toggle, and the fix itself.
-///
-/// The subscription is held in the page's scope, so leaving the page stops the GPS rather than
-/// leaving it warm behind a closed screen.
-fn location_section() -> impl Piece {
-    use day_part_location::{Accuracy, LocationError};
-
-    let coords = Signal::new(if day_part_location::is_available() {
-        crate::res::str::location_waiting().format()
-    } else {
-        crate::res::str::location_unavailable().format()
-    });
-    let altitude = Signal::new(crate::res::str::location_unknown().format());
-    let accuracy = Signal::new(crate::res::str::location_unknown().format());
-    let running = Signal::new(false);
-    // `Rc<RefCell<…>>` because the handle is created in a button action and dropped in another,
-    // both on the UI thread, so no lock is needed.
-    let watch: std::rc::Rc<std::cell::RefCell<Option<day_part_location::Watch>>> =
-        std::rc::Rc::new(std::cell::RefCell::new(None));
-    let held = watch.clone();
-    Scope::current().on_cleanup(move || {
-        held.borrow_mut().take();
-    });
-
-    crate::gallery::panel(
-        crate::res::str::nav_location(),
-        (
-            permission_row(
-                crate::res::str::location_permission(),
-                day_part_permissions::Permission::Location,
-                day::id!(location_perm),
-            ),
-            labeled(
-                crate::res::str::nav_location(),
-                label(move || coords.get())
-                    .selectable()
-                    .id(day::id!(location_coords)),
-            ),
-            labeled(
-                crate::res::str::location_altitude(),
-                label(move || altitude.get())
-                    .selectable()
-                    .id(day::id!(location_altitude)),
-            ),
-            labeled(
-                crate::res::str::location_accuracy(),
-                label(move || accuracy.get())
-                    .selectable()
-                    .id(day::id!(location_accuracy)),
-            ),
-            button(move || {
-                if running.get() {
-                    crate::res::str::location_stop().format()
-                } else {
-                    crate::res::str::location_start().format()
-                }
-            })
-            .bordered()
-            .action(move || {
-                if running.get() {
-                    watch.borrow_mut().take();
-                    running.set(false);
-                    return;
-                }
-                let (set_coords, set_alt, set_acc) =
-                    (coords.setter(), altitude.setter(), accuracy.setter());
-                let handle = day_part_location::watch(Accuracy::Balanced, move |fix| match fix {
-                    Ok(f) => {
-                        set_coords.set(
-                            crate::res::str::location_coords(crate::res::str::LocationCoords {
-                                lat: format!("{:.5}", f.latitude),
-                                lon: format!("{:.5}", f.longitude),
-                            })
-                            .format(),
-                        );
-                        set_alt.set(f.altitude.map_or_else(
-                            || crate::res::str::location_unknown().format(),
-                            |a| format!("{a:.0} m"),
-                        ));
-                        set_acc.set(f.accuracy_m.map_or_else(
-                            || crate::res::str::location_unknown().format(),
-                            |a| format!("±{a:.0} m"),
-                        ));
-                    }
-                    // A denial is the interesting error: it is what the permission row above is for.
-                    Err(LocationError::PermissionDenied) => {
-                        set_coords.set(crate::res::str::location_permission().format())
-                    }
-                    Err(e) => set_coords.set(e.to_string()),
-                });
-                *watch.borrow_mut() = Some(handle);
-                running.set(true);
-            })
-            .id(day::id!(location_toggle)),
-        ),
     )
 }
 

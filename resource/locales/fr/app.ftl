@@ -1073,7 +1073,7 @@ cursors_native_none = Cette boîte à outils ne nomme aucune forme au-delà du j
 
 # Motifs des autorisations : le texte affiché par iOS et HarmonyOS quand l’app demande.
 permission_camera = Afficher l'aperçu et prendre une photo sur la page Appareil photo.
-permission_location_when_in_use = Afficher vos coordonnées en direct sur la page Appareil et capteurs.
+permission_location_when_in_use = Afficher vos coordonnées et rechercher le lieu correspondant sur la page Localisation.
 permission_motion = Afficher en direct les courbes de l'accéléromètre, du gyroscope et du magnétomètre sur la page Appareil et capteurs.
 permission_NSPhotoLibraryAddUsageDescription = Enregistrer un cliché dans votre photothèque lorsque vous choisissez d’enregistrer l’image.
 permission_NSBluetoothAlwaysUsageDescription = Montrer comment Day demande le Bluetooth — la vitrine ne se connecte jamais à un appareil.
@@ -1457,7 +1457,7 @@ detail_lottie = Des animations vectorielles à lire, mettre en pause et parcouri
 detail_map = Tuiles vectorielles sur le canevas, à côté des cartes de la plateforme
 detail_web_view = Un site embarqué et le web en direct, avec JavaScript dans les deux sens
 detail_menus = Menus, menus contextuels, alertes, feuilles et invites
-detail_system = Batterie, capteurs, localisation, infos sur l’appareil et apparence
+detail_system = Batterie, capteurs, informations sur l’appareil et apparence
 detail_network = Requêtes, envois, téléchargements, proxys et connectivité
 detail_notify = Notifications locales et pastille de l’application
 detail_push = Notifications distantes via un relais à essayer

@@ -2169,8 +2169,6 @@ flow:
   # is not on day's present() rail), so a tap would hang the run on the Simulator and the emulator.
   # apps/showcase/dayscript/permissions-request.yaml drives the real prompt, opt-in.
   - assert_visible: { id: sensors_perm }
-  - assert_visible: { id: location_perm }
-  - assert_visible: { id: location_coords }
   - assert_visible: { id: deviceinfo_model }
   - tap: { id: deviceinfo_refresh }
   - assert_visible: { id: deviceinfo_system }
@@ -2181,6 +2179,14 @@ flow:
   - set_value: { id: battery_level, value: 12 }
   - assert_text: { id: battery_level_value, text: "12%" }
   - set_value: { id: battery_level, value: 65 }
+
+  # Country estimation is available before requesting a position fix.
+  - navigate: { route: location }
+  - assert_route: { route: location }
+  - assert_visible: { id: country_estimates }
+  - assert_visible: { id: location_perm }
+  - assert_visible: { id: location_coords }
+  - assert_visible: { id: location_place }
 
   # One session through the selected provider; ordinary requests use a local HTTP server.
   - navigate: { route: network }

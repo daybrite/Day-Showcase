@@ -23,6 +23,7 @@ pub(crate) mod keyboard;
 pub(crate) mod layout;
 pub(crate) mod list;
 pub(crate) mod localization;
+pub(crate) mod location;
 pub(crate) mod lottie;
 pub(crate) mod map;
 pub(crate) mod media;
@@ -73,6 +74,7 @@ pub(crate) use keyboard::keyboard_page;
 pub(crate) use layout::layout_page;
 pub(crate) use list::list_page;
 pub(crate) use localization::localization_page;
+pub(crate) use location::location_page;
 #[cfg(not(all(feature = "gtk", target_os = "macos")))]
 pub(crate) use lottie::lottie_page;
 pub(crate) use map::map_page;
