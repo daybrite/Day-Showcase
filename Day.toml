@@ -47,7 +47,7 @@ biometrics = true
 # NSBluetoothAlwaysUsageDescription; the older NSBluetoothPeripheralUsageDescription is deprecated.
 # Its reason is the catalog's `permission_NSBluetoothAlwaysUsageDescription` message.
 [permissions.raw]
-ios = { NSBluetoothAlwaysUsageDescription = true }
+ios = { NSBluetoothAlwaysUsageDescription = true, NSPhotoLibraryAddUsageDescription = true }
 
 # Launcher shortcuts (docs/deep-links.md): long-press the app icon to jump straight to a page.
 # Labels are Fluent ids resolved per locale at build; routes are saved deep links.

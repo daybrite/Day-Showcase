@@ -145,6 +145,35 @@
           }
         }
       }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ اللقطة في مكتبة الصور عند اختيار حفظ الصورة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a snapshot to your photo library when you choose Save Image."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer un cliché dans votre photothèque lorsque vous choisissez d’enregistrer l’image."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你选择存储图像时，将拍摄的照片存入照片图库。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

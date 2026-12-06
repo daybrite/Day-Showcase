@@ -162,6 +162,15 @@ unwrap_used = "warn"
 # workspace does not list as a member.
 [workspace]
 
+[package.metadata.day.android]
+java = ["platform/android/java"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+day-platform-android = "0.*"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+url = "2"
+
 # --- SwiftUI embedding (docs/swiftui.md): the app's SwiftPM package ---
 # `day build` wires swiftui/ into the generated DayPieces module on each Apple leg (with its
 # transitive SwiftPM dependencies) and generates hosting glue for its public views; day-build

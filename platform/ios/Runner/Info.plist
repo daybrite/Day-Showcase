@@ -82,5 +82,7 @@
 	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Confirm it is you on the Security page.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save a snapshot to your photo library when you choose Save Image.</string>
 </dict>
 </plist>

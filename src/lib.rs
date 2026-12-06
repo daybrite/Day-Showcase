@@ -264,8 +264,8 @@ const SOURCE_REF: &str = env!("DAY_SHOWCASE_SOURCE_REF");
 impl Section {
     /// One line saying what the section's page shows, under its title in the page header.
     /// Kept exhaustive by the compiler, so a new section must say what it shows.
-    fn detail(self) -> fn() -> day::LocalizedText {
-        match self {
+    fn detail(self) -> Option<fn() -> day::LocalizedText> {
+        Some(match self {
             Section::Controls => crate::res::str::detail_controls,
             Section::Dates => crate::res::str::detail_dates,
             Section::Focus => crate::res::str::detail_focus,
@@ -316,9 +316,9 @@ impl Section {
             Section::Resources => crate::res::str::detail_resources,
             Section::Tweaks => crate::res::str::detail_tweaks,
             Section::CrashReporting => crate::res::str::detail_crash_reporting,
-            Section::About => crate::res::str::detail_about,
+            Section::About => return None,
             Section::Settings => crate::res::str::detail_settings,
-        }
+        })
     }
 
     /// The repo-relative source file whose page this section shows, the "Show Source" target.
@@ -481,6 +481,9 @@ pub(crate) fn prefs() -> day_piece_settings::Prefs {
         .unwrap_or_else(install_settings)
 }
 
+static SHOW_PAGE_DESCRIPTIONS: day_piece_settings::Pref<bool> =
+    day_piece_settings::Pref::new("showcase.show-page-descriptions", || false);
+
 /// Declare and install the settings surface: About, General, Catalog and Diagnostics
 /// (docs/settings.md). The groups are the route segments `settings/<id>`, the element ids
 /// `prefs-group-<id>`.
@@ -510,7 +513,17 @@ fn install_settings() -> day_piece_settings::Prefs {
         )
         // Appearance (`theme-picker`, where the toolkit honors an override) and Language
         // (`language-picker`), from Day's catalog.
-        .group(general_group(res::locales::ALL).icon(res::vectors::nav_settings))
+        .group(
+            general_group(res::locales::ALL)
+                .icon(res::vectors::nav_settings)
+                .row(
+                    rows::toggle(
+                        &SHOW_PAGE_DESCRIPTIONS,
+                        res::str::settings_show_page_descriptions(),
+                    )
+                    .id(day::id!(settings_show_page_descriptions)),
+                ),
+        )
         .group(
             Group::new("catalog", res::str::settings_catalog())
                 .icon(res::vectors::star)

@@ -15,8 +15,25 @@ flow:
   # The permission was granted out of band, so the viewfinder started at build. The emulator's
   # camera takes a moment to open.
   - pause: { secs: 5 }
-  - assert_text: { id: camera_state, text: "running" }
+  - assert_text: { id: camera_state, key: camera_ready }
   - screenshot: camera-running
   - tap: { id: camera_shoot }
   - wait_for: { id: camera_photo, timeout_secs: 20 }
+  - assert_visible: { id: camera_close }
+  - assert_visible: { id: camera_share, only_on: [ios-uikit, android-material] }
+  - assert_hidden: { id: camera_shoot }
+  - assert_hidden: { id: camera_view }
   - screenshot: camera-photo
+  - tap: { id: camera_close }
+  - wait_for: { id: camera_view }
+  - assert_hidden: { id: camera_photo }
+  - assert_hidden: { id: camera_close }
+  - assert_hidden: { id: camera_share, only_on: [ios-uikit, android-material] }
+  - wait_for: { id: camera_shoot }
+  - assert_text: { id: camera_state, key: camera_ready }
+  - tap: { id: camera_flip }
+  - assert_text: { id: camera_state, key: camera_ready }
+  - tap: { id: camera_shoot }
+  - wait_for: { id: camera_photo, timeout_secs: 20 }
+  - tap: { id: camera_close }
+  - wait_for: { id: camera_view }

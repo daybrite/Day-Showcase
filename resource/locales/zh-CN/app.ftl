@@ -525,6 +525,7 @@ resources_data_section = 内置数据
 
 # 设置（docs/settings.md）：目录与诊断两个分组，与 Day 的“通用”分组并列。
 # “关于”窗口的标签（版本、网站）和“通用”分组的标签来自 Day 自己的目录。
+settings_show_page_descriptions = 显示页面说明
 settings_catalog = 目录
 settings_catalog_subtitle = 已加星标的页面
 settings_starred_count = 已加星标的页面
@@ -1069,20 +1070,22 @@ cursors_native_none = 本工具包没有共享集之外的形状。
 permission_camera = 在“相机”页面预览并拍照。
 permission_location_when_in_use = 在“设备与传感器”页面实时显示您的坐标。
 permission_motion = 在“设备与传感器”页面实时显示加速度计、陀螺仪和磁力计曲线。
+permission_NSPhotoLibraryAddUsageDescription = 当你选择存储图像时，将拍摄的照片存入照片图库。
 permission_NSBluetoothAlwaysUsageDescription = 演示 Day 如何请求蓝牙权限——展示应用从不连接任何设备。
 
 # Camera (src/pages/camera.rs): the viewfinder, its permission, and the last photo.
 nav_camera = 相机
-camera_permission_section = 权限
 camera_permission_label = 相机访问
-camera_viewfinder_section = 取景器
 camera_take_photo = 拍照
-camera_flip = 翻转
-camera_state_label = 相机
-camera_last_photo_section = 最近的照片
-camera_photo_label = 照片
-camera_no_photo = 暂无
-camera_photo_size = { $width } × { $height } · { $name }
+camera_flip = 切换摄像头
+camera_share_photo = 分享照片
+camera_save_failed = 无法保存照片。
+camera_close_photo = 关闭照片
+camera_ready = 就绪
+camera_starting = 正在启动相机…
+camera_taking = 正在拍照…
+camera_unavailable = 相机不可用
+camera_failed = 无法拍摄或显示照片。
 
 list_activated = 上次激活的行：{ $row }（0 表示无）
 
@@ -1461,7 +1464,6 @@ detail_scripting = 驱动本应用并为其截图的脚本
 detail_resources = 打包的图片、矢量图标、字体与数据文件
 detail_tweaks = 针对各工具包的原生视图微调
 detail_crash_reporting = 捕获崩溃，并在下次启动时报告
-detail_about = Day 是什么，以及这个应用展示了什么
 detail_settings = 外观、语言与应用自身的偏好设置
 
 async_data_title = 异步数据

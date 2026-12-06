@@ -531,6 +531,7 @@ resources_data_section = Data assets
 
 # Settings (docs/settings.md): the Catalog and Diagnostics groups beside Day's General group.
 # The About's labels (Version, Website) and the General group's come from Day's own catalog.
+settings_show_page_descriptions = Show page descriptions
 settings_catalog = Catalog
 settings_catalog_subtitle = Starred pages
 settings_starred_count = Starred pages
@@ -1086,20 +1087,22 @@ cursors_native_none = This toolkit names no shapes beyond the shared set.
 permission_camera = Preview and take a photo on the Camera page.
 permission_location_when_in_use = Show your coordinates live on the Device & sensors page.
 permission_motion = Show live accelerometer, gyroscope and magnetometer traces on the Device & sensors page.
+permission_NSPhotoLibraryAddUsageDescription = Save a snapshot to your photo library when you choose Save Image.
 permission_NSBluetoothAlwaysUsageDescription = Show how Day asks for Bluetooth — the showcase never connects to a device.
 
 # Camera (src/pages/camera.rs): the viewfinder, its permission, and the last photo.
 nav_camera = Camera
-camera_permission_section = Permission
 camera_permission_label = Camera access
-camera_viewfinder_section = Viewfinder
 camera_take_photo = Take photo
-camera_flip = Flip
-camera_state_label = Camera
-camera_last_photo_section = Last photo
-camera_photo_label = Photo
-camera_no_photo = None yet
-camera_photo_size = { $width } × { $height } · { $name }
+camera_flip = Switch camera
+camera_share_photo = Share photo
+camera_save_failed = The photo couldn’t be saved.
+camera_close_photo = Close photo
+camera_ready = Ready
+camera_starting = Starting camera…
+camera_taking = Taking photo…
+camera_unavailable = Camera unavailable
+camera_failed = Couldn’t take or display the photo.
 
 list_activated = Last activated row: { $row } (0 = none)
 
@@ -1487,7 +1490,6 @@ detail_scripting = The scripts that drive and screenshot this app
 detail_resources = Bundled images, vector glyphs, fonts and data files
 detail_tweaks = Per-toolkit adjustments to the native views
 detail_crash_reporting = Crashes caught and reported on the next launch
-detail_about = What Day is, and what this app shows
 detail_settings = Appearance, language and the app's own preferences
 
 async_data_title = Async data

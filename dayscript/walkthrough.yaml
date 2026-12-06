@@ -865,6 +865,18 @@ flow:
       only_on: [uikit, material, arkui, dom]
       title: { en: "Menus & dialogs · settings", fr: "Menus et dialogues · réglages", ar: "القوائم والحوارات · الإعدادات", zh-CN: "菜单与对话框 · 设置" }
       source: src/lib.rs
+  - assert_visible: { id: settings_show_page_descriptions }
+  - toggle: { id: settings_show_page_descriptions, value: true, only_on: [uikit, material] }
+  - navigate: { route: controls, only_on: [uikit, material] }
+  - assert_text: { id: "page_description:controls_title", key: detail_controls, only_on: [uikit, material] }
+  - navigate: { route: stack, only_on: [uikit, material] }
+  - assert_text: { id: "page_description:stack_root", key: detail_stack, only_on: [uikit, material] }
+  - navigate: { route: settings/general, only_on: [uikit, material] }
+  - toggle: { id: settings_show_page_descriptions, value: false, only_on: [uikit, material] }
+  - navigate: { route: controls, only_on: [uikit, material] }
+  - assert_hidden: { id: "page_description:controls_title", only_on: [uikit, material] }
+  - navigate: { route: stack, only_on: [uikit, material] }
+  - assert_hidden: { id: "page_description:stack_root", only_on: [uikit, material] }
   # Diagnostics: the toolkit compiled into the binary, the OS and device, the app id, the live
   # locale and the latest lifecycle phase (docs/lifecycle.md), on their own group page. The
   # route selects the window's tab on a desktop and pushes the page on a phone. Close runs the
@@ -2378,14 +2390,13 @@ flow:
   # Camera (day-piece-camera): the viewfinder page, listed only where the piece renders (the
   # phones and HarmonyOS). Status only: the Allow button raises an OS permission dialog that
   # dayscript cannot dismiss, so it is never tapped here (dayscript/camera-capture.yaml drives the
-  # capture after the permission is granted out of band). The state reads `idle` while the
-  # permission is undecided, `unavailable` on the iOS Simulator once it is held (no capture
-  # device), and `running` on the Android emulator's virtual camera.
+  # capture after permission is granted). The live controls are present before the first shot.
   - navigate: { route: camera, only_on: [ios-uikit, android-material, harmony-arkui] }
   - assert_route: { route: camera, only_on: [ios-uikit, android-material, harmony-arkui] }
-  - assert_visible: { id: camera_perm, only_on: [ios-uikit, android-material, harmony-arkui] }
+  - assert_hidden: { id: camera_share, only_on: [ios-uikit, android-material] }
+  - assert_visible: { id: camera_shoot, only_on: [ios-uikit, android-material, harmony-arkui] }
   - assert_visible: { id: camera_state, only_on: [ios-uikit, android-material, harmony-arkui] }
-  - assert_text: { id: camera_photo_size, key: camera_no_photo, only_on: [ios-uikit, android-material, harmony-arkui] }
+  - assert_hidden: { id: camera_close, only_on: [ios-uikit, android-material, harmony-arkui] }
   - screenshot:
       name: camera
       only_on: [ios-uikit, android-material, harmony-arkui]

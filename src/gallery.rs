@@ -26,7 +26,7 @@ use crate::palette;
 #[derive(Clone)]
 pub(crate) struct PageInfo {
     /// One line saying what the page shows.
-    pub(crate) detail: fn() -> day::LocalizedText,
+    pub(crate) detail: Option<fn() -> day::LocalizedText>,
     /// The destination's glyph.
     pub(crate) icon: day::VectorName,
     /// The title of the group the destination belongs to.
@@ -160,36 +160,51 @@ fn capsule_label(text: impl Piece, tone: Option<Tone>) -> impl Piece {
         .corner_radius(Corner::CAPSULE)
 }
 
-/// The header every page opens on. Where the navigation already titles the page in its own bar
-/// (the phones, the Windows navigation view) it is the one line of detail; elsewhere it is the
-/// tile, the title over the detail, and the group.
+/// The navigation bar supplies the title on phones. Other layouts also show the title,
+/// icon and group here. The General preference controls the description in both layouts.
 pub(crate) fn page_header(title: day::LocalizedText, title_id: ElementId) -> AnyPiece {
     let info = current_page();
-    let native_title = capability(Cap::NavHeader) == Support::Native;
-    match (info, native_title) {
-        (Some(info), true) => label((info.detail)())
-            .font(Font::Subheadline)
-            .secondary()
-            .grow(Dimension::Width)
-            .any(),
-        (Some(info), false) => row((
-            icon_tile(info.icon, info.tint, 44.0),
-            column((
-                label(title).font(Font::Title2).bold().id(title_id),
-                label((info.detail)()).font(Font::Subheadline).secondary(),
-            ))
-            .spacing(2.0)
-            .align(HAlign::Leading)
-            .grow(Dimension::Width),
-            badge((info.group)(), None),
-        ))
-        .spacing(Space::M)
-        .align(VAlign::Center)
-        .grow(Dimension::Width)
-        .any(),
-        (None, true) => crate::widgets::nothing().any(),
-        (None, false) => label(title).font(Font::Title).id(title_id).any(),
+    let description = info
+        .as_ref()
+        .and_then(|page| page.detail)
+        .map(|text| page_description(text, title_id.clone()));
+    if capability(Cap::NavHeader) == Support::Native {
+        return description.any();
     }
+    let Some(info) = info else {
+        return label(title).font(Font::Title).id(title_id).any();
+    };
+    row((
+        icon_tile(info.icon, info.tint, 44.0),
+        column((
+            label(title).font(Font::Title2).bold().id(title_id),
+            description,
+        ))
+        .spacing(2.0)
+        .align(HAlign::Leading)
+        .grow(Dimension::Width),
+        badge((info.group)(), None),
+    ))
+    .spacing(Space::M)
+    .align(VAlign::Center)
+    .grow(Dimension::Width)
+    .any()
+}
+
+pub(crate) fn page_description(
+    text: fn() -> day::LocalizedText,
+    title_id: ElementId,
+) -> impl Piece {
+    when(
+        || crate::SHOW_PAGE_DESCRIPTIONS.get(),
+        move || {
+            label(text())
+                .font(Font::Subheadline)
+                .secondary()
+                .id(day::id!(page_description, title_id.as_str()))
+                .grow(Dimension::Width)
+        },
+    )
 }
 
 /// A card of a gallery page: a glyph, a title and a subtitle over a demo.

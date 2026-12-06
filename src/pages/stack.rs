@@ -77,11 +77,10 @@ pub(crate) fn stack_page() -> AnyPiece {
     let back = crate::scene();
     // The root page, composed as the gallery's card pages are: the motif beside what the page
     // is, then a card for each thing a stack does.
+    let root_id = day::id!(stack_root);
     let intro = row((
-        stack_glyph(),
-        label(crate::res::str::detail_stack())
-            .id(day::id!(stack_root))
-            .grow(Dimension::Width),
+        stack_glyph().id(root_id.clone()),
+        crate::gallery::page_description(crate::res::str::detail_stack, root_id),
     ))
     .spacing(Space::M)
     .align(VAlign::Center)

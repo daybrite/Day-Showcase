@@ -537,6 +537,7 @@ resources_data_section = بيانات مضمّنة
 
 # الإعدادات (docs/settings.md): مجموعتا الفهرس والتشخيص بجانب مجموعة «عام» من Day.
 # تسميات نافذة «حول» (الإصدار، الموقع) ومجموعة «عام» تأتي من فهرس Day نفسه.
+settings_show_page_descriptions = إظهار أوصاف الصفحات
 settings_catalog = الفهرس
 settings_catalog_subtitle = الصفحات المفضّلة
 settings_starred_count = الصفحات المفضّلة
@@ -1096,20 +1097,22 @@ cursors_native_none = لا تسمّي مجموعة الأدوات هذه أشك�
 permission_camera = معاينة الكاميرا والتقاط صورة في صفحة الكاميرا.
 permission_location_when_in_use = عرض إحداثياتك مباشرةً في صفحة الجهاز والمستشعرات.
 permission_motion = عرض قراءات مقياس التسارع والجيروسكوب والمغناطيسية مباشرةً في صفحة الجهاز والمستشعرات.
+permission_NSPhotoLibraryAddUsageDescription = حفظ اللقطة في مكتبة الصور عند اختيار حفظ الصورة.
 permission_NSBluetoothAlwaysUsageDescription = عرض كيفية طلب Day لبلوتوث — لا يتصل العرض التوضيحي بأي جهاز أبدًا.
 
 # Camera (src/pages/camera.rs): the viewfinder, its permission, and the last photo.
 nav_camera = الكاميرا
-camera_permission_section = الإذن
 camera_permission_label = الوصول إلى الكاميرا
-camera_viewfinder_section = المعاينة
 camera_take_photo = التقاط صورة
 camera_flip = تبديل الكاميرا
-camera_state_label = الكاميرا
-camera_last_photo_section = آخر صورة
-camera_photo_label = الصورة
-camera_no_photo = لا شيء بعد
-camera_photo_size = { $width } × { $height } · { $name }
+camera_share_photo = مشاركة الصورة
+camera_save_failed = تعذّر حفظ الصورة.
+camera_close_photo = إغلاق الصورة
+camera_ready = جاهزة
+camera_starting = جارٍ تشغيل الكاميرا…
+camera_taking = جارٍ التقاط الصورة…
+camera_unavailable = الكاميرا غير متاحة
+camera_failed = تعذّر التقاط الصورة أو عرضها.
 
 list_activated = آخر صف تم تفعيله: { $row } (0 = لا يوجد)
 
@@ -1498,7 +1501,6 @@ detail_scripting = النصوص البرمجية التي تشغّل هذا ال
 detail_resources = صور مضمَّنة ومحارف متجهية وخطوط وملفات بيانات
 detail_tweaks = تعديلات على العروض الأصلية خاصة بكل مجموعة أدوات
 detail_crash_reporting = أعطال تُلتقط ويُبلَّغ عنها عند التشغيل التالي
-detail_about = ما هو Day، وما يعرضه هذا التطبيق
 detail_settings = المظهر واللغة وتفضيلات التطبيق
 
 async_data_title = بيانات غير متزامنة

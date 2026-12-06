@@ -530,6 +530,7 @@ resources_data_section = Données embarquées
 
 # Réglages (docs/settings.md) : les groupes Catalogue et Diagnostic à côté du groupe Général de Day.
 # Les libellés de la fenêtre À propos (Version, Site web) et du groupe Général viennent du catalogue de Day.
+settings_show_page_descriptions = Afficher les descriptions des pages
 settings_catalog = Catalogue
 settings_catalog_subtitle = Pages favorites
 settings_starred_count = Pages favorites
@@ -1079,20 +1080,22 @@ cursors_native_none = Cette boîte à outils ne nomme aucune forme au-delà du j
 permission_camera = Afficher l'aperçu et prendre une photo sur la page Appareil photo.
 permission_location_when_in_use = Afficher vos coordonnées en direct sur la page Appareil et capteurs.
 permission_motion = Afficher en direct les courbes de l'accéléromètre, du gyroscope et du magnétomètre sur la page Appareil et capteurs.
+permission_NSPhotoLibraryAddUsageDescription = Enregistrer un cliché dans votre photothèque lorsque vous choisissez d’enregistrer l’image.
 permission_NSBluetoothAlwaysUsageDescription = Montrer comment Day demande le Bluetooth — la vitrine ne se connecte jamais à un appareil.
 
 # Camera (src/pages/camera.rs): the viewfinder, its permission, and the last photo.
 nav_camera = Appareil photo
-camera_permission_section = Autorisation
 camera_permission_label = Accès à l'appareil photo
-camera_viewfinder_section = Viseur
 camera_take_photo = Prendre une photo
-camera_flip = Retourner
-camera_state_label = Appareil photo
-camera_last_photo_section = Dernière photo
-camera_photo_label = Photo
-camera_no_photo = Aucune pour l'instant
-camera_photo_size = { $width } × { $height } · { $name }
+camera_flip = Changer de caméra
+camera_share_photo = Partager la photo
+camera_save_failed = Impossible d’enregistrer la photo.
+camera_close_photo = Fermer la photo
+camera_ready = Prêt
+camera_starting = Démarrage de la caméra…
+camera_taking = Prise de la photo…
+camera_unavailable = Caméra indisponible
+camera_failed = Impossible de prendre ou d’afficher la photo.
 
 list_activated = Dernière ligne activée : { $row } (0 = aucune)
 
@@ -1477,7 +1480,6 @@ detail_scripting = Les scripts qui pilotent cette application et en font des cap
 detail_resources = Images embarquées, glyphes vectoriels, polices et fichiers de données
 detail_tweaks = Ajustements des vues natives, propres à chaque boîte à outils
 detail_crash_reporting = Plantages capturés et signalés au lancement suivant
-detail_about = Ce qu’est Day, et ce que montre cette application
 detail_settings = Apparence, langue et préférences de l’application
 
 async_data_title = Données asynchrones

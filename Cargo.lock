@@ -1194,6 +1194,7 @@ dependencies = [
  "day-piece-swiftui",
  "day-piece-text-editor",
  "day-piece-webview",
+ "day-platform-android",
  "day-toolkit-appkit",
  "day-toolkit-uikit",
  "day-tweak-button-bezel",
@@ -1201,6 +1202,7 @@ dependencies = [
  "day-tweak-tree-style",
  "serde",
  "serde_json",
+ "url",
 ]
 
 [[package]]
