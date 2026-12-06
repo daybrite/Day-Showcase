@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       day-main:
-        description: Build against day's main branch instead of the newest release
+        description: Test Day main on a manual branch run
         type: boolean
         default: false
   schedule:
@@ -37,9 +37,10 @@ jobs:
     secrets: inherit
     with:
       targets: windows-winui, macos-appkit, linux-gtk, linux-qt, ios-uikit, android-material, harmony-arkui, web-dom
-      # Test PRs and tags with the checked-in lock and matching Day CLI.
-      # Scheduled runs test the newest published crates. Manual runs can opt into Day main.
-      day-deps: app
+      # Test tandem framework and showcase changes as soon as they land on main.
+      # The app convention handles release locks, scheduled updates and manual branch runs.
+      day-deps: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'main' || 'app' }}
+      preflight-checks: fmt test
       target-packages: |
         windows-winui: webview2-runtime
       scripts: dayscript/walkthrough.yaml dayscript/layout-reactive.yaml dayscript/list.yaml dayscript/speech.yaml dayscript/tree.yaml dayscript/network.yaml dayscript/async-data.yaml dayscript/sidebar-sections.yaml dayscript/map.yaml

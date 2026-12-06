@@ -183,10 +183,12 @@ day patch --local /path/to/day
 
 ### CI and framework updates
 
-Dependabot checks Cargo dependencies daily and groups lockfile updates into Day crates and
-other crates. CI tests each pull request and release tag with the checked-in `Cargo.lock`
-and the matching published Day CLI. The nightly build checks the newest compatible crates.
-A manual **ci** run with **day-main** enabled tests compatibility with Day's main branch.
+Pushes to Showcase's `main` branch test against Day's `main` so framework APIs and their
+demos can land together. CI resolves the Day commit once per run and uses its CLI.
+Pull requests (including Dependabot's daily grouped updates), version tags and release
+events use the checked-in crates.io lock and its matching published CLI. The nightly build
+tests the newest compatible published Day crates. Manual branch runs use the checked-in
+lock by default and can select Day's main branch with **day-main**.
 
 To refresh the release lock locally, run `cargo update` followed by `cargo metadata --locked`
 in a clean checkout without a `day patch` override. Review the lockfile changes alongside
