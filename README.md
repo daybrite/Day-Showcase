@@ -112,6 +112,17 @@ every target, in both themes and all four locales. `dayscript/layout-reactive.ya
 checks resizing, translation controls, and reset on the Layout page. The captures form the
 [gallery](https://daybrite.dev/gallery/Day-Showcase/) on daybrite.dev.
 
+To test independent Android windows, install Showcase in English on an Android test device
+and connect it with USB debugging enabled. With `adb` and `javac` on `PATH`, use the
+serial from `adb devices` and the path to an Android SDK with a platform and build tools installed.
+
+```sh
+python3 scripts/test-android-window-navigation.py --device "$ANDROID_SERIAL" --sdk "$ANDROID_HOME"
+```
+
+The test opens a second window from Showcase's toolbar, switches between the two Android
+tasks, and checks that a link to the primary window preserves the second window's history.
+
 | Windows · XAML | Linux · GTK | Linux · Qt |
 |:---:|:---:|:---:|
 | <kbd><img src="https://showcase.daybrite.dev/gallery/windows-winui/light/list.png" width="300" alt="List on Windows"></kbd> | <kbd><img src="https://showcase.daybrite.dev/gallery/linux-gtk/light/list.png" width="300" alt="List on GTK"></kbd> | <kbd><img src="https://showcase.daybrite.dev/gallery/linux-qt/light/list.png" width="300" alt="List on Qt"></kbd> |

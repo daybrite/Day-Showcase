@@ -28,3 +28,15 @@ flow:
   - tap: { id: system_back_press }
   - navigate: { route: stack }
   - assert_text: { id: system_back_page_status, key: system_back_status, args: { remaining: 0, handled: 3 } }
+  # Dismissing a fullscreen cover must return to the same nested Material page.
+  # The next system Back belongs to that stack and must remove exactly one detail.
+  - tap: { id: stack_push, only_on: [material] }
+  - tap: { id: stack_deeper, only_on: [material] }
+  - assert_route: { route: stack/1/2, only_on: [material] }
+  - navigate: { route: cover, only_on: [material] }
+  - wait_for: { id: cover_dismiss, only_on: [material] }
+  - tap: { id: cover_dismiss, only_on: [material] }
+  - wait_for: { id: stack_detail, only_on: [material] }
+  - assert_route: { route: stack/1/2, only_on: [material] }
+  - nav_back: { native: true, only_on: [material] }
+  - assert_route: { route: stack/1, only_on: [material] }
