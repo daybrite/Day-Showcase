@@ -44,8 +44,8 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Preview and take a photo on the Camera page.</string>
 	<key>NSLocationUsageDescription</key>
-	<string>Show your coordinates live on the Device &amp; sensors page.</string>
+	<string>Show your coordinates and look up their place name on the Location page.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Show your coordinates live on the Device &amp; sensors page.</string>
+	<string>Show your coordinates and look up their place name on the Location page.</string>
 </dict>
 </plist>

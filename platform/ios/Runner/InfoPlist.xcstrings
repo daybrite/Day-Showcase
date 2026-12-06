@@ -94,25 +94,25 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عرض إحداثياتك مباشرةً في صفحة الجهاز والمستشعرات."
+            "value": "عرض إحداثياتك والبحث عن اسم المكان في صفحة الموقع."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show your coordinates live on the Device & sensors page."
+            "value": "Show your coordinates and look up their place name on the Location page."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher vos coordonnées en direct sur la page Appareil et capteurs."
+            "value": "Afficher vos coordonnées et rechercher le lieu correspondant sur la page Localisation."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在“设备与传感器”页面实时显示您的坐标。"
+            "value": "在“定位”页面显示您的坐标并查询对应的地点名称。"
           }
         }
       }

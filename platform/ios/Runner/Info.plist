@@ -44,7 +44,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Preview and take a photo on the Camera page.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Show your coordinates live on the Device &amp; sensors page.</string>
+	<string>Show your coordinates and look up their place name on the Location page.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Show live accelerometer, gyroscope and magnetometer traces on the Device &amp; sensors page.</string>
 	<key>UIApplicationSceneManifest</key>
