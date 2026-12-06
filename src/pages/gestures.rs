@@ -289,9 +289,8 @@ fn transform_card() -> AnyPiece {
         .grow(Dimension::Width);
 
     card(
-        crate::res::vectors::nav_gestures,
         crate::res::str::gestures_transform_title(),
-        crate::res::str::gestures_transform_subtitle(),
+        None,
         column((
             zstack((backdrop, shown, surface))
                 .corner_radius(12.0)
@@ -521,9 +520,8 @@ fn pointer_card() -> AnyPiece {
     // the drag (docs/gestures.md "Touches").
     let fingers = day::gesture_support(GestureKind::Touches) == Support::Native;
     card(
-        crate::res::vectors::nav_cursor,
         crate::res::str::gestures_pointer_title(),
-        crate::res::str::gestures_pointer_subtitle(),
+        None,
         column((
             zstack((backdrop, hint, surface))
                 .corner_radius(12.0)
@@ -676,9 +674,8 @@ fn press_card() -> AnyPiece {
         .then(|| note(crate::res::str::gestures_press_derived_note()));
 
     card(
-        crate::res::vectors::nav_controls,
         crate::res::str::gestures_press_title(),
-        crate::res::str::gestures_press_subtitle(),
+        None,
         column((
             pad,
             row((
@@ -790,9 +787,8 @@ fn swipe_card() -> AnyPiece {
         .grow(Dimension::Width);
 
     card(
-        crate::res::vectors::nav_feeds,
         crate::res::str::gestures_swipe_title(),
-        crate::res::str::gestures_swipe_subtitle(),
+        None,
         column((
             surface,
             row((
@@ -922,7 +918,6 @@ fn hit_card() -> AnyPiece {
         crate::res::str::gestures_slop_unsupported(whole(HIT_DOT))
     };
     card(
-        crate::res::vectors::record_dot,
         crate::res::str::gestures_hit_title(),
         crate::res::str::gestures_hit_subtitle(),
         column((

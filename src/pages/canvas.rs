@@ -161,16 +161,6 @@ fn grouped(value: i64) -> String {
 // Shared parts
 // ---------------------------------------------------------------------------
 
-/// A fact about a drawing with the mechanism behind it underneath.
-fn fact(name: day::LocalizedText, note: day::LocalizedText) -> impl Piece {
-    column((
-        label(name).font(Font::Footnote),
-        label(note).font(Font::Caption).secondary(),
-    ))
-    .spacing(1.0)
-    .align(HAlign::Leading)
-}
-
 /// The body of a card: its pieces in a leading-aligned column.
 fn body(pieces: impl PieceSeq) -> impl Piece {
     column(pieces).spacing(Space::M).align(HAlign::Leading)
@@ -310,7 +300,6 @@ fn dial_card() -> AnyPiece {
         }
     };
     card(
-        crate::res::vectors::nav_benchmark,
         crate::res::str::canvas_dial_title(),
         crate::res::str::canvas_dial_subtitle(),
         body((
@@ -567,34 +556,14 @@ fn clock_card() -> AnyPiece {
             .in_scope();
     }
     card(
-        crate::res::vectors::nav_dates,
         crate::res::str::canvas_clock_title(),
         crate::res::str::canvas_clock_subtitle(),
-        row((
-            canvas(move |draw, size| draw_clock(draw, size, seconds.get()))
-                .frame(CLOCK_SIDE, CLOCK_SIDE)
-                .a11y(|a| a.label(crate::res::str::canvas_clock_title()))
-                .id(day::id!(canvas_clock)),
-            column((
-                fact(
-                    crate::res::str::canvas_clock_ticks(),
-                    crate::res::str::canvas_clock_ticks_note(),
-                ),
-                fact(
-                    crate::res::str::canvas_clock_hands(),
-                    crate::res::str::canvas_clock_hands_note(),
-                ),
-                fact(
-                    crate::res::str::canvas_clock_second(),
-                    crate::res::str::canvas_clock_second_note(),
-                ),
-            ))
-            .spacing(Space::S)
-            .align(HAlign::Leading)
+        canvas(move |draw, size| draw_clock(draw, size, seconds.get()))
+            .frame(CLOCK_SIDE, CLOCK_SIDE)
+            .a11y(|a| a.label(crate::res::str::canvas_clock_title()))
+            .id(day::id!(canvas_clock))
+            .aligned(Alignment::Center)
             .grow(Dimension::Width),
-        ))
-        .spacing(16.0)
-        .align(VAlign::Center),
     )
     .id(day::id!(canvas_card_clock))
     .build()
@@ -661,9 +630,8 @@ const GLYPH_TILE: f64 = 60.0;
 /// smooth commands included.
 fn svg_card() -> AnyPiece {
     card(
-        crate::res::vectors::star,
         crate::res::str::canvas_svg_title(),
-        crate::res::str::canvas_svg_subtitle(),
+        None,
         row((
             glyph(
                 crate::res::str::canvas_svg_heart(),
@@ -780,7 +748,6 @@ fn compositing_card() -> AnyPiece {
             .grow(Dimension::Width)
     };
     card(
-        crate::res::vectors::nav_images,
         crate::res::str::canvas_compositing_title(),
         crate::res::str::canvas_compositing_subtitle(),
         body((
@@ -803,10 +770,7 @@ fn compositing_card() -> AnyPiece {
             ))
             .align(VAlign::Top)
             .grow(Dimension::Width),
-            gallery::caption(
-                crate::res::str::canvas_compositing_blend(),
-                crate::res::str::canvas_compositing_blend_code(),
-            ),
+            gallery::note(crate::res::str::canvas_compositing_blend()),
             canvas(draw_blends)
                 .height(BLEND_HEIGHT)
                 .grow(Dimension::Width)
@@ -1015,9 +979,8 @@ fn sketch_card() -> AnyPiece {
         (count, points)
     };
     card(
-        crate::res::vectors::nav_gestures,
         crate::res::str::canvas_sketch_title(),
-        crate::res::str::canvas_sketch_subtitle(),
+        None,
         body((
             canvas(move |draw, size| {
                 let letters = if sample.get() {
@@ -1144,7 +1107,6 @@ fn text_card() -> AnyPiece {
     let listed = !day::font_families().is_empty();
     const H: f64 = 168.0;
     card(
-        crate::res::vectors::nav_text,
         crate::res::str::canvas_text_title(),
         crate::res::str::canvas_text_subtitle(),
         body((
@@ -1324,7 +1286,6 @@ fn anchors_card() -> AnyPiece {
     const H: f64 = 232.0;
     const SAMPLE: &str = "Agy";
     card(
-        crate::res::vectors::nav_textfields,
         crate::res::str::canvas_anchors_title(),
         crate::res::str::canvas_anchors_subtitle(),
         canvas(|d, size| {
@@ -1435,9 +1396,8 @@ fn interaction_card() -> AnyPiece {
     let trail = Signal::new(Vec::<Point>::new());
     let dragging = Signal::new(false);
     card(
-        crate::res::vectors::nav_cursor,
         crate::res::str::canvas_interaction_title(),
-        crate::res::str::canvas_interaction_subtitle(),
+        None,
         body((
             canvas(move |d, size| {
                 let muted = Color::rgba(0.5, 0.5, 0.55, 0.7);
@@ -1544,9 +1504,8 @@ fn image_card() -> AnyPiece {
     let readout = Signal::new(crate::res::str::canvas_image_loading().format());
     decode_logo(shown, Some(readout));
     card(
-        crate::res::vectors::nav_resources,
         crate::res::str::canvas_image_title(),
-        crate::res::str::canvas_image_subtitle(),
+        None,
         body((
             canvas(move |d, size| {
                 let Some(bitmap) = shown.get() else { return };

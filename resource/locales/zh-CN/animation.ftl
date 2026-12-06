@@ -6,7 +6,6 @@
 
 # Easing curves: one curve of each Easing variant, named after the variant.
 animation_easing_title = 缓动曲线
-animation_easing_subtitle = 同一时钟下的每种 Easing
 animation_easing_play = 运行
 animation_curve_linear = 线性
 animation_curve_bezier = 贝塞尔
@@ -20,7 +19,6 @@ animation_curve_bounce = 弹跳
 
 # Platform animator: the playground. Its controls' labels are the anim_* keys in app.ftl.
 animation_play_title = 平台动画器
-animation_play_subtitle = 一次 with_animation 驱动六个属性
 
 # Animated values: a planet that glides between four sets of figures.
 animation_tween_title = Animated 数值
@@ -53,7 +51,6 @@ animation_springs_ratio = ζ { $ratio }
 
 # Choreography: bars moved by composed steps.
 animation_compose_title = 编排
-animation_compose_subtitle = 帧时钟上的组合步骤
 animation_compose_sequence = 序列
 animation_compose_parallel = 并行
 animation_compose_stagger = 交错
@@ -73,7 +70,6 @@ animation_header_untracked = 未报告偏移
 
 # Reflow: keyed tiles whose layout changes run inside with_animation.
 animation_layout_title = 重排
-animation_layout_subtitle = with_animation 中的布局变化
 animation_layout_tiles = 方块
 animation_layout_size = 大小
 animation_layout_small = 小

@@ -18,7 +18,6 @@ use day::prelude::*;
 
 use crate::gallery::{self, Tone, card, card_page};
 use crate::res::str as text;
-use crate::res::vectors;
 
 // ---------------------------------------------------------------------------
 // Stages and tiles
@@ -312,7 +311,6 @@ fn surface_card() -> AnyPiece {
     );
 
     card(
-        vectors::nav_styles,
         text::styles_surface_title(),
         text::styles_surface_subtitle(),
         column((
@@ -458,7 +456,6 @@ fn corners_card() -> AnyPiece {
     });
 
     card(
-        vectors::grid_sizing,
         text::styles_corners_title(),
         text::styles_corners_subtitle(),
         column((
@@ -589,7 +586,6 @@ fn borders_card() -> AnyPiece {
     });
 
     card(
-        vectors::nav_grid,
         text::styles_borders_title(),
         text::styles_borders_subtitle(),
         tiles(vec![
@@ -666,7 +662,6 @@ fn gradients_card() -> AnyPiece {
     ));
 
     card(
-        vectors::nav_canvas,
         text::styles_gradients_title(),
         text::styles_gradients_subtitle(),
         tiles(vec![
@@ -792,7 +787,6 @@ fn shadows_card() -> AnyPiece {
     });
 
     card(
-        vectors::nav_images,
         text::styles_shadows_title(),
         text::styles_shadows_subtitle(),
         tiles(vec![
@@ -927,7 +921,6 @@ fn layers_card() -> AnyPiece {
     .any();
 
     card(
-        vectors::nav_stack,
         text::styles_layers_title(),
         text::styles_layers_subtitle(),
         column((
@@ -1076,7 +1069,6 @@ fn transforms_card() -> AnyPiece {
     });
 
     card(
-        vectors::nav_physics,
         text::styles_transforms_title(),
         text::styles_transforms_subtitle(),
         column((
@@ -1202,7 +1194,6 @@ fn numerals_card() -> AnyPiece {
     }
 
     card(
-        vectors::nav_text,
         text::styles_numerals_title(),
         text::styles_numerals_subtitle(),
         column(rows).spacing(6.0).align(HAlign::Leading),
@@ -1239,7 +1230,6 @@ fn direction_card() -> AnyPiece {
         text::styles_rtl_subtitle_ltr()
     };
     card(
-        vectors::nav_localization,
         text::styles_rtl_title(),
         subtitle,
         column((

@@ -6,7 +6,6 @@
 
 # Easing curves: one curve of each Easing variant, named after the variant.
 animation_easing_title = Courbes d’accélération
-animation_easing_subtitle = Chaque variante d’Easing sur une même horloge
 animation_easing_play = Lancer
 animation_curve_linear = Linéaire
 animation_curve_bezier = Bézier
@@ -20,7 +19,6 @@ animation_curve_bounce = Rebond
 
 # Platform animator: the playground. Its controls' labels are the anim_* keys in app.ftl.
 animation_play_title = Animateur de la plateforme
-animation_play_subtitle = Six propriétés dans un seul with_animation
 
 # Animated values: a planet that glides between four sets of figures.
 animation_tween_title = Valeurs Animated
@@ -53,7 +51,6 @@ animation_springs_ratio = ζ { $ratio }
 
 # Choreography: bars moved by composed steps.
 animation_compose_title = Chorégraphie
-animation_compose_subtitle = Étapes composées sur l’horloge d’images
 animation_compose_sequence = Séquence
 animation_compose_parallel = Parallèle
 animation_compose_stagger = Cascade
@@ -73,7 +70,6 @@ animation_header_untracked = Décalage non signalé
 
 # Reflow: keyed tiles whose layout changes run inside with_animation.
 animation_layout_title = Réagencement
-animation_layout_subtitle = Changements de disposition dans with_animation
 animation_layout_tiles = Tuiles
 animation_layout_size = Taille
 animation_layout_small = Petite

@@ -6,7 +6,6 @@
 
 # Drag, pinch and rotate: a picture that follows three gestures at once.
 gestures_transform_title = 拖动、捏合与旋转
-gestures_transform_subtitle = 三种手势写入同一个变换
 gestures_transform_stage_label = 舞台上有一张可拖动、捏合和旋转的土星图片
 gestures_transform_offset = 偏移
 gestures_transform_scale = 缩放
@@ -17,7 +16,6 @@ gestures_reset = 重置
 
 # Pointer: what on_drag, on_touches, on_tap_at and on_hover report, drawn and in figures.
 gestures_pointer_title = 指针
-gestures_pointer_subtitle = on_drag、on_touches、on_tap_at 和 on_hover 的报告
 gestures_pointer_stage_label = 绘制指针报告的舞台
 gestures_pointer_hint_touch = 触摸、拖动，然后松开
 gestures_pointer_hint_pointer = 悬停、点击，或拖动后松开
@@ -37,7 +35,6 @@ gestures_pointer_one_contact = 此平台每次只报告一个触点。
 
 # Tap, double tap and hold: Day's press gestures on one pad.
 gestures_press_title = 点按、双击与长按
-gestures_press_subtitle = on_tap、on_double_tap、on_long_press 和 on_pressed
 gestures_press_pad_label = 统计点按和长按的触摸区
 gestures_press_pad_touch = 点按、连点两次，或按住直到圆环闭合。
 gestures_press_pad_pointer = 点击、双击，或按住直到圆环闭合。
@@ -48,7 +45,6 @@ gestures_press_derived_note = 这里 Day 从拖动事件推导按压，按住时
 
 # Swipe: a row that drags along one axis inside the page's vertical scroll.
 gestures_swipe_title = 轻扫
-gestures_swipe_subtitle = 垂直滚动中的 on_drag_along
 gestures_swipe_row_title = 轻扫这一行
 gestures_swipe_row_touch = 向侧面轻扫。上下移动仍会滚动页面。
 gestures_swipe_row_pointer = 向侧面拖动后松开。

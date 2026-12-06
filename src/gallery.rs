@@ -3,16 +3,13 @@
 
 //! The gallery kit: what gives every page of the showcase one composed look.
 //!
-//! A page opens on a header (the destination's glyph on a tinted tile, its title, one line saying
-//! what the page shows, and its group), then lays its demos out as cards: a glyph, a title and
-//! a subtitle over the demo itself, dealt into as many columns as the window has room for. The
-//! surfaces are the platform's own (`.card()`), the controls are Day's native ones, and the only
-//! drawn parts are the specimens a demo exists to show, on a canvas or as shapes.
+//! Pages share a title, an optional description, and responsive groups of demos.
+//! Each card keeps its controls beside its heading and gives the specimen the full width.
 //!
 //! The kit also carries what those drawings share: the tones a demo colors data with, a dotted
 //! stage, hatching, dashes, and a color taken from a ramp.
 
-use std::cell::RefCell;
+use std::cell::Cell;
 
 use day::prelude::*;
 
@@ -22,37 +19,16 @@ use crate::palette;
 // The page being built
 // ---------------------------------------------------------------------------
 
-/// What a page's header shows, taken from its row of the destination table.
-#[derive(Clone)]
-pub(crate) struct PageInfo {
-    /// One line saying what the page shows.
-    pub(crate) detail: Option<fn() -> day::LocalizedText>,
-    /// The destination's glyph.
-    pub(crate) icon: day::VectorName,
-    /// The title of the group the destination belongs to.
-    pub(crate) group: fn() -> day::LocalizedText,
-    /// The group's color.
-    pub(crate) tint: Color,
-}
-
 thread_local! {
-    /// The destination whose page is being built. A page is built synchronously by one call of
-    /// its function, so the table sets this around that call and the page's heading reads it,
-    /// which is how every page gets its header without naming its own destination.
-    static CURRENT: RefCell<Option<PageInfo>> = const { RefCell::new(None) };
+    static CURRENT: Cell<Option<crate::Section>> = const { Cell::new(None) };
 }
 
-/// Builds a page with `info` as the destination its heading describes.
-pub(crate) fn with_page<R>(info: PageInfo, build: impl FnOnce() -> R) -> R {
-    let before = CURRENT.replace(Some(info));
+/// Provides the destination whose optional description the page heading displays.
+pub(crate) fn with_page<R>(section: crate::Section, build: impl FnOnce() -> R) -> R {
+    let before = CURRENT.replace(Some(section));
     let built = build();
-    CURRENT.replace(before);
+    CURRENT.set(before);
     built
-}
-
-/// The destination whose page is being built, if the page is built for one.
-pub(crate) fn current_page() -> Option<PageInfo> {
-    CURRENT.with_borrow(Clone::clone)
 }
 
 // ---------------------------------------------------------------------------
@@ -114,21 +90,7 @@ pub(crate) const INSET: Ink = Ink::adaptive(
 // Parts
 // ---------------------------------------------------------------------------
 
-/// A glyph on a tinted, rounded tile: the mark of a page or a card.
-pub(crate) fn icon_tile(icon: day::VectorName, tint: Color, size: f64) -> impl Piece {
-    zstack((
-        rounded_rectangle(Corner::Fraction(0.3)).fill(tint.with_alpha(0.16)),
-        vector(icon).tint(tint).frame(size * 0.5, size * 0.5),
-    ))
-    .frame(size, size)
-}
-
-/// A small capsule naming a state or a category, in a tone or neutral.
-pub(crate) fn badge<M>(text: impl IntoText<M>, tone: Option<Tone>) -> impl Piece {
-    capsule_label(badge_text(text, tone), tone)
-}
-
-/// A [`badge`] a script can read: `id` goes on the text itself, so an assertion on it sees the
+/// A status badge a script can read: `id` goes on the text itself, so an assertion on it sees the
 /// words and not the capsule drawn around them.
 pub(crate) fn badge_with_id<M>(
     id: ElementId,
@@ -160,33 +122,21 @@ fn capsule_label(text: impl Piece, tone: Option<Tone>) -> impl Piece {
         .corner_radius(Corner::CAPSULE)
 }
 
-/// The navigation bar supplies the title on phones. Other layouts also show the title,
-/// icon and group here. The General preference controls the description in both layouts.
+/// The navigation bar supplies its own title on phones. Descriptions are opt-in everywhere.
 pub(crate) fn page_header(title: day::LocalizedText, title_id: ElementId) -> AnyPiece {
-    let info = current_page();
-    let description = info
-        .as_ref()
-        .and_then(|page| page.detail)
+    let description = CURRENT
+        .get()
+        .and_then(|section| section.detail())
         .map(|text| page_description(text, title_id.clone()));
     if capability(Cap::NavHeader) == Support::Native {
         return description.any();
     }
-    let Some(info) = info else {
-        return label(title).font(Font::Title).id(title_id).any();
-    };
-    row((
-        icon_tile(info.icon, info.tint, 44.0),
-        column((
-            label(title).font(Font::Title2).bold().id(title_id),
-            description,
-        ))
-        .spacing(2.0)
-        .align(HAlign::Leading)
-        .grow(Dimension::Width),
-        badge((info.group)(), None),
+    column((
+        label(title).font(Font::Title2).bold().id(title_id),
+        description,
     ))
-    .spacing(Space::M)
-    .align(VAlign::Center)
+    .spacing(2.0)
+    .align(HAlign::Leading)
     .grow(Dimension::Width)
     .any()
 }
@@ -207,11 +157,10 @@ pub(crate) fn page_description(
     )
 }
 
-/// A card of a gallery page: a glyph, a title and a subtitle over a demo.
+/// A card of a gallery page: a title and an optional subtitle over a demo.
 pub(crate) struct Card {
-    icon: day::VectorName,
     title: day::LocalizedText,
-    subtitle: day::LocalizedText,
+    subtitle: Option<day::LocalizedText>,
     trailing: Option<AnyPiece>,
     body: AnyPiece,
     id: Option<ElementId>,
@@ -219,15 +168,13 @@ pub(crate) struct Card {
 
 /// A card titled `title`, saying `subtitle`, around `body`.
 pub(crate) fn card(
-    icon: day::VectorName,
     title: day::LocalizedText,
-    subtitle: day::LocalizedText,
+    subtitle: impl Into<Option<day::LocalizedText>>,
     body: impl Piece,
 ) -> Card {
     Card {
-        icon,
         title,
-        subtitle,
+        subtitle: subtitle.into(),
         trailing: None,
         body: body.any(),
         id: None,
@@ -249,16 +196,16 @@ impl Card {
 
     /// The finished card.
     pub(crate) fn build(self) -> AnyPiece {
-        let tint = current_page().map_or(palette::SKY, |page| page.tint);
         let titles = column((
             label(self.title).font(Font::Headline),
-            label(self.subtitle).font(Font::Footnote).secondary(),
+            self.subtitle
+                .map(|text| label(text).font(Font::Footnote).secondary()),
         ))
         .spacing(1.0)
         .align(HAlign::Leading)
         .grow(Dimension::Width);
         // An absent trailing control is an absent piece: `Option<P>` mounts nothing for `None`.
-        let header = row((icon_tile(self.icon, tint, 36.0), titles, self.trailing))
+        let header = row((titles, self.trailing))
             .spacing(Space::M)
             .align(VAlign::Center)
             .grow(Dimension::Width);
@@ -301,7 +248,7 @@ pub(crate) fn card_page(
 }
 
 /// A card with a title alone over its content: a group of controls that needs a name and no
-/// explanation, as a settings group has. The title sits in the page's tint.
+/// explanation, as a settings group has.
 pub(crate) fn group(title: day::LocalizedText, body: impl Piece) -> AnyPiece {
     column((
         label(title).font(Font::Headline),

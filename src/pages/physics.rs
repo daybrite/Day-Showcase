@@ -1380,7 +1380,6 @@ pub(crate) fn physics_page() -> AnyPiece {
         Spring,
     }
     let pane = Signal::new(Pane::Marbles);
-    let info = crate::gallery::current_page();
     // Centered over the pane, as a title for it (the Benchmark page's picker does the same).
     let tabs = column((picker(
         pane,
@@ -1398,18 +1397,9 @@ pub(crate) fn physics_page() -> AnyPiece {
         tabs,
         switch(
             move || pane.get(),
-            move |pane| {
-                let pane = *pane;
-                let build = || match pane {
-                    Pane::Marbles => marbles_pane(),
-                    Pane::Spring => super::physics_spring::spring_pane(),
-                };
-                // The switch rebuilds outside the table's call, so the destination is set
-                // again for anything in the pane that takes its tint.
-                match info.clone() {
-                    Some(info) => crate::gallery::with_page(info, build),
-                    None => build(),
-                }
+            move |pane| match pane {
+                Pane::Marbles => marbles_pane(),
+                Pane::Spring => super::physics_spring::spring_pane(),
             },
         )
         .grow(Dimension::Both),

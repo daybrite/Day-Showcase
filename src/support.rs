@@ -36,11 +36,6 @@ pub(crate) fn keychain() -> Support {
     day_part_keychain::support()
 }
 
-/// The biometric prompt: the part knows whether this platform has one (docs/biometrics.md).
-pub(crate) fn biometrics() -> Support {
-    day_part_biometrics::support()
-}
-
 /// Passkeys: the platform authenticator API, where the part has an arm for it.
 pub(crate) fn passkeys() -> Support {
     day_part_auth::passkeys::support()

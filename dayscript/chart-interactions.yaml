@@ -2,6 +2,8 @@ name: showcase-chart-interactions
 description: Exercise the shared declarative chart gallery inside Day Showcase.
 flow:
   - navigate: { route: charts }
+  # The seeded series ends at 45 k counts/s. The headline must use the same units as the plot.
+  - assert_text: { id: charts_flux_latest, key: fmt_number, args: { n: 45 } }
   - wait_for: { id: charts_gallery_picker }
   - scroll_to: { id: charts_gallery_picker }
   - select: { id: charts_gallery_picker, index: 14 }

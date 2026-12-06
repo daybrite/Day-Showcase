@@ -277,7 +277,6 @@ fn modes_card() -> AnyPiece {
         tile(frame(92.0, shot(bitmap, mode).grow(Dimension::Both)), name)
     };
     card(
-        vectors::grid_sizing,
         strings::images_modes_title(),
         strings::images_modes_subtitle(),
         column((
@@ -341,7 +340,6 @@ fn crops_card() -> AnyPiece {
             .corners(Corners::TOP_RIGHT | Corners::BOTTOM_LEFT),
     );
     card(
-        vectors::nav_styles,
         strings::images_corners_title(),
         strings::images_corners_subtitle(),
         tiles(vec![
@@ -392,7 +390,6 @@ fn tint_card() -> AnyPiece {
         glyph_tile(glyph().tint(tone.color()), gallery::INSET, name)
     };
     card(
-        vectors::nav_resources,
         strings::images_assets_title(),
         strings::images_assets_subtitle(),
         tiles(vec![
@@ -569,7 +566,6 @@ fn sprite_card() -> AnyPiece {
     });
 
     card(
-        vectors::nav_animation,
         strings::images_frames_title(),
         strings::images_frames_subtitle(),
         column((
@@ -698,7 +694,6 @@ fn fade_card() -> AnyPiece {
         .collect();
     let seconds = |ms: u32| strings::images_fade_seconds(f64::from(ms) / 1000.0);
     card(
-        vectors::nav_images,
         strings::images_fade_title(),
         strings::images_fade_subtitle(),
         column((
@@ -781,7 +776,6 @@ fn resample_card() -> AnyPiece {
         frame(96.0, shot(bitmap, Mode::Fill).grow(Dimension::Both))
     };
     card(
-        vectors::nav_canvas,
         strings::images_blur_title(),
         strings::images_blur_subtitle(),
         column((
@@ -864,7 +858,6 @@ fn download_card() -> AnyPiece {
     let none = || strings::images_none().format();
 
     card(
-        vectors::nav_network,
         strings::images_fetch_title(),
         strings::images_fetch_subtitle(),
         column((

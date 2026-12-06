@@ -103,8 +103,6 @@ pub(crate) fn nothing() -> impl Piece {
 /// page's own content instead (`assert_route` proves the destination). Elsewhere (the desktops,
 /// where nothing else names the destination) it renders the `Font::Title` title.
 pub(crate) fn heading(title: LocalizedText, title_id: ElementId) -> impl Piece {
-    // The gallery header (the destination's glyph, its title, one line of detail and its group)
-    // when the page is built for a destination, which every page of the sidebar is.
     crate::gallery::page_header(title, title_id)
 }
 
@@ -255,6 +253,16 @@ pub(crate) fn danger() -> Color {
 // ---------------------------------------------------------------------------
 // "Not supported here" banners (docs/coverage-matrix.md)
 // ---------------------------------------------------------------------------
+
+/// The device-specific explanation replaces the generic banner where a demo knows more.
+/// Attach the ID to the label so accessibility and scripts can read the actual message.
+pub(crate) fn support_message(id: ElementId, text: LocalizedText) -> impl Piece {
+    label(text)
+        .font(Font::Footnote)
+        .secondary()
+        .id(id)
+        .grow(Dimension::Width)
+}
 
 /// A banner marking a demo the current target cannot run.
 ///

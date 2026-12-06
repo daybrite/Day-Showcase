@@ -6,7 +6,6 @@
 
 # Easing curves: one curve of each Easing variant, named after the variant.
 animation_easing_title = منحنيات التوقيت
-animation_easing_subtitle = كل أنواع Easing على ساعة واحدة
 animation_easing_play = تشغيل
 animation_curve_linear = خطّي
 animation_curve_bezier = بيزييه
@@ -20,7 +19,6 @@ animation_curve_bounce = ارتداد
 
 # Platform animator: the playground. Its controls' labels are the anim_* keys in app.ftl.
 animation_play_title = محرّك المنصّة
-animation_play_subtitle = ست خصائص في with_animation واحدة
 
 # Animated values: a planet that glides between four sets of figures.
 animation_tween_title = قيم Animated
@@ -53,7 +51,6 @@ animation_springs_ratio = ζ { $ratio }
 
 # Choreography: bars moved by composed steps.
 animation_compose_title = تصميم الحركة
-animation_compose_subtitle = خطوات مركّبة على ساعة الإطارات
 animation_compose_sequence = تسلسل
 animation_compose_parallel = تزامن
 animation_compose_stagger = تعاقب
@@ -73,7 +70,6 @@ animation_header_untracked = لا يُبلَّغ عن الإزاحة
 
 # Reflow: keyed tiles whose layout changes run inside with_animation.
 animation_layout_title = إعادة الترتيب
-animation_layout_subtitle = تغييرات التخطيط داخل with_animation
 animation_layout_tiles = البلاطات
 animation_layout_size = الحجم
 animation_layout_small = صغير

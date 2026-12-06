@@ -6,7 +6,6 @@
 
 # Drag, pinch and rotate: a picture that follows three gestures at once.
 gestures_transform_title = Glisser, pincer et pivoter
-gestures_transform_subtitle = Trois gestes écrits dans une seule transformation
 gestures_transform_stage_label = Scène avec une image de Saturne à faire glisser, pincer et pivoter
 gestures_transform_offset = Décalage
 gestures_transform_scale = Échelle
@@ -17,7 +16,6 @@ gestures_reset = Réinitialiser
 
 # Pointer: what on_drag, on_touches, on_tap_at and on_hover report, drawn and in figures.
 gestures_pointer_title = Pointeur
-gestures_pointer_subtitle = Ce que rapportent on_drag, on_touches, on_tap_at et on_hover
 gestures_pointer_stage_label = Scène qui dessine les rapports du pointeur
 gestures_pointer_hint_touch = Touchez, faites glisser et relâchez
 gestures_pointer_hint_pointer = Survolez, cliquez, ou faites glisser et relâchez
@@ -37,7 +35,6 @@ gestures_pointer_one_contact = Cette plateforme rapporte un contact à la fois.
 
 # Tap, double tap and hold: Day's press gestures on one pad.
 gestures_press_title = Toucher, double toucher et appui long
-gestures_press_subtitle = on_tap, on_double_tap, on_long_press et on_pressed
 gestures_press_pad_label = Zone qui compte les touchers et les appuis longs
 gestures_press_pad_touch = Touchez, touchez deux fois, ou maintenez jusqu’à ce que l’anneau se ferme.
 gestures_press_pad_pointer = Cliquez, cliquez deux fois, ou maintenez jusqu’à ce que l’anneau se ferme.
@@ -48,7 +45,6 @@ gestures_press_derived_note = Ici, Day déduit l’appui des glissements : bouge
 
 # Swipe: a row that drags along one axis inside the page's vertical scroll.
 gestures_swipe_title = Balayage
-gestures_swipe_subtitle = on_drag_along dans un défilement vertical
 gestures_swipe_row_title = Balayez cette ligne
 gestures_swipe_row_touch = Balayez sur le côté. Vers le haut ou le bas, la page défile.
 gestures_swipe_row_pointer = Faites glisser sur le côté et relâchez.

@@ -188,7 +188,6 @@ fn tour_card() -> AnyPiece {
     .align(HAlign::Leading)
     .grow(Dimension::Width);
     gallery::card(
-        crate::res::vectors::nav_pager.clone(),
         strings::pager_tour_title(),
         strings::pager_tour_subtitle(),
         body,

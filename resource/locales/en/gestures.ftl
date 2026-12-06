@@ -6,7 +6,6 @@
 
 # Drag, pinch and rotate: a picture that follows three gestures at once.
 gestures_transform_title = Drag, pinch and rotate
-gestures_transform_subtitle = Three gestures written into one transform
 gestures_transform_stage_label = Stage with a picture of Saturn to drag, pinch and rotate
 gestures_transform_offset = Offset
 gestures_transform_scale = Scale
@@ -17,7 +16,6 @@ gestures_reset = Reset
 
 # Pointer: what on_drag, on_touches, on_tap_at and on_hover report, drawn and in figures.
 gestures_pointer_title = Pointer
-gestures_pointer_subtitle = What on_drag, on_touches, on_tap_at and on_hover report
 gestures_pointer_stage_label = Stage that draws pointer reports
 gestures_pointer_hint_touch = Touch, drag and let go
 gestures_pointer_hint_pointer = Hover, click, or drag and let go
@@ -37,7 +35,6 @@ gestures_pointer_one_contact = This platform reports one contact at a time.
 
 # Tap, double tap and hold: Day's press gestures on one pad.
 gestures_press_title = Tap, double tap and hold
-gestures_press_subtitle = on_tap, on_double_tap, on_long_press and on_pressed
 gestures_press_pad_label = Pad that counts taps and holds
 gestures_press_pad_touch = Tap, tap twice, or hold until the ring closes.
 gestures_press_pad_pointer = Click, click twice, or hold until the ring closes.
@@ -48,7 +45,6 @@ gestures_press_derived_note = Day derives the press from drag events here, so mo
 
 # Swipe: a row that drags along one axis inside the page's vertical scroll.
 gestures_swipe_title = Swipe
-gestures_swipe_subtitle = on_drag_along inside a vertical scroll
 gestures_swipe_row_title = Swipe this row
 gestures_swipe_row_touch = Swipe sideways. Up and down still scrolls the page.
 gestures_swipe_row_pointer = Drag sideways and let go.

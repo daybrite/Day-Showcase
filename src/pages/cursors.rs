@@ -72,24 +72,20 @@ pub(crate) fn cursors_page() -> AnyPiece {
     .any()
 }
 
-/// What this toolkit answers for `Cap::Cursor`, as a banner and as a row a script can read.
+/// Explain what happens when a pointer moves over a sample on this platform.
 fn support_section() -> impl Piece {
     let support = capability(Cap::Cursor);
     let text = match support {
-        Support::Native => crate::res::str::cursors_native(),
+        Support::Native => crate::res::str::cursors_hint(),
         Support::Emulated => crate::res::str::cursors_emulated(),
-        Support::Unsupported => crate::res::str::cursors_unsupported(),
+        Support::Unsupported => crate::res::str::cursor_shapes_unavailable(),
     };
     crate::gallery::panel(
         crate::res::str::cursors_support_title(),
-        (
-            crate::widgets::support_banner(support),
-            label(crate::res::str::cursors_hint()).font(Font::Footnote),
-            labeled(
-                crate::res::str::cursors_support_label(),
-                label(text).id(day::id!(cursors_support)),
-            ),
-        ),
+        (crate::widgets::support_message(
+            day::id!(cursors_support),
+            text,
+        ),),
     )
 }
 

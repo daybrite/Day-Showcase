@@ -561,7 +561,6 @@ fn player_card(deck: Deck) -> AnyPiece {
     };
 
     gallery::card(
-        crate::res::vectors::nav_media,
         tr::media_player_section(),
         tr::media_clip(),
         column((

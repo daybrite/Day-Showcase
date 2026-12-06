@@ -73,6 +73,7 @@ impl Seeded {
 
 /// A large figure with its unit and a toned note, on one baseline.
 fn figure<M1, M2>(
+    id: ElementId,
     value: impl IntoText<M1>,
     unit: day::LocalizedText,
     note: impl IntoText<M2>,
@@ -83,7 +84,8 @@ fn figure<M1, M2>(
             .font(Font::Title)
             .weight(FontWeight::Semibold)
             .tabular()
-            .single_line(),
+            .single_line()
+            .id(id),
         label(unit).font(Font::Body).secondary().single_line(),
         label(note)
             .font(Font::Callout)
@@ -110,15 +112,15 @@ fn key(entries: impl PieceSeq) -> impl Piece {
 // 1. Guide star flux: an area, its average, and a hatched window
 // ---------------------------------------------------------------------------
 
-/// The minutes, counted back from now, that the cloud took to cross the guide star.
-const CLOUD: (f64, f64) = (-6.5, -3.5);
+/// The elapsed sample minutes that the cloud took to cross the guide star.
+const CLOUD: (f64, f64) = (8.5, 11.5);
 
-/// Fifteen minutes of guide star flux, a sample a minute from then to now: a slow drift
+/// Fifteen minutes of guide star flux, one sample per minute: a slow drift
 /// plus noise from `rand`, halved while the cloud passes.
 fn flux_data(mut rand: impl FnMut() -> f64) -> Vec<f64> {
     (0..16)
         .map(|sample| {
-            let minute = f64::from(sample) - 15.0;
+            let minute = f64::from(sample);
             let drift = 60.0 + 16.0 * (f64::from(sample) / 2.6).sin();
             let veil = if (CLOUD.0..=CLOUD.1).contains(&minute) {
                 0.5
@@ -156,7 +158,7 @@ fn flux_card() -> AnyPiece {
         let (accent, warn) = (Tone::Accent.color(), Tone::Warn.color());
         let samples = data.get();
         let (_, average) = flux_figures(&samples);
-        let minute = |index: usize| value("Minute", index as f64 - 15.0);
+        let minute = |index: usize| value("Minute", index as f64);
         let mut marks = vec![
             ch::band_x(value("Minute", CLOUD.0), value("Minute", CLOUD.1))
                 .foreground(warn)
@@ -207,8 +209,7 @@ fn flux_card() -> AnyPiece {
     .y_tick_count(3)
     .x_tick_count(4)
     .x_format(|at| match at {
-        Datum::Number(minute) if *minute >= -0.5 => crate::res::str::charts_flux_now().format(),
-        Datum::Number(minute) => crate::res::str::charts_flux_ago(-*minute as i64).format(),
+        Datum::Number(minute) => crate::res::str::charts_flux_elapsed(*minute as i64).format(),
         _ => String::new(),
     })
     .entrance(Entrance::Sweep)
@@ -216,14 +217,14 @@ fn flux_card() -> AnyPiece {
     .replay(replay)
     .interact(Inspect::new(inspected));
     card(
-        crate::res::vectors::nav_charts,
         crate::res::str::charts_flux_title(),
         crate::res::str::charts_flux_subtitle(),
         body((
             figure(
+                day::id!(charts_flux_latest),
                 move || {
                     let (last, _) = figures();
-                    day::format_decimal(last as f64 * 1.3, 1)
+                    crate::res::str::fmt_number(last as f64).format()
                 },
                 crate::res::str::charts_flux_unit(),
                 move || {
@@ -388,7 +389,6 @@ fn spectra_card() -> AnyPiece {
             }),
     );
     card(
-        crate::res::vectors::star,
         crate::res::str::charts_spectra_title(),
         crate::res::str::charts_spectra_subtitle(),
         body((
@@ -535,11 +535,11 @@ fn nights_card() -> AnyPiece {
         ..Guides::NONE
     }));
     card(
-        crate::res::vectors::nav_dates,
         crate::res::str::charts_nights_title(),
         crate::res::str::charts_nights_subtitle(),
         body((
             figure(
+                day::id!(charts_usable_nights),
                 day::format_decimal(share, 0),
                 crate::res::str::charts_nights_unit(),
                 crate::res::str::charts_nights_closed(CLOSED.len() as i64),
@@ -653,7 +653,6 @@ fn mirror_card() -> AnyPiece {
     .replay(replay)
     .animation(AnimSpec::ease_out(900));
     card(
-        crate::res::vectors::nav_tweaks,
         crate::res::str::charts_mirror_title(),
         crate::res::str::charts_mirror_subtitle(),
         body((
@@ -695,7 +694,6 @@ const EXAMPLE_HEIGHT: f64 = 780.0;
 fn examples_card() -> AnyPiece {
     let open = OPEN.with(|s| *s);
     card(
-        crate::res::vectors::nav_grid,
         crate::res::str::charts_examples_title(),
         crate::res::str::charts_examples_subtitle(),
         gallery(open).height(EXAMPLE_HEIGHT).grow(Dimension::Width),

@@ -1289,13 +1289,7 @@ fn window_body(primary: bool) -> impl Piece {
                     .into_iter()
                     .find(|d| d.section == sec)
                     .map(|d| {
-                        let info = gallery::PageInfo {
-                            detail: sec.detail(),
-                            icon: d.icon,
-                            group: d.group.title(),
-                            tint: d.group.tint(),
-                        };
-                        gallery::with_page(info, d.page)
+                        gallery::with_page(sec, d.page)
                             .toolbar(move || pages::toolbars::page_commands(sec))
                             .any()
                     })

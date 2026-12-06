@@ -297,7 +297,6 @@ fn probe_card() -> AnyPiece {
     };
 
     card(
-        crate::res::vectors::nav_canvas,
         crate::res::str::keyboard_probe_title(),
         worded(
             crate::res::str::keyboard_probe_subtitle_touch,
@@ -530,7 +529,6 @@ fn keys_card() -> AnyPiece {
     };
 
     card(
-        crate::res::vectors::nav_keyboard,
         crate::res::str::keyboard_keys_title(),
         worded(
             crate::res::str::keyboard_keys_subtitle_touch,
@@ -727,7 +725,6 @@ fn planets_card() -> AnyPiece {
         .collect();
 
     card(
-        crate::res::vectors::nav_focus,
         crate::res::str::keyboard_planets_title(),
         worded(
             crate::res::str::keyboard_planets_subtitle_touch,
@@ -940,7 +937,6 @@ fn suggest_card() -> AnyPiece {
         .collect();
 
     card(
-        crate::res::vectors::nav_textfields,
         crate::res::str::keyboard_suggest_title(),
         crate::res::str::keyboard_suggest_subtitle(),
         column((

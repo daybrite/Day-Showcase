@@ -1,5 +1,5 @@
 use day::prelude::*;
-use day_part_biometrics::Prompt;
+use day_part_biometrics::{Availability, Biometry, Prompt};
 use day_part_keychain::{Protection, Secret};
 
 /// Security (docs/keychain.md, docs/biometrics.md): the two parts that keep something from the
@@ -17,15 +17,6 @@ pub(crate) fn security_page() -> AnyPiece {
         .any(),
     )
     .any()
-}
-
-/// The three-way support label every section here shows: what the part promises for this target.
-fn support_text(support: Support) -> LocalizedText {
-    match support {
-        Support::Native => crate::res::str::speech_native(),
-        Support::Emulated => crate::res::str::speech_emulated(),
-        Support::Unsupported => crate::res::str::speech_unsupported(),
-    }
 }
 
 /// Every key this app stored, with its level, as one line.
@@ -53,7 +44,11 @@ fn keychain_section() -> impl Piece {
     let protection = Signal::new(Protection::WhenUnlocked);
     let result = Signal::new(crate::res::str::keychain_idle().format());
     let entries = Signal::new(entries_text());
-    let support = crate::support::keychain();
+    let storage = match crate::support::keychain() {
+        Support::Native => crate::res::str::keychain_native(),
+        Support::Emulated => crate::res::str::keychain_partial(),
+        Support::Unsupported => crate::res::str::keychain_unavailable(),
+    };
     let refresh = move || entries.set(entries_text());
     // Empty means the placeholder's key, which is what the field shows.
     let key_of = move || {
@@ -68,11 +63,7 @@ fn keychain_section() -> impl Piece {
     crate::gallery::panel(
         crate::res::str::keychain_title(),
         (
-            crate::widgets::support_banner(support),
-            labeled(
-                crate::res::str::keychain_support_label(),
-                label(support_text(support)).id(day::id!(keychain_support)),
-            ),
+            crate::widgets::support_message(day::id!(keychain_support), storage),
             // A full line rather than a labeled row: the store's name is long enough to wrap in a
             // phone-width value column.
             label(format!(
@@ -209,26 +200,35 @@ fn biometrics_section() -> impl Piece {
     let reason = Signal::new(String::new());
     let credential = Signal::new(true);
     let result = Signal::new(crate::res::str::biometrics_idle().format());
-    let support = crate::support::biometrics();
+    let availability = match day_part_biometrics::availability() {
+        Availability::Available => crate::res::str::biometric_ready(),
+        Availability::NotEnrolled => crate::res::str::biometric_not_enrolled(),
+        Availability::NoHardware | Availability::Unsupported => {
+            crate::res::str::biometric_unavailable()
+        }
+        Availability::PasscodeNotSet => crate::res::str::biometric_no_passcode(),
+        Availability::Lockout => crate::res::str::biometric_locked(),
+        Availability::DisabledByPolicy => crate::res::str::biometric_policy(),
+        Availability::Busy => crate::res::str::biometric_busy(),
+    };
+    let sensor = match day_part_biometrics::biometry() {
+        Biometry::None => None,
+        Biometry::Fingerprint => Some(crate::res::str::biometric_fingerprint()),
+        Biometry::Face => Some(crate::res::str::biometric_face()),
+        Biometry::Iris => Some(crate::res::str::biometric_iris()),
+        Biometry::Unknown => Some(crate::res::str::biometric_sensor_unspecified()),
+    };
 
     crate::gallery::panel(
         crate::res::str::biometrics_title(),
         (
-            crate::widgets::support_banner(support),
-            labeled(
-                crate::res::str::biometrics_support_label(),
-                label(support_text(support)).id(day::id!(biometrics_support)),
-            ),
-            labeled(
-                crate::res::str::biometrics_availability_label(),
-                label(format!("{:?}", day_part_biometrics::availability()))
-                    .id(day::id!(biometrics_availability)),
-            ),
-            labeled(
-                crate::res::str::biometrics_biometry_label(),
-                label(format!("{:?}", day_part_biometrics::biometry()))
-                    .id(day::id!(biometrics_biometry)),
-            ),
+            crate::widgets::support_message(day::id!(biometrics_availability), availability),
+            sensor.map(|sensor| {
+                crate::widgets::support_message(
+                    day::id!(biometrics_biometry),
+                    crate::res::str::biometric_sensor_name(sensor.format()),
+                )
+            }),
             text_field(reason)
                 .placeholder(crate::res::str::biometrics_reason_placeholder())
                 .id(day::id!(biometrics_reason)),

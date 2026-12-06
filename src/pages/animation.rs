@@ -264,7 +264,6 @@ fn easing_card() -> AnyPiece {
     }
 
     card(
-        crate::res::vectors::nav_charts,
         crate::res::str::animation_easing_title(),
         crate::res::str::animation_easing_subtitle(),
         column(lines).spacing(Space::S).grow(Dimension::Width),
@@ -536,7 +535,6 @@ fn playground_card() -> AnyPiece {
     .grow(Dimension::Width);
 
     card(
-        crate::res::vectors::nav_controls,
         crate::res::str::animation_play_title(),
         crate::res::str::animation_play_subtitle(),
         column((playground_stage(s), actions, form))
@@ -628,7 +626,6 @@ fn tween_card() -> AnyPiece {
         .collect();
     let (drawn, diameter, distance) = (look, look, look);
     card(
-        crate::res::vectors::nav_canvas,
         crate::res::str::animation_tween_title(),
         crate::res::str::animation_tween_subtitle(),
         column((
@@ -736,7 +733,6 @@ fn interpolation_card() -> AnyPiece {
     .id(day::id!(animation_interp_stage));
 
     card(
-        crate::res::vectors::nav_styles,
         crate::res::str::animation_interp_title(),
         crate::res::str::animation_interp_subtitle(),
         column((
@@ -921,7 +917,6 @@ fn springs_card() -> AnyPiece {
     };
 
     card(
-        crate::res::vectors::nav_physics,
         crate::res::str::animation_springs_title(),
         crate::res::str::animation_springs_subtitle(),
         column((
@@ -1162,7 +1157,6 @@ fn composition_card() -> AnyPiece {
     .height(BARS_STAGE);
 
     card(
-        crate::res::vectors::nav_stack,
         crate::res::str::animation_compose_title(),
         crate::res::str::animation_compose_subtitle(),
         column((
@@ -1266,7 +1260,6 @@ fn header_card() -> AnyPiece {
         .padding(12.0);
 
     card(
-        crate::res::vectors::nav_list,
         crate::res::str::animation_header_title(),
         crate::res::str::animation_header_subtitle(),
         zstack((log, top))
@@ -1371,7 +1364,6 @@ fn layout_card() -> AnyPiece {
     .grow(Dimension::Width);
 
     card(
-        crate::res::vectors::nav_grid,
         crate::res::str::animation_layout_title(),
         crate::res::str::animation_layout_subtitle(),
         column((

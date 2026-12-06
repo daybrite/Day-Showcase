@@ -87,11 +87,7 @@ fn speech_section() -> impl Piece {
     crate::gallery::panel(
         crate::res::str::speech_title(),
         (
-            crate::widgets::support_banner(support),
-            labeled(
-                crate::res::str::speech_support_label(),
-                label(support_text).id(day::id!(speech_support)),
-            ),
+            crate::widgets::support_message(day::id!(speech_support), support_text),
             text_field(phrase)
                 .placeholder(crate::res::str::speech_phrase())
                 .id(day::id!(speech_text)),
