@@ -40,6 +40,8 @@ jobs:
       # Test tandem framework and showcase changes as soon as they land on main.
       # The app convention handles release locks, scheduled updates and manual branch runs.
       day-deps: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'main' || 'app' }}
+      # Measure the iPad capture session on main before expanding it to store builds.
+      ios-xctest-capture: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'ipad' || '' }}
       preflight-checks: fmt test
       target-packages: |
         windows-winui: webview2-runtime
