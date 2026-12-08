@@ -1,5 +1,5 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: CC-BY-SA-4.0
+# SPDX-License-Identifier: CC-BY-4.0
 
 location_country_estimate = 国家或地区估测
 location_score_note = 置信度为估算值，总和可能低于 100%。

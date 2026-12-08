@@ -1,3 +1,6 @@
+# Copyright © The Daybrite Project
+# SPDX-License-Identifier: CC-BY-4.0
+
 app_title = عرض Day
 counter_value = { $count ->
     [zero] لا نقرات

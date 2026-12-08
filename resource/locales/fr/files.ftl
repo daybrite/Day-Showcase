@@ -1,5 +1,5 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: CC-BY-4.0
 
 # The Files & storage page's preferences card (src/pages/services.rs).
 

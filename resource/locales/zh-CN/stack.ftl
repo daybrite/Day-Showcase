@@ -1,5 +1,5 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: CC-BY-4.0
 
 # The Stack page's large sheet, locked sheet and status bar switch (src/pages/stack.rs).
 

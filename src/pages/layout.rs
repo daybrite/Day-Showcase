@@ -27,10 +27,51 @@ pub(crate) fn layout_page() -> AnyPiece {
                 snap_section().any(),
                 zoom_section().any(),
                 size_section().any(),
+                disclosure_section().any(),
             ],
         ),
     )
     .any()
+}
+
+fn disclosure_section() -> impl Piece {
+    use crate::res::str as tr;
+    use day::datetime::{DayDate, date_picker};
+
+    // The page owns the draft so the controls can be recreated after a collapse.
+    let nickname = Signal::new(String::new());
+    let email = Signal::new(String::new());
+    let birthday = Signal::new(DayDate::today_local());
+    gallery::panel(
+        tr::layout_disclosure_title(),
+        (disclosure_group(tr::layout_disclosure_header(), move || {
+            gallery::fields((
+                labeled(
+                    tr::layout_disclosure_nickname(),
+                    text_field(nickname)
+                        .input_purpose(InputPurpose::Name)
+                        .id(day::id!(layout_disclosure_nickname))
+                        .grow(Dimension::Width),
+                ),
+                labeled(
+                    tr::textfields_email(),
+                    text_field(email)
+                        .input_purpose(InputPurpose::Email)
+                        .id(day::id!(layout_disclosure_email))
+                        .grow(Dimension::Width),
+                ),
+                labeled(
+                    tr::layout_disclosure_birthday(),
+                    date_picker(birthday)
+                        .compact()
+                        .id(day::id!(layout_disclosure_birthday)),
+                ),
+            ))
+            .id(day::id!(layout_disclosure_details))
+        })
+        .id(day::id!(layout_disclosure_header))
+        .grow(Dimension::Width),),
+    )
 }
 
 /// All sliders update the existing shape. Width/height remeasure its layout; translation

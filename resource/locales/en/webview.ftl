@@ -1,5 +1,5 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: CC-BY-4.0
 
 # The Web View page's page messages (src/pages/webview.rs).
 

@@ -1,5 +1,5 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: CC-BY-4.0
 
 # The Layout page's lanes, weighted grow, snapping strip and zoom cards (src/pages/layout.rs).
 

@@ -109,7 +109,7 @@ language at runtime lays every screen out again, mirrored for Arabic.
 
 The app is also Day's own integration test. `dayscript/walkthrough.yaml` drives every screen on
 every target, in both themes and all four locales. `dayscript/layout-reactive.yaml` separately
-checks resizing, translation controls, and reset on the Layout page. The captures form the
+checks disclosure groups, resizing, translation controls, and reset on the Layout page. The captures form the
 [gallery](https://daybrite.dev/gallery/Day-Showcase/) on daybrite.dev.
 
 To test independent Android windows, install Showcase in English on an Android test device
@@ -192,7 +192,7 @@ lock by default and can select Day's main branch with **day-main**.
 
 To refresh the release lock locally, run `cargo update` followed by `cargo metadata --locked`
 in a clean checkout without a `day patch` override. Review the lockfile changes alongside
-the test results before tagging a release.
+the test results before tagging a release. When a Showcase example uses a new Day API, land the framework change first. Publish the Day crates containing it before refreshing the Showcase release lock. The scheduled build also needs that published API.
 
 Hosted Windows runners have no audio output, so `dayscript/speech.yaml` exercises Speak/Stop
 without asserting successful playback on WinUI. On a Windows desktop with an installed voice
@@ -214,7 +214,7 @@ day launch -t windows-winui --script dayscript/speech-playback.yaml
   fastlane trees a release uploads, and `day lint` holds the text to each store's limits.
 - `platform/` holds app-owned Apple host sources and any native resource customizations. Day generates the build projects under `build/`.
 
-Day Showcase is open source under the Apache-2.0 license.
+Day Showcase code is licensed under Apache-2.0. Its Fluent translations are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
 
 The native Query page opens and seeds its database on `DatabaseWorker`, evaluates search,

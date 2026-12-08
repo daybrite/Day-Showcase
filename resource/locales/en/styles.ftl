@@ -1,5 +1,5 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: CC-BY-4.0
 
 # The Styles page: a surface, corners, outlines, gradients, shadows, layers, transforms, digits and direction.
 

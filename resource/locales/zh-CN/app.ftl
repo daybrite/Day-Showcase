@@ -1,3 +1,6 @@
+# Copyright © The Daybrite Project
+# SPDX-License-Identifier: CC-BY-4.0
+
 app_title = Day 演示
 counter_value = { $count } 次点击
 decrement = −

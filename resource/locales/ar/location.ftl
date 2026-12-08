@@ -1,5 +1,5 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: CC-BY-SA-4.0
+# SPDX-License-Identifier: CC-BY-4.0
 
 location_country_estimate = تقدير البلد
 location_score_note = درجات الثقة تقريبية، وقد يقل مجموعها عن ١٠٠٪.

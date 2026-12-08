@@ -1,3 +1,6 @@
+# Copyright © The Daybrite Project
+# SPDX-License-Identifier: CC-BY-4.0
+
 app_title = Day Showcase
 counter_value = { $count ->
     [one] { $count } click

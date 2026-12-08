@@ -1,5 +1,5 @@
 name: layout-reactive
-description: Resize and translate a mounted shape through reactive layout bindings.
+description: Expand and collapse a disclosure group, then resize and translate a mounted shape.
 flow:
   - wait_for: { id: nav }
   - navigate: { route: layout }
@@ -28,3 +28,19 @@ flow:
       name: layout-reactive-reset
       title: { en: "Layout controls", fr: "Contrôles de disposition", ar: "عناصر التحكم بالتخطيط", zh-CN: "布局控件" }
       source: src/pages/layout.rs
+  - scroll_to: { id: layout_disclosure_header }
+  - assert_missing: { id: layout_disclosure_details }
+  - tap: { id: layout_disclosure_header }
+  - assert_visible: { id: layout_disclosure_details }
+  - assert_visible: { id: layout_disclosure_nickname }
+  - assert_visible: { id: layout_disclosure_email }
+  - assert_visible: { id: layout_disclosure_birthday }
+  # Synthetic editable profile data for the collapse/reopen regression.
+  - input: { id: layout_disclosure_nickname, text: "River" }
+  - tap: { id: layout_disclosure_header }
+  - assert_missing: { id: layout_disclosure_nickname }
+  - tap: { id: layout_disclosure_header }
+  - assert_text: { id: layout_disclosure_nickname, text: "River" }
+  - input: { id: layout_disclosure_nickname, text: "" }
+  - tap: { id: layout_disclosure_header }
+  - assert_missing: { id: layout_disclosure_details }

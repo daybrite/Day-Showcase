@@ -1,5 +1,5 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: CC-BY-4.0
 
 # The Animation page (src/pages/animation.rs). The names of Day's APIs stay as they are in
 # every language.
