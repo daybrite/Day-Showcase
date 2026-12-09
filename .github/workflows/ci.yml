@@ -28,6 +28,21 @@ permissions:
   contents: read
 
 jobs:
+  release-lock:
+    name: Compile with the published Day lock
+    # The main-push platform matrix tests Day main. Compile the same app with
+    # its committed release graph as well, before anyone prepares a tag.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: daybrite/actions/.github/actions/day-deps@v1
+        with:
+          day-deps: release
+      - run: cargo check --workspace --locked
+
   app:
     uses: daybrite/actions/.github/workflows/dayapp.yml@v1
     permissions:
