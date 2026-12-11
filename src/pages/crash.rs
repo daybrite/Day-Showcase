@@ -44,7 +44,7 @@ pub(crate) fn crash_page() -> AnyPiece {
                 crate::res::str::crash_abort_label().format(),
                 button(crate::res::str::crash_abort())
                     .action(|| schedule(|| std::process::abort()))
-                    .tint(crate::widgets::danger())
+                    .destructive()
                     .id(day::id!(crash_abort)),
             ),
             crash_action(
@@ -104,11 +104,10 @@ pub(crate) fn crash_page() -> AnyPiece {
                     row((
                         button(crate::res::str::crash_send())
                             .action(send_newest)
-                            .tint(crate::widgets::primary())
+                            .prominent()
                             .id(day::id!(crash_send)),
                         button(crate::res::str::crash_clear())
                             .action(clear_reports)
-                            .tint(crate::widgets::secondary())
                             .id(day::id!(crash_clear)),
                     ))
                     .spacing(8.0)

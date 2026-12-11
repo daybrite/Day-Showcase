@@ -11,6 +11,10 @@ flow:
   - wait_for: { id: nav }
   - memory_usage: # Startup baseline.
   - navigate: { route: "" }
+  # Android opens on the home destination (About) and keeps the pages in its navigation menu,
+  # a drawer on a phone: CI's script-setup sets SHOWCASE_MENU_DRAWER there, and the menu button
+  # opens it for the list shots. A tablet docks the rows beside the page already.
+  - toolbar: { item: day::sidebar_toggle, only_on: [env:SHOWCASE_MENU_DRAWER] }
   - scroll_to: { id: nav_menu, edge: top, only_on: [ios-uikit, android-material] }
   - screenshot:
       name: home
@@ -20,9 +24,10 @@ flow:
 
   # Store listings bookend the feature pages with the navigation list in light and dark.
   - scroll_to: { id: nav_menu, edge: bottom, only_on: [ios-uikit, android-material] }
-  - assert_route: { route: "", only_on: [ios-uikit, android-material] }
+  - assert_route: { route: "", only_on: [ios-uikit] }
   - screenshot: { name: home-bottom, only_on: [ios-uikit, android-material] }
   - scroll_to: { id: nav_menu, edge: top, only_on: [ios-uikit, android-material] }
+  - toolbar: { item: day::sidebar_toggle, only_on: [env:SHOWCASE_MENU_DRAWER] }
 
   # ---------------------------------------------------------------------------------------------
   # Overview
@@ -40,10 +45,11 @@ flow:
   - assert_visible: { id: about_version }
   - screenshot:
       name: about
-      title: { en: "About", fr: "À propos", ar: "حول", zh-CN: "关于" }
+      title: { en: "About Day Showcase", fr: "À propos de Day Showcase", ar: "حول Day Showcase", zh-CN: "关于 Day Showcase" }
       source: src/pages/about.rs
-  - nav_back:
-  - assert_route: { route: "" }
+  # About is Android's home destination, where Back is the platform's and leaves the app.
+  - nav_back: { skip_on: [material] }
+  - assert_route: { route: "", skip_on: [material] }
 
   # ---------------------------------------------------------------------------------------------
   # Controls
@@ -89,7 +95,10 @@ flow:
   - assert_text: { id: picker_value, key: mix_custom }
   # The stepper keeps its own count (seeded at 3), shown native and composed side by side.
   - assert_visible: { id: stepper_field }
-  - assert_text: { id: stepper_value, text: "3" }
+  # A native stepper reports its number; the composed one (Android, WinUI, ArkUI, web) is a
+  # text field between two buttons, so its probe carries the text.
+  - assert_value: { id: stepper_field, value: 3, only_on: [appkit, uikit, gtk, qt] }
+  - assert_text: { id: stepper_field, text: "3", skip_on: [appkit, uikit, gtk, qt] }
   - assert_text: { id: state_count, text: "3" }
   - assert_visible: { id: stepped_slider }
   - assert_visible: { id: activity_spinner }

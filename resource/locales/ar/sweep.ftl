@@ -7,13 +7,6 @@ scripting_script_title = النص البرمجي
 scripting_library_title = المكتبة
 scripting_transport_title = التسجيل والتشغيل
 
-# The About page: what the gallery holds, group by group.
-
-about_links_title = اقرأ المزيد
-about_link_docs = التوثيق
-about_link_source = مصدر هذا التطبيق
-about_link_day = إطار العمل Day
-
 # The Stack page's cards.
 
 stack_pages_title = الصفحات

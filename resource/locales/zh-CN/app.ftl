@@ -11,6 +11,7 @@ flavor_add = 添加
 nav_controls = 控件
 ctl_buttons = 按钮
 ctl_press = 按下
+ctl_standard = 标准
 ctl_plain = 普通
 ctl_bordered = 描边
 ctl_prominent = 突出
@@ -40,7 +41,6 @@ ctl_text_entry = 文本输入
 ctl_text_field = 文本框
 ctl_search_field = 搜索框
 ctl_combo_box = 组合框
-ctl_combo_note = 此工具包没有组合框控件，Day 在此显示占位符。
 ctl_text_area = 文本区域
 ctl_notes_placeholder = 几行备注
 ctl_pickers = 选择器
@@ -83,7 +83,14 @@ refresh_tier_emulated = 下拉刷新：模拟
 layout_row = 第 { $n } 项
 nav_webview = 网页视图
 nav_lottie = Lottie
-nav_about = 关于
+nav_about = 关于 Day Showcase
+about_title = 关于
+about_details = 详细信息
+about_day_version = Day 版本
+about_pages = 页面
+about_license = 许可证
+about_links = 链接
+about_docs = 文档
 
 # Sidebar group headers (lib.rs `Group`): the sections the destinations sit under.
 group_starred = 已加星标
@@ -800,7 +807,7 @@ storage_delete = 删除
 storage_files_label = 已存文件
 storage_idle = 尚未存储任何内容
 
-prefs_window_title = 偏好设置
+prefs_window_title = 设置
 
 # --- Tree page (docs/tree.md) ---
 nav_tree = 树

@@ -19,7 +19,9 @@ flow:
   - assert_text: { id: system_back_status, key: system_back_status, args: { remaining: 3, handled: 0 } }
   # The outer navigation returns to its root before the app handler takes over.
   - nav_back:
-  - assert_route: { route: "" }
+  - assert_route: { route: "", skip_on: [material] }
+  # Android's outer root is its home destination, About (docs/navigation.md).
+  - assert_route: { route: about, only_on: [material] }
   - assert_text: { id: system_back_status, key: system_back_status, args: { remaining: 3, handled: 0 } }
   - tap: { id: system_back_press }
   - assert_text: { id: system_back_status, key: system_back_status, args: { remaining: 2, handled: 1 } }

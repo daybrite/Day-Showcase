@@ -61,7 +61,7 @@ fn locale_section() -> impl Piece {
             row((
                 button(crate::res::str::loc_reset())
                     .action(move || set_locale(&initial))
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(locale_reset)),
                 // `en-XA`, the layout stress-test pseudolocale, accents + expands every string.
                 button("Ⓔⓝ-ⓍⒶ")

@@ -71,12 +71,11 @@ pub(crate) fn list_page() -> AnyPiece {
     // permutes it, and the refresh paths append to it; the order is app-owned state.
     let rows: Signal<Vec<i64>> = Signal::new((1..=500).collect());
     let refreshing = Signal::new(false);
-    // The options the sheet flips, one signal per control. The defaults are the list this
-    // page has always shown: plain uniform rows, multi-select, pull to refresh and every
-    // gesture.
+    // The options the sheet flips, one signal per control. The defaults are the platform's
+    // own list: its row height, multi-select, pull to refresh and every gesture.
     let sections = Signal::new(false);
     let inset_grouped = Signal::new(false);
-    let automatic = Signal::new(false);
+    let automatic = Signal::new(true);
     let separators: Signal<Option<bool>> = Signal::new(None);
     let native_items = Signal::new(false);
     let multi_select = Signal::new(true);
@@ -179,7 +178,6 @@ pub(crate) fn list_page() -> AnyPiece {
             button(crate::res::str::list_add())
                 .prominent()
                 .action(move || total.update(|c| *c += 100))
-                .tint(crate::widgets::primary())
                 .id(day::id!(list_add)),
         ))
         .spacing(Space::S)
@@ -239,7 +237,6 @@ pub(crate) fn list_page() -> AnyPiece {
                     .id(day::id!(list_scroll_bottom)),
                 button(crate::res::str::list_shuffle())
                     .action(move || rows.update(|v| shuffle(v)))
-                    .tint(crate::widgets::secondary())
                     .id(day::id!(list_shuffle)),
                 // Reset rebuilds the full set rather than sorting in place: rows can now be
                 // swiped away, and a sort would faithfully restore the order of whatever survived
@@ -365,7 +362,7 @@ pub(crate) fn list_page() -> AnyPiece {
     ))
     .spacing(Space::M)
     .align(HAlign::Leading)
-    .padding(20.0);
+    .padding(Space::L);
     // The page scrolls only where it has to: on a tall window the scroll's content is given the
     // whole viewport and the list grows into what the controls leave, so nothing moves; on a
     // short one the list keeps its minimum height and the page scrolls past the controls to it.
@@ -521,18 +518,13 @@ fn demo_list(o: ListOptions, st: ListState) -> AnyPiece {
             } else {
                 crate::res::str::list_swipe_select()
             };
-            vec![
-                swipe_action(text)
-                    .symbol(Symbol::Check)
-                    .tint(crate::widgets::primary())
-                    .action(move || {
-                        selected.update(|s| {
-                            if !s.remove(&key) {
-                                s.insert(key);
-                            }
-                        })
-                    }),
-            ]
+            vec![swipe_action(text).symbol(Symbol::Check).action(move || {
+                selected.update(|s| {
+                    if !s.remove(&key) {
+                        s.insert(key);
+                    }
+                })
+            })]
         })
     } else {
         list
@@ -675,8 +667,8 @@ fn options_sheet(open: Signal<Option<OptionsKey>>, s: OptionSignals) -> impl Pie
                             picker(
                                 s.automatic,
                                 [
-                                    (false, t::list_opt_uniform()),
                                     (true, t::list_opt_automatic()),
+                                    (false, t::list_opt_uniform()),
                                 ],
                             )
                             .segmented()

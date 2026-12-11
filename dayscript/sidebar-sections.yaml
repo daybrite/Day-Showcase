@@ -6,9 +6,12 @@ flow:
   - assert_route: { route: controls }
   - assert_visible: { id: btn_plain }
   - nav_back:
-  - assert_route: { route: "" }
+  - assert_route: { route: "", skip_on: [material] }
+  # Android keeps a destination on screen: Back at a destination's root returns to the home
+  # destination, About, and Back there is the platform's and leaves the app.
+  - assert_route: { route: about, only_on: [material] }
   - navigate: { route: about }
   - assert_visible: { id: about_page }
-  - nav_back:
-  - assert_route: { route: "" }
+  - nav_back: { skip_on: [material] }
+  - assert_route: { route: "", skip_on: [material] }
   - screenshot: grouped-navigation-returned

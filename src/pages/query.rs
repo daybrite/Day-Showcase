@@ -307,12 +307,12 @@ pub(crate) fn query_page() -> AnyPiece {
     };
     #[cfg(not(target_arch = "wasm32"))]
     let track_list = list(store.rows(move || q.ids()), row_view)
-        .row_height(RowHeight::Uniform(32.0))
+        .row_height(RowHeight::Automatic)
         .on_select(move |it: Elem<Track>| selected.set(Some(it.key())))
         .any();
     #[cfg(target_arch = "wasm32")]
     let track_list = list(store.rows(ids), row_view)
-        .row_height(RowHeight::Uniform(32.0))
+        .row_height(RowHeight::Automatic)
         .on_select(move |it: Elem<Track>| selected.set(Some(it.key())))
         .any();
     // One textual id for both engines (day lint counts the literal).
@@ -448,6 +448,6 @@ pub(crate) fn query_page() -> AnyPiece {
     ))
     .spacing(Space::M)
     .align(HAlign::Leading)
-    .padding(20.0)
+    .padding(Space::L)
     .any()
 }

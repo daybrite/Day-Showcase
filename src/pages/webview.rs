@@ -136,7 +136,7 @@ fn js_console(tab: Signal<WebTab>, js_remote: JsHandle, js_embedded: JsHandle) -
                     result.set(text);
                 });
             })
-            .tint(crate::widgets::primary())
+            .prominent()
             .id(day::id!(webview_js_run)),
         text_area(result)
             .placeholder(crate::res::str::webview_js_result_hint())
@@ -188,7 +188,6 @@ fn remote_pane(js: JsHandle) -> impl Piece {
             button(crate::res::str::webview_go())
                 .prominent()
                 .action(move || go.notify())
-                .tint(crate::widgets::primary())
                 .id(day::id!(webview_go)),
         ))
         .spacing(Space::S),

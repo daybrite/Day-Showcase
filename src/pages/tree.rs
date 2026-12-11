@@ -190,7 +190,7 @@ pub(crate) fn tree_page() -> AnyPiece {
                 .padding(Insets::symmetric(6.0, 0.0))
             },
         )
-        .row_height(RowHeight::Uniform(30.0))
+        .row_height(RowHeight::Automatic)
         .indent(16.0)
         .expanded(open)
         .expandable(move |id: &u32| {
@@ -288,7 +288,9 @@ pub(crate) fn tree_page() -> AnyPiece {
         // macOS, Adwaita's navigation-sidebar class on GTK) and a no-op on the toolkits
         // whose trees are composed from day pieces (docs/tweaks.md).
         .tree_style(TreeStyle::sidebar())
-        .height(340.0)
+        // The whole expanded tree (nine rows) at the tallest platform row height: Android's
+        // one-line list item is 56dp (iOS rows are 44pt).
+        .height(504.0)
     };
 
     let folder_ids =
@@ -303,7 +305,6 @@ pub(crate) fn tree_page() -> AnyPiece {
                     button(crate::res::str::tree_add_file())
                         .prominent()
                         .action(add_into)
-                        .tint(crate::widgets::primary())
                         .id(day::id!(tree_add)),
                     button(crate::res::str::tree_expand_all())
                         .bordered()
@@ -400,7 +401,7 @@ pub(crate) fn tree_page() -> AnyPiece {
         ))
         .spacing(Space::M)
         .align(HAlign::Leading)
-        .padding(20.0),
+        .padding(Space::L),
     )
     .any()
 }

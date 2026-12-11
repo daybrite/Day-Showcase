@@ -139,7 +139,7 @@ fn battery_section() -> impl Piece {
                             charging.set(b.is_charging());
                         }
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(battery_refresh)),
                 label(move || reading.get()).id(day::id!(battery_reading)),
             ))

@@ -306,7 +306,7 @@ fn oidc_section() -> impl Piece {
             row((
                 button(crate::res::str::signin_sign_in())
                     .action(sign_in)
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(signin_sign_in)),
                 button(crate::res::str::signin_sign_in_silent())
                     .bordered()
@@ -464,7 +464,7 @@ fn passkeys_section() -> impl Piece {
             adaptive((
                 button(crate::res::str::passkeys_create())
                     .action(create)
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(passkeys_create)),
                 button(crate::res::str::passkeys_get())
                     .bordered()
@@ -495,7 +495,7 @@ fn apple_section() -> impl Piece {
         (
             crate::widgets::support_banner(support),
             button(crate::res::str::apple_sign_in())
-                .tint(crate::widgets::primary())
+                .prominent()
                 .action(move || {
                     result.set(crate::res::str::signin_working().format());
                     day::task(async move {
@@ -530,7 +530,7 @@ fn google_section() -> impl Piece {
                 .placeholder(crate::res::str::google_client_placeholder())
                 .id(day::id!(google_client)),
             button(crate::res::str::google_sign_in())
-                .tint(crate::widgets::primary())
+                .prominent()
                 .action(move || {
                     let id = server_client_id.with(|s| s.trim().to_string());
                     result.set(crate::res::str::signin_working().format());

@@ -491,7 +491,7 @@ static SHOW_PAGE_DESCRIPTIONS: day_piece_settings::Pref<bool> =
 /// (docs/settings.md). The groups are the route segments `settings/<id>`, the element ids
 /// `prefs-group-<id>`.
 fn install_settings() -> day_piece_settings::Prefs {
-    use day_piece_settings::{About, Group, Preferences, general_group, rows};
+    use day_piece_settings::{Group, Preferences, general_group, rows};
     // The platform identity, read once (day-part-device; values vary per host).
     let d = day_part_device::info::get();
     // XAML's 240-point navigation pane needs room beside the settings cards.
@@ -505,15 +505,7 @@ fn install_settings() -> day_piece_settings::Prefs {
         // height is a ceiling, the panel fits each page.
         .title(res::str::prefs_window_title())
         .window_size(window_width, 420.0)
-        .about(
-            // Name, version and build from Day.toml via `day build`; the identity hero the About
-            // page showed (the vector mark, the blurb, the site) is the About's own content now,
-            // so the App menu's About and the catalog's front page show one thing.
-            About::from_manifest()
-                .icon(res::vectors::day_mark)
-                .tagline(res::str::about_text())
-                .link(crate::res::str::day_about_website(), "https://daybrite.dev"),
-        )
+        .about(about())
         // Appearance (`theme-picker`, where the toolkit honors an override) and Language
         // (`language-picker`), from Day's catalog.
         .group(
@@ -590,6 +582,95 @@ fn install_settings() -> day_piece_settings::Prefs {
         .install();
     PREFS.with(|p| *p.borrow_mut() = Some(prefs.clone()));
     prefs
+}
+
+/// The app's About (docs/settings.md), the first destination and the About entry in Settings:
+/// the identity hero, then what this build is made of, where to read more, and the license.
+/// Name, version and build come from Day.toml via `day build`.
+fn about() -> day_piece_settings::About {
+    use day_piece_settings::{About, Section as Rows, rows};
+    // The address under a link's title on Android, as a Material list item's supporting text;
+    // an iOS link cell is its tinted title alone.
+    let link = |title: day::LocalizedText, url: &'static str, icon: Symbol| {
+        let row = rows::link(title, url).icon(icon);
+        if cfg!(target_os = "android") {
+            row.caption(url.trim_start_matches("https://"))
+        } else {
+            row
+        }
+    };
+    // Counted when the row draws: the destination table reads the installed settings, and
+    // this runs while they install.
+    let pages = || {
+        destinations()
+            .iter()
+            .filter(|d| d.section != Section::About)
+            .count()
+            .to_string()
+    };
+    About::from_manifest()
+        .icon(res::vectors::day_mark)
+        .tagline(res::str::about_text())
+        .section(
+            Rows::new()
+                .title(res::str::about_details())
+                .row(
+                    rows::info(res::str::about_day_version(), day::VERSION)
+                        .id(day::id!(about_day_version)),
+                )
+                .row(
+                    rows::info(res::str::about_toolkit(), day::toolkit_name())
+                        .id(day::id!(about_native_toolkit)),
+                )
+                .row(rows::info(res::str::about_pages(), pages).id(day::id!(about_pages)))
+                .row(
+                    rows::info(res::str::about_license(), "Apache License 2.0")
+                        .id(day::id!(about_license)),
+                ),
+        )
+        .section(
+            Rows::new()
+                .title(res::str::about_links())
+                .row(
+                    link(
+                        res::str::day_about_website(),
+                        "https://daybrite.dev",
+                        Symbol::Home,
+                    )
+                    .id(day::id!(about_website)),
+                )
+                .row(
+                    link(
+                        res::str::about_docs(),
+                        "https://daybrite.dev/docs",
+                        Symbol::Book,
+                    )
+                    .id(day::id!(about_docs)),
+                )
+                .row(
+                    link(res::str::day_about_source(), SOURCE_REPO, Symbol::Code)
+                        .id(day::id!(about_source)),
+                ),
+        )
+        .licenses(unwrap_paragraphs(include_str!("../LICENSE")))
+        .copyright("© The Daybrite Project")
+}
+
+/// A plain-text license with its hard line breaks taken out of each paragraph, so it wraps at
+/// the width of the page that shows it instead of at column 80. Blank lines still part the
+/// paragraphs.
+fn unwrap_paragraphs(text: &str) -> String {
+    text.split("\n\n")
+        .map(|para| {
+            para.lines()
+                .map(str::trim)
+                .filter(|line| !line.is_empty())
+                .collect::<Vec<_>>()
+                .join(" ")
+        })
+        .filter(|para| !para.is_empty())
+        .collect::<Vec<_>>()
+        .join("\n\n")
 }
 
 /// The Settings section's page on a phone: the navigation presentation (the About header,
@@ -1218,6 +1299,9 @@ fn window_body(primary: bool) -> impl Piece {
                     })
                 }),
         )
+        // Where the app opens, and where a back from any other page returns, on a platform
+        // that keeps a destination on screen (docs/navigation.md "The home destination").
+        .home(Some(Section::About))
         // Reopen on the last-viewed section (web only; see the install_nav_store note above).
         .restore("nav.section")
         .items(nav_items(
@@ -1238,6 +1322,13 @@ fn window_body(primary: bool) -> impl Piece {
                     .into_iter()
                     .partition(|d| crate::commands::is_starred(d.section));
                 let mut out: Vec<Row> = Vec::with_capacity(starred.len() + rest.len());
+                // Home leads the list under no heading, above the starred pages: it is where
+                // the app opens and where a back from any other page returns.
+                let (home, rest): (Vec<Dest>, Vec<Dest>) =
+                    rest.into_iter().partition(|d| d.group == Group::Overview);
+                for dest in home {
+                    out.push(Row { dest, header: None });
+                }
                 let mut header: Option<fn() -> day::LocalizedText> =
                     Some(crate::res::str::group_starred);
                 for dest in starred {
@@ -1262,9 +1353,23 @@ fn window_body(primary: bool) -> impl Piece {
                 let d = &r.dest;
                 let section = d.section;
                 let starred = crate::commands::is_starred(section);
-                let row = item(d.section, (d.title)())
-                    .icon(d.icon.clone())
-                    .icon_tint(d.group.tint())
+                let row = item(d.section, (d.title)()).icon(d.icon.clone());
+                // The row names the app; its page's bar says "About", as the platforms' own
+                // About screens do, with the app's name in the hero right below.
+                let row = if section == Section::About {
+                    row.page_title(crate::res::str::about_title())
+                } else {
+                    row
+                };
+                // A phone's or tablet's own apps draw menu icons in one color, the platform's;
+                // a desktop sidebar keeps the group hues, its only grouping signal where the
+                // toolkit shows one flat list.
+                let row = if cfg!(any(target_os = "android", target_os = "ios")) {
+                    row
+                } else {
+                    row.icon_tint(d.group.tint())
+                };
+                let row = row
                     // Star/Unstar per row, so any page can be starred without navigating to it
                     // first, through the same handler surface "Show Source" already uses here.
                     .context_menu(vec![

@@ -112,7 +112,6 @@ pub(crate) fn stack_page() -> AnyPiece {
             button(crate::res::str::stack_push())
                 .prominent()
                 .action(move || push(path))
-                .tint(crate::widgets::primary())
                 .id(day::id!(stack_push)),
             // An absolute route with query params (docs/navigation.md), built typed: it anchors
             // the enclosing nav at Section::Stack, resets this stack, pushes Item { id: 42 };
@@ -134,19 +133,15 @@ pub(crate) fn stack_page() -> AnyPiece {
             crate::gallery::actions((
                 button(crate::res::str::stack_cover_button())
                     .action(move || cover_open.set(Some(CoverKey::Open)))
-                    .tint(crate::widgets::secondary())
                     .id(day::id!(cover_present)),
                 button(crate::res::str::stack_half_button())
                     .action(move || half_open.set(true))
-                    .tint(crate::widgets::secondary())
                     .id(day::id!(half_present)),
                 button(crate::res::str::stack_large_button())
                     .action(move || large_open.set(true))
-                    .tint(crate::widgets::secondary())
                     .id(day::id!(large_present)),
                 button(crate::res::str::stack_locked_button())
                     .action(move || locked_open.set(true))
-                    .tint(crate::widgets::secondary())
                     .id(day::id!(locked_present)),
                 cover(cover_open, move |_| {
                     let content = column((

@@ -47,7 +47,7 @@ pub(crate) fn charts_page() -> AnyPiece {
         column((content,))
             .align(HAlign::Center)
             .grow(Dimension::Width)
-            .padding(20.0),
+            .padding(Space::L),
     )
     .any()
 }

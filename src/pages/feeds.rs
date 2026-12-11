@@ -44,7 +44,7 @@ pub(crate) fn feeds_page() -> AnyPiece {
     ))
     .spacing(Space::M)
     .align(HAlign::Leading)
-    .padding(20.0)
+    .padding(Space::L)
     .any()
 }
 
@@ -169,7 +169,6 @@ fn timeline(log: Log) -> AnyPiece {
         button(strings::feeds_add())
             .prominent()
             .icon(Symbol::Add)
-            .tint(crate::widgets::primary())
             .action(move || log.append())
             .id(day::id!(feeds_add)),
         labeled(

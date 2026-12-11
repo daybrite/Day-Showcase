@@ -206,7 +206,7 @@ fn page_inner<P1: Piece>(
         column((content,))
             .align(HAlign::Center)
             .grow(Dimension::Width)
-            .padding(20.0),
+            .padding(Space::L),
     )
 }
 
@@ -229,25 +229,6 @@ pub(crate) fn numeric_readout<M>(
     // Both halves of the problem: `tabular` stops the digits shifting inside the box (`1` is
     // narrower than `8`), `reserving` stops the box itself resizing when the digit count changes.
     label(text).tabular().id(id).reserving(widest)
-}
-
-// ---------------------------------------------------------------------------
-// Button colors
-// ---------------------------------------------------------------------------
-
-/// The page's headline action: the one thing a visitor should press first.
-pub(crate) fn primary() -> Color {
-    crate::palette::SKY
-}
-
-/// A supporting action that still deserves color: a second, cooler voice next to [`primary`].
-pub(crate) fn secondary() -> Color {
-    crate::palette::TEAL
-}
-
-/// Destructive or irreversible: deleting, clearing, triggering a crash.
-pub(crate) fn danger() -> Color {
-    crate::palette::RUST
 }
 
 // ---------------------------------------------------------------------------

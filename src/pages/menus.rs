@@ -462,7 +462,7 @@ fn dialogs_section() -> impl Piece {
                             last.set("alert-ok".into());
                         });
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(btn_alert)),
                 button(crate::res::str::modal_confirm())
                     .bordered()
@@ -486,7 +486,7 @@ fn dialogs_section() -> impl Piece {
                             last.set(if ok { "delete-yes" } else { "delete-no" }.into());
                         });
                     })
-                    .tint(crate::widgets::danger())
+                    .destructive()
                     .id(day::id!(btn_delete)),
             ))
             .spacing(Space::S),

@@ -263,7 +263,8 @@ pub(crate) fn model_page() -> AnyPiece {
             .spacing(Space::S)
             .id_of(move || day::id!(model_row, slot.item().key()))
         })
-        .row_height(RowHeight::Uniform(36.0))
+        // The platform's row height: 44pt on iOS, Material's 56dp on Android.
+        .row_height(RowHeight::Automatic)
         .on_select(move |it: Elem<Task>| selected.set(Some(it.key())))
         // Two-way selection: app-state changes sync back into the native highlight, indices
         // resolved through the same projection the list shows.
@@ -282,7 +283,6 @@ pub(crate) fn model_page() -> AnyPiece {
             ),
             button(crate::res::str::model_add())
                 .prominent()
-                .tint(crate::widgets::primary())
                 .action(move || {
                     let id = store
                         .with_untracked(|k| k.items().iter().map(|t| t.id).max().unwrap_or(0))

@@ -153,7 +153,7 @@ fn plain_sections() -> (impl Piece, impl Piece, impl Piece) {
                 .id(day::id!(ta_seed_long)),
             button(crate::res::str::textareas_seed_markdown())
                 .action(move || content.set(MARKDOWN.into()))
-                .tint(crate::widgets::primary())
+                .prominent()
                 .id(day::id!(ta_seed_markdown)),
         ))
         .spacing(Space::S)
@@ -425,7 +425,7 @@ fn styled_sections() -> (AnyPiece, AnyPiece, AnyPiece) {
                             StyledText::markdown(&text, Font::Body)
                         });
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(ed_import)),
             ))
             .spacing(Space::S)

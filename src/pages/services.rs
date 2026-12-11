@@ -119,7 +119,7 @@ fn speech_section() -> impl Piece {
                             });
                         });
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(speech_speak)),
                 button(crate::res::str::speech_stop())
                     .bordered()
@@ -155,7 +155,7 @@ fn clipboard_section() -> impl Piece {
                         };
                         status.set(msg.format());
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(clipboard_copy)),
                 button(crate::res::str::clipboard_paste())
                     .bordered()
@@ -258,7 +258,7 @@ fn prefs_section() -> AnyPiece {
                     NOTE.reset();
                     LAUNCHES.set(1);
                 })
-                .tint(crate::widgets::danger())
+                .destructive()
                 .id(day::id!(prefs_reset)),
         ),
     )
@@ -1080,7 +1080,7 @@ fn notify_section() -> impl Piece {
                         };
                         status.set(msg);
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(notify_post)),
                 button(crate::res::str::notify_cancel())
                     .bordered()
@@ -1236,7 +1236,7 @@ fn files_section() -> impl Piece {
                             }
                         });
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(btn_open_file)),
                 button(crate::res::str::files_save())
                     .bordered()
@@ -1337,7 +1337,7 @@ fn storage_section() -> impl Piece {
                             refresh();
                         });
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(fs_save)),
                 button(crate::res::str::storage_load())
                     .bordered()
@@ -1364,7 +1364,7 @@ fn storage_section() -> impl Piece {
                             refresh();
                         });
                     })
-                    .tint(crate::widgets::danger())
+                    .destructive()
                     .id(day::id!(fs_delete)),
                 label(move || status.get()).id(day::id!(fs_status)),
             ))

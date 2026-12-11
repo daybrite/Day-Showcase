@@ -203,9 +203,18 @@ fn buttons_section(st: Catalog) -> impl Piece {
     gallery::panel(
         crate::res::str::ctl_buttons(),
         (
+            // The platform's own button, unstyled: a filled tonal button on Android, a gray
+            // bordered one on iOS.
+            labeled(
+                crate::res::str::ctl_standard(),
+                button(press())
+                    .action(move || st.press())
+                    .id(day::id!(btn_standard)),
+            ),
             labeled(
                 crate::res::str::ctl_plain(),
                 button(press())
+                    .plain()
                     .action(move || st.press())
                     .id(day::id!(btn_plain)),
             ),
@@ -225,15 +234,16 @@ fn buttons_section(st: Catalog) -> impl Piece {
             ),
             labeled(
                 crate::res::str::ctl_tinted(),
+                // An app color of its own, for the one button that should carry it.
                 button(press())
-                    .tint(crate::widgets::primary())
+                    .tint(crate::palette::TEAL)
                     .action(move || st.press())
                     .id(day::id!(btn_tinted)),
             ),
             labeled(
                 crate::res::str::ctl_destructive(),
                 button(press())
-                    .tint(crate::widgets::danger())
+                    .destructive()
                     .action(move || st.press())
                     .id(day::id!(btn_destructive)),
             ),
@@ -347,19 +357,11 @@ fn switches_section(st: Catalog) -> impl Piece {
                 ),
                 labeled(
                     crate::res::str::ctl_stepper(),
-                    row((
-                        stepper(st.count)
-                            .range(0.0..=10.0)
-                            .step(1.0)
-                            .decimals(0)
-                            .id(day::id!(stepper_field)),
-                        crate::widgets::numeric_readout(
-                            move || format!("{:.0}", st.count.get()),
-                            "88",
-                            day::id!(stepper_value),
-                        ),
-                    ))
-                    .spacing(Space::S),
+                    stepper(st.count)
+                        .range(0.0..=10.0)
+                        .step(1.0)
+                        .decimals(0)
+                        .id(day::id!(stepper_field)),
                 ),
                 labeled(
                     crate::res::str::ctl_composed_stepper(),
@@ -461,14 +463,10 @@ fn text_section(st: Catalog) -> impl Piece {
                                     voices.update(|v| v.push(typed));
                                 }
                             })
-                            .tint(crate::widgets::primary())
+                            .prominent()
                             .id(day::id!(flavor_add)),
                     ))
                     .spacing(Space::S),
-                    // No combo-box arm on iOS or the web (docs/combobox.md): day renders its
-                    // placeholder leaf in the row above, and this note sits right beside it.
-                    cfg!(any(target_os = "ios", target_arch = "wasm32"))
-                        .then(|| label(crate::res::str::ctl_combo_note()).font(Font::Footnote)),
                     label(move || st.voice.get())
                         .font(Font::Footnote)
                         .id(day::id!(flavor_value)),

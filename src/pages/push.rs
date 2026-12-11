@@ -232,7 +232,7 @@ fn send_section(state: Push) -> impl Piece {
         .id(day::id!(push_support)),
         row((
             button(tr::push_send_now())
-                .tint(crate::widgets::primary())
+                .prominent()
                 .enabled(ready)
                 .action(move || state.start_send(0))
                 .id(day::id!(push_send)),

@@ -123,7 +123,7 @@ fn keychain_section() -> impl Piece {
                             );
                             refresh();
                         })
-                        .tint(crate::widgets::primary())
+                        .prominent()
                         .id(day::id!(keychain_save)),
                     button(crate::res::str::keychain_read())
                         .bordered()
@@ -258,7 +258,7 @@ fn biometrics_section() -> impl Piece {
                             });
                         });
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(biometrics_authenticate)),
                 button(crate::res::str::biometrics_cancel())
                     .bordered()

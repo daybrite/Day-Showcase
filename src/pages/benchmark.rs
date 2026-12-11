@@ -220,7 +220,7 @@ pub(crate) fn benchmark_page() -> AnyPiece {
     ))
     .spacing(Space::M)
     .align(HAlign::Leading)
-    .padding(20.0)
+    .padding(Space::L)
     .grow(Dimension::Both)
     .any()
 }

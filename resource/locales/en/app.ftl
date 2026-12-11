@@ -14,6 +14,7 @@ flavor_add = Add
 nav_controls = Controls
 ctl_buttons = Buttons
 ctl_press = Press
+ctl_standard = Standard
 ctl_plain = Plain
 ctl_bordered = Bordered
 ctl_prominent = Prominent
@@ -43,7 +44,6 @@ ctl_text_entry = Text entry
 ctl_text_field = Text field
 ctl_search_field = Search field
 ctl_combo_box = Combo box
-ctl_combo_note = This toolkit has no combo box control, so Day shows a placeholder here.
 ctl_text_area = Text area
 ctl_notes_placeholder = A few lines of notes
 ctl_pickers = Pickers
@@ -86,7 +86,14 @@ refresh_tier_emulated = Pull-to-refresh: emulated
 layout_row = Item { $n }
 nav_webview = Web View
 nav_lottie = Lottie
-nav_about = About
+nav_about = About Day Showcase
+about_title = About
+about_details = Details
+about_day_version = Day version
+about_pages = Pages
+about_license = License
+about_links = Links
+about_docs = Documentation
 
 # Sidebar group headers (lib.rs `Group`): the sections the destinations sit under.
 group_starred = Starred
@@ -810,7 +817,7 @@ storage_files_label = Stored files
 storage_idle = Nothing stored yet
 
 # --- The Settings surface's title (docs/settings.md): the window on a desktop, the section on a phone ---
-prefs_window_title = Preferences
+prefs_window_title = Settings
 
 # --- Tree page (docs/tree.md) ---
 nav_tree = Tree

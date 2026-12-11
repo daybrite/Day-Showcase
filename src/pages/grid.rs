@@ -100,7 +100,7 @@ fn pane(title: LocalizedText, body: impl Piece) -> impl Piece {
         column((label(title).font(Font::Title2).bold(), body.card()))
             .spacing(Space::L)
             .align(HAlign::Leading)
-            .padding(20.0),
+            .padding(Space::L),
     )
 }
 

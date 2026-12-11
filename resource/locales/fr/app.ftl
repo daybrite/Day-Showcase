@@ -14,6 +14,7 @@ flavor_add = Ajouter
 nav_controls = Contrôles
 ctl_buttons = Boutons
 ctl_press = Appuyer
+ctl_standard = Standard
 ctl_plain = Simple
 ctl_bordered = Bordé
 ctl_prominent = Mis en avant
@@ -43,7 +44,6 @@ ctl_text_entry = Saisie de texte
 ctl_text_field = Champ de texte
 ctl_search_field = Champ de recherche
 ctl_combo_box = Liste déroulante
-ctl_combo_note = Cette boîte à outils n'a pas de liste déroulante éditable, Day affiche donc un substitut ici.
 ctl_text_area = Zone de texte
 ctl_notes_placeholder = Quelques lignes de notes
 ctl_pickers = Sélecteurs
@@ -86,7 +86,14 @@ refresh_tier_emulated = Tirer pour actualiser : émulé
 layout_row = Élément { $n }
 nav_webview = Vue Web
 nav_lottie = Lottie
-nav_about = À propos
+nav_about = À propos de Day Showcase
+about_title = À propos
+about_details = Détails
+about_day_version = Version de Day
+about_pages = Pages
+about_license = Licence
+about_links = Liens
+about_docs = Documentation
 
 # Sidebar group headers (lib.rs `Group`): the sections the destinations sit under.
 group_starred = Favoris
@@ -807,7 +814,7 @@ storage_delete = Supprimer
 storage_files_label = Fichiers stockés
 storage_idle = Rien d'enregistré pour l'instant
 
-prefs_window_title = Préférences
+prefs_window_title = Paramètres
 
 # --- Tree page (docs/tree.md) ---
 nav_tree = Arborescence

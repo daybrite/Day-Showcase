@@ -23,7 +23,7 @@ pub(crate) fn tabs_page() -> AnyPiece {
                 .spacing(Space::L)
                 .align(HAlign::Leading)
                 .max_width(crate::widgets::CONTENT_MAX_WIDTH)
-                .padding(20.0),
+                .padding(Space::L),
         )
     }
     let tab = Signal::new(Tab::One);

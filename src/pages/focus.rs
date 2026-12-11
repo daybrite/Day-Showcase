@@ -104,7 +104,7 @@ fn group_section() -> impl Piece {
                             .unwrap_or(Field::Name);
                         focus.set(Some(next));
                     })
-                    .tint(crate::widgets::primary())
+                    .prominent()
                     .id(day::id!(focus_next_button)),
                 button(crate::res::str::focus_clear())
                     .action(move || {

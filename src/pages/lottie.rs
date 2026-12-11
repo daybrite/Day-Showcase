@@ -40,7 +40,7 @@ pub(crate) fn lottie_page() -> AnyPiece {
         gallery(open).grow(Dimension::Both),
     ))
     .spacing(8.0)
-    .padding(20.0)
+    .padding(Space::L)
     .grow(Dimension::Both)
     .any()
 }
