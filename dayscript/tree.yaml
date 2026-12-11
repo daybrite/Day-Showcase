@@ -88,3 +88,8 @@ flow:
       name: tree-final
       title: { en: "Tree · after the moves", fr: "Arbre · après les déplacements", ar: "الشجرة · بعد النقل", zh-CN: "树 · 移动之后" }
       source: src/pages/tree.rs
+
+  # With all branches open, another root row falls below the Android tree's viewport.
+  - tap: { id: tree_add }
+  - wait_for: { id: tree_node:101 }
+  - assert_text: { id: tree_count, key: tree_count, args: { count: 11 } }

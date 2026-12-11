@@ -163,6 +163,8 @@ pub(crate) fn tree_page() -> AnyPiece {
             });
         }
         selection.set(vec![id]);
+        // The new row can be below the tree's viewport, even when its parent is open.
+        reveal.set(Some(id));
     };
 
     // One builder for both multi-select arms: the flag is a build-time option, so the
@@ -288,9 +290,10 @@ pub(crate) fn tree_page() -> AnyPiece {
         // macOS, Adwaita's navigation-sidebar class on GTK) and a no-op on the toolkits
         // whose trees are composed from day pieces (docs/tweaks.md).
         .tree_style(TreeStyle::sidebar())
-        // The whole expanded tree (nine rows) at the tallest platform row height: Android's
-        // one-line list item is 56dp (iOS rows are 44pt).
-        .height(504.0)
+        // The whole expanded tree, ten rows once Add File puts one at the root, at the tallest
+        // platform row height: Android's one-line list item is 56dp (iOS rows are 44pt). A row
+        // past the bottom is not realized, so the scripts could not find it.
+        .height(560.0)
     };
 
     let folder_ids =
