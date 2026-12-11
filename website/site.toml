@@ -18,3 +18,6 @@ default-platform = "web"
 # produces: day:monochrome, shown as the sun's own shadow.
 icon-effect = "emboss"
 
+# Keep the release and development galleries within the GitHub Pages size limit.
+gallery-format = "webp"
+development-downloads = "github-actions"

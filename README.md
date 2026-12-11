@@ -6,7 +6,7 @@ Android, Windows, Linux, HarmonyOS, and the web. The switch on the Controls page
 on iPhone, a `MaterialSwitch` on Android, and an `NSSwitch` on a Mac.
 
 <p align="center">
-  <kbd><img src="https://showcase.daybrite.dev/gallery/macos-appkit/light/controls.png" width="760" alt="The Controls page on macOS"></kbd>
+  <kbd><img src="https://showcase.daybrite.dev/gallery/macos-appkit/light/controls-disabled.png" width="760" alt="The Controls page on macOS"></kbd>
 </p>
 
 ## Run it in one command
@@ -67,7 +67,7 @@ platform cannot run stays, with a note.
 
 <p align="center">
   <kbd><img src="https://showcase.daybrite.dev/gallery/ios-uikit/iphone/light/home.png" width="200" alt="The home list on iPhone"></kbd>
-  <kbd><img src="https://showcase.daybrite.dev/gallery/ios-uikit/iphone/light/controls.png" width="200" alt="Controls on iPhone"></kbd>
+  <kbd><img src="https://showcase.daybrite.dev/gallery/ios-uikit/iphone/light/textfields.png" width="200" alt="Text fields on iPhone"></kbd>
   <kbd><img src="https://showcase.daybrite.dev/gallery/ios-uikit/iphone/light/canvas.png" width="200" alt="Canvas and shapes on iPhone"></kbd>
   <kbd><img src="https://showcase.daybrite.dev/gallery/ios-uikit/iphone/light/tree.png" width="200" alt="The tree piece on iPhone"></kbd>
 </p>

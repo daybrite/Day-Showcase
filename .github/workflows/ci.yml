@@ -47,6 +47,7 @@ jobs:
     uses: daybrite/actions/.github/workflows/dayapp.yml@v1
     permissions:
       contents: write # release assets on tags
+      actions: read # link development downloads to this run’s artifacts
       pages: write # deploy-web
       id-token: write # deploy-pages OIDC
     secrets: inherit
