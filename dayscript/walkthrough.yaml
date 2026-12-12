@@ -138,6 +138,14 @@ flow:
   - toggle: { id: subscribe_toggle, value: true }
   - assert_text: { id: activity_status, key: activity_on }
   - assert_text: { id: state_toggle, key: ctl_on }
+  # The check box binds the same setting (docs/toggle.md "Styles"): unchecking it turns the
+  # switch off, and checking it turns the switch back on.
+  - toggle: { id: subscribe_checkbox, value: false }
+  - assert_value: { id: subscribe_toggle, value: false }
+  - assert_text: { id: state_toggle, key: ctl_off }
+  - toggle: { id: subscribe_checkbox, value: true }
+  - assert_value: { id: subscribe_toggle, value: true }
+  - assert_value: { id: subscribe_checkbox, value: true }
   # Combo box (core combo box, docs/combobox.md): menu selection and free-form entry over the
   # same list. `select` is the menu path (options are localized, so assert by key); `input` is the
   # free-form path (a literal, since user input is not localized); Add grows the list for both.

@@ -327,7 +327,7 @@ impl Binding<f64> for Scrubber {
 /// A badge whose text and tone follow the player's state.
 fn state_badge(state: Signal<PlaybackState>) -> impl Piece {
     label(move || tr::media_state(state_key(&state.get())).format())
-        .font(Font::Caption)
+        .font(gallery::chip_font())
         .weight(FontWeight::Medium)
         .color(move || {
             state_tone(&state.get()).map_or(Ink::system(SystemColor::SecondaryText), |tone| {
@@ -336,9 +336,9 @@ fn state_badge(state: Signal<PlaybackState>) -> impl Piece {
         })
         .single_line()
         .id(day::id!(media_state))
-        .padding(Insets::symmetric(10.0, 4.0))
+        .padding(gallery::chip_padding())
         .background(move || state_tone(&state.get()).map_or(gallery::INSET, Tone::tint))
-        .corner_radius(Corner::CAPSULE)
+        .corner_radius(gallery::chip_corner())
 }
 
 /// The bar under the video: the buffered ranges, and over them how far playback has come.
@@ -581,10 +581,14 @@ fn player_card(deck: Deck) -> AnyPiece {
             .align(VAlign::Center),
             gallery::actions((
                 button(tr::media_play())
+                    .icon(Symbol::Play)
+                    .icon_only()
                     .prominent()
                     .action(move || play.notify())
                     .id(day::id!(media_play)),
                 button(tr::media_pause())
+                    .icon(Symbol::Pause)
+                    .icon_only()
                     .bordered()
                     .action(move || pause.notify())
                     .id(day::id!(media_pause)),

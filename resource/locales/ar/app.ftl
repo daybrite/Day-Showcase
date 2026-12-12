@@ -9,8 +9,8 @@ counter_value = { $count ->
     [few] { $count } نقرات
    *[other] { $count } نقرة
 }
-decrement = −
-increment = +
+decrement = إنقاص
+increment = زيادة
 name_placeholder = اسمك
 flavor_placeholder = اكتب نكهة أو اخترها
 flavor_add = إضافة
@@ -30,6 +30,7 @@ ctl_link_text = daybrite.dev
 ctl_presses = الضغطات
 ctl_switches = المفاتيح والمنزلقات
 ctl_toggle = مفتاح
+ctl_checkbox = خانة اختيار
 ctl_slider = منزلق
 ctl_stepped = منزلق بدرجات
 ctl_stepper = عدّاد
@@ -548,6 +549,9 @@ resources_data_section = بيانات مضمّنة
 # الإعدادات (docs/settings.md): مجموعتا الفهرس والتشخيص بجانب مجموعة «عام» من Day.
 # تسميات نافذة «حول» (الإصدار، الموقع) ومجموعة «عام» تأتي من فهرس Day نفسه.
 settings_show_page_descriptions = إظهار أوصاف الصفحات
+settings_display_name = الاسم المعروض
+settings_display_name_placeholder = غير محدد
+settings_sample_count = عدد العينات
 settings_catalog = الفهرس
 settings_catalog_subtitle = الصفحات المفضّلة
 settings_starred_count = الصفحات المفضّلة

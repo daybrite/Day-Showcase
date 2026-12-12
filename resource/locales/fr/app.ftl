@@ -6,8 +6,8 @@ counter_value = { $count ->
     [one] { $count } clic
    *[other] { $count } clics
 }
-decrement = −
-increment = +
+decrement = Diminuer
+increment = Augmenter
 name_placeholder = Votre nom
 flavor_placeholder = Saisissez ou choisissez un parfum
 flavor_add = Ajouter
@@ -27,6 +27,7 @@ ctl_link_text = daybrite.dev
 ctl_presses = Appuis
 ctl_switches = Interrupteurs et curseurs
 ctl_toggle = Interrupteur
+ctl_checkbox = Case à cocher
 ctl_slider = Curseur
 ctl_stepped = Curseur à crans
 ctl_stepper = Incrémenteur
@@ -541,6 +542,9 @@ resources_data_section = Données embarquées
 # Réglages (docs/settings.md) : les groupes Catalogue et Diagnostic à côté du groupe Général de Day.
 # Les libellés de la fenêtre À propos (Version, Site web) et du groupe Général viennent du catalogue de Day.
 settings_show_page_descriptions = Afficher les descriptions des pages
+settings_display_name = Nom affiché
+settings_display_name_placeholder = Non défini
+settings_sample_count = Nombre d’exemples
 settings_catalog = Catalogue
 settings_catalog_subtitle = Pages favorites
 settings_starred_count = Pages favorites

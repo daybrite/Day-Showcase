@@ -579,13 +579,13 @@ fn scales(on: bool) -> impl Piece {
                 .id(day::id!(text_scale_reading))
                 .grow(Dimension::Width),
                 label(crate::res::str::text_scale_fixed())
-                    .font(Font::Caption)
+                    .font(gallery::chip_font())
                     .max_text_scale(1.0)
                     .single_line()
                     .id(day::id!(text_scale_fixed))
-                    .padding(Insets::symmetric(10.0, 4.0))
+                    .padding(gallery::chip_padding())
                     .background(gallery::Tone::Info.tint())
-                    .corner_radius(Corner::CAPSULE),
+                    .corner_radius(gallery::chip_corner()),
             ))
             .spacing(Space::S)
             .align(VAlign::Center),
@@ -835,9 +835,9 @@ fn direction(on: bool) -> impl Piece {
                 .font(Font::Footnote)
                 .single_line()
                 .id(day::id!(text_direction_step, id))
-                .padding(Insets::symmetric(10.0, 4.0))
+                .padding(gallery::chip_padding())
                 .background(gallery::INSET)
-                .corner_radius(Corner::CAPSULE),
+                .corner_radius(gallery::chip_corner()),
         )
     };
     column((

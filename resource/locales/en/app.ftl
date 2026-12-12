@@ -6,8 +6,8 @@ counter_value = { $count ->
     [one] { $count } click
    *[other] { $count } clicks
 }
-decrement = −
-increment = +
+decrement = Decrease
+increment = Increase
 name_placeholder = Your name
 flavor_placeholder = Type or pick a flavor
 flavor_add = Add
@@ -27,6 +27,7 @@ ctl_link_text = daybrite.dev
 ctl_presses = Presses
 ctl_switches = Switches & sliders
 ctl_toggle = Toggle
+ctl_checkbox = Check box
 ctl_slider = Slider
 ctl_stepped = Stepped slider
 ctl_stepper = Stepper
@@ -542,6 +543,9 @@ resources_data_section = Data assets
 # Settings (docs/settings.md): the Catalog and Diagnostics groups beside Day's General group.
 # The About's labels (Version, Website) and the General group's come from Day's own catalog.
 settings_show_page_descriptions = Show page descriptions
+settings_display_name = Display name
+settings_display_name_placeholder = Not set
+settings_sample_count = Sample count
 settings_catalog = Catalog
 settings_catalog_subtitle = Starred pages
 settings_starred_count = Starred pages

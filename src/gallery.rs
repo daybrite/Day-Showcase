@@ -100,10 +100,42 @@ pub(crate) fn badge_with_id<M>(
     capsule_label(badge_text(text, tone).id(id), tone)
 }
 
+/// A status badge is a Material chip on Android: 32 dp tall, with 8 dp corners and label-large
+/// text. Elsewhere it is a small capsule.
+const MATERIAL_CHIP: bool = cfg!(target_os = "android");
+
+/// A chip's text style: label-large on Android, a caption elsewhere.
+pub(crate) fn chip_font() -> Font {
+    if MATERIAL_CHIP {
+        Font::Subheadline
+    } else {
+        Font::Caption
+    }
+}
+
+/// The room around a chip's text. On Android, a 20 dp label line with 6 dp above and below
+/// makes Material's 32 dp chip.
+pub(crate) fn chip_padding() -> Insets {
+    if MATERIAL_CHIP {
+        Insets::symmetric(16.0, 6.0)
+    } else {
+        Insets::symmetric(10.0, 4.0)
+    }
+}
+
+/// A chip's corners: Material's 8 dp on Android, a capsule elsewhere.
+pub(crate) fn chip_corner() -> Corner {
+    if MATERIAL_CHIP {
+        Corner::from(8.0)
+    } else {
+        Corner::CAPSULE
+    }
+}
+
 /// A badge's text: small, medium weight, one line, in its tone.
 fn badge_text<M>(text: impl IntoText<M>, tone: Option<Tone>) -> impl Piece {
     let text = label(text)
-        .font(Font::Caption)
+        .font(chip_font())
         .weight(FontWeight::Medium)
         .single_line();
     match tone {
@@ -114,12 +146,12 @@ fn badge_text<M>(text: impl IntoText<M>, tone: Option<Tone>) -> impl Piece {
 
 /// The capsule a badge draws around its text.
 fn capsule_label(text: impl Piece, tone: Option<Tone>) -> impl Piece {
-    text.padding(Insets::symmetric(10.0, 4.0))
+    text.padding(chip_padding())
         .background(match tone {
             Some(tone) => tone.tint(),
             None => INSET,
         })
-        .corner_radius(Corner::CAPSULE)
+        .corner_radius(chip_corner())
 }
 
 /// The navigation bar supplies its own title on phones. Descriptions are opt-in everywhere.

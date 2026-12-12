@@ -486,6 +486,12 @@ pub(crate) fn prefs() -> day_piece_settings::Prefs {
 
 static SHOW_PAGE_DESCRIPTIONS: day_piece_settings::Pref<bool> =
     day_piece_settings::Pref::new("showcase.show-page-descriptions", || false);
+/// A sample text setting and a sample number setting: each shows the platform's row for its
+/// kind, edited in the row on a desktop and in a dialog the row opens on Android.
+static DISPLAY_NAME: day_piece_settings::Pref<String> =
+    day_piece_settings::Pref::new("showcase.display-name", String::new);
+static SAMPLE_COUNT: day_piece_settings::Pref<i64> =
+    day_piece_settings::Pref::new("showcase.sample-count", || 5);
 
 /// Declare and install the settings surface: About, General, Catalog and Diagnostics
 /// (docs/settings.md). The groups are the route segments `settings/<id>`, the element ids
@@ -517,6 +523,15 @@ fn install_settings() -> day_piece_settings::Prefs {
                         res::str::settings_show_page_descriptions(),
                     )
                     .id(day::id!(settings_show_page_descriptions)),
+                )
+                .row(
+                    rows::text(&DISPLAY_NAME, res::str::settings_display_name())
+                        .placeholder(res::str::settings_display_name_placeholder())
+                        .id(day::id!(settings_display_name)),
+                )
+                .row(
+                    rows::stepper(&SAMPLE_COUNT, res::str::settings_sample_count(), 1..=20)
+                        .id(day::id!(settings_sample_count)),
                 ),
         )
         .group(

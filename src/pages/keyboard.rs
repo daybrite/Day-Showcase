@@ -64,7 +64,7 @@ fn focus_badge(id: ElementId, focused: Signal<bool>) -> impl Piece {
             crate::res::str::keyboard_unfocused().format()
         }
     })
-    .font(Font::Caption)
+    .font(gallery::chip_font())
     .weight(FontWeight::Medium)
     .color(move || {
         if focused.get() {
@@ -75,7 +75,7 @@ fn focus_badge(id: ElementId, focused: Signal<bool>) -> impl Piece {
     })
     .single_line()
     .id(id)
-    .padding(Insets::symmetric(10.0, 4.0))
+    .padding(gallery::chip_padding())
     .background(move || {
         if focused.get() {
             Tone::Accent.tint()
@@ -83,7 +83,7 @@ fn focus_badge(id: ElementId, focused: Signal<bool>) -> impl Piece {
             gallery::INSET
         }
     })
-    .corner_radius(Corner::CAPSULE)
+    .corner_radius(gallery::chip_corner())
 }
 
 /// A reading with its name above it, like the kit's `stat`, with `id` on the value so a script

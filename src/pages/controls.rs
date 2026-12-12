@@ -323,6 +323,14 @@ fn switches_section(st: Catalog) -> impl Piece {
                 crate::res::str::ctl_toggle(),
                 toggle(st.on).id(day::id!(subscribe_toggle)),
             ),
+            // The same setting as a check box (docs/toggle.md "Styles"): the two move together.
+            // iOS has no check box and draws a second switch.
+            labeled(
+                crate::res::str::ctl_checkbox(),
+                toggle(st.on)
+                    .style(ToggleStyle::Checkbox)
+                    .id(day::id!(subscribe_checkbox)),
+            ),
             column((
                 labeled(
                     crate::res::str::ctl_slider(),

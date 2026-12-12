@@ -269,14 +269,18 @@ fn fit_section() -> impl Piece {
             labeled(
                 crate::res::str::layout_count_label(),
                 row((
-                    button("−")
+                    button(crate::res::str::decrement())
+                        .icon(Symbol::Remove)
+                        .icon_only()
                         .bordered()
                         .action(move || count.update(|c| *c = (*c - 1).max(MIN_ITEMS)))
                         .id(day::id!(layout_remove)),
                     label(move || count.get().to_string())
                         .tabular()
                         .id(day::id!(layout_count)),
-                    button("+")
+                    button(crate::res::str::increment())
+                        .icon(Symbol::Add)
+                        .icon_only()
                         .prominent()
                         .action(move || count.update(|c| *c = (*c + 1).min(MAX_ITEMS)))
                         .id(day::id!(layout_add)),

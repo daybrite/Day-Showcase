@@ -93,7 +93,7 @@ fn count_badge(
 ) -> impl Piece {
     let lit = move || count.get() > 0;
     label(text)
-        .font(Font::Caption)
+        .font(gallery::chip_font())
         .weight(FontWeight::Medium)
         .color(move || {
             if lit() {
@@ -104,7 +104,7 @@ fn count_badge(
         })
         .single_line()
         .id(id)
-        .padding(Insets::symmetric(10.0, 4.0))
+        .padding(gallery::chip_padding())
         .background(move || {
             if lit() {
                 Tone::Accent.tint()
@@ -112,7 +112,7 @@ fn count_badge(
                 gallery::INSET
             }
         })
-        .corner_radius(Corner::CAPSULE)
+        .corner_radius(gallery::chip_corner())
 }
 
 // ---------------------------------------------------------------------------

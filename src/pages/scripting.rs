@@ -273,7 +273,9 @@ pub(crate) fn scripting_page() -> AnyPiece {
                             row((
                                 label(crate::res::str::scripting_delay_label())
                                     .font(Font::Footnote),
-                                button("\u{2212}")
+                                button(crate::res::str::decrement())
+                                    .icon(Symbol::Remove)
+                                    .icon_only()
                                     .bordered()
                                     .action(move || bump(-0.25))
                                     .id(day::id!(scripting_delay_dec)),
@@ -281,7 +283,9 @@ pub(crate) fn scripting_page() -> AnyPiece {
                                     .placeholder(DEFAULT_DELAY)
                                     .min_width(72.0)
                                     .id(day::id!(scripting_delay)),
-                                button("+")
+                                button(crate::res::str::increment())
+                                    .icon(Symbol::Add)
+                                    .icon_only()
                                     .bordered()
                                     .action(move || bump(0.25))
                                     .id(day::id!(scripting_delay_inc)),

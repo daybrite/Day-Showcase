@@ -3,8 +3,8 @@
 
 app_title = Day 演示
 counter_value = { $count } 次点击
-decrement = −
-increment = +
+decrement = 减少
+increment = 增加
 name_placeholder = 你的名字
 flavor_placeholder = 输入或选择口味
 flavor_add = 添加
@@ -24,6 +24,7 @@ ctl_link_text = daybrite.dev
 ctl_presses = 按下次数
 ctl_switches = 开关与滑块
 ctl_toggle = 开关
+ctl_checkbox = 复选框
 ctl_slider = 滑块
 ctl_stepped = 分档滑块
 ctl_stepper = 步进器
@@ -536,6 +537,9 @@ resources_data_section = 内置数据
 # 设置（docs/settings.md）：目录与诊断两个分组，与 Day 的“通用”分组并列。
 # “关于”窗口的标签（版本、网站）和“通用”分组的标签来自 Day 自己的目录。
 settings_show_page_descriptions = 显示页面说明
+settings_display_name = 显示名称
+settings_display_name_placeholder = 未设置
+settings_sample_count = 示例数量
 settings_catalog = 目录
 settings_catalog_subtitle = 已加星标的页面
 settings_starred_count = 已加星标的页面
