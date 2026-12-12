@@ -882,6 +882,11 @@ flow:
       only_on: [uikit, material, arkui, dom]
       title: { en: "Menus & dialogs · settings", fr: "Menus et dialogues · réglages", ar: "القوائم والحوارات · الإعدادات", zh-CN: "菜单与对话框 · 设置" }
       source: src/lib.rs
+  # A title preference must update the underlying host without replacing General.
+  - assert_visible: { id: settings_nav_title, only_on: [uikit, material, arkui] }
+  - select: { id: settings_nav_title, index: 1, only_on: [uikit, material, arkui] }
+  - select: { id: settings_nav_title, index: 2, only_on: [uikit, material, arkui] }
+  - select: { id: settings_nav_title, index: 0, only_on: [uikit, material, arkui] }
   - assert_visible: { id: settings_show_page_descriptions }
   - toggle: { id: settings_show_page_descriptions, value: true, only_on: [uikit, material] }
   - navigate: { route: controls, only_on: [uikit, material] }

@@ -541,6 +541,10 @@ resources_data_section = Données embarquées
 
 # Réglages (docs/settings.md) : les groupes Catalogue et Diagnostic à côté du groupe Général de Day.
 # Les libellés de la fenêtre À propos (Version, Site web) et du groupe Général viennent du catalogue de Day.
+settings_nav_title = Titre de navigation
+settings_nav_title_large = Grand
+settings_nav_title_inline = En ligne
+settings_nav_title_automatic = Automatique
 settings_show_page_descriptions = Afficher les descriptions des pages
 settings_display_name = Nom affiché
 settings_display_name_placeholder = Non défini

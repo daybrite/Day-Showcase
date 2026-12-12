@@ -542,6 +542,10 @@ resources_data_section = Data assets
 
 # Settings (docs/settings.md): the Catalog and Diagnostics groups beside Day's General group.
 # The About's labels (Version, Website) and the General group's come from Day's own catalog.
+settings_nav_title = Navigation title
+settings_nav_title_large = Large
+settings_nav_title_inline = Inline
+settings_nav_title_automatic = Automatic
 settings_show_page_descriptions = Show page descriptions
 settings_display_name = Display name
 settings_display_name_placeholder = Not set

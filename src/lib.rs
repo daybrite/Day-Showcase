@@ -484,6 +484,17 @@ pub(crate) fn prefs() -> day_piece_settings::Prefs {
         .unwrap_or_else(install_settings)
 }
 
+static TITLE_MODE: day_piece_settings::Pref<String> =
+    day_piece_settings::Pref::new("showcase.title-mode", || "automatic".into());
+
+fn title_mode() -> NavTitleMode {
+    match TITLE_MODE.get().as_str() {
+        "inline" => NavTitleMode::Inline,
+        "large" => NavTitleMode::Large,
+        _ => NavTitleMode::Automatic,
+    }
+}
+
 static SHOW_PAGE_DESCRIPTIONS: day_piece_settings::Pref<bool> =
     day_piece_settings::Pref::new("showcase.show-page-descriptions", || false);
 /// A sample text setting and a sample number setting: each shows the platform's row for its
@@ -517,6 +528,22 @@ fn install_settings() -> day_piece_settings::Prefs {
         .group(
             general_group(res::locales::ALL)
                 .icon(Symbol::Settings)
+                .row(
+                    rows::choice(
+                        &TITLE_MODE,
+                        res::str::settings_nav_title(),
+                        [
+                            (
+                                "automatic".to_owned(),
+                                res::str::settings_nav_title_automatic(),
+                            ),
+                            ("inline".to_owned(), res::str::settings_nav_title_inline()),
+                            ("large".to_owned(), res::str::settings_nav_title_large()),
+                        ],
+                    )
+                    .available(|| capability(Cap::NavLargeTitle) != Support::Unsupported)
+                    .id(day::id!(settings_nav_title)),
+                )
                 .row(
                     rows::toggle(
                         &SHOW_PAGE_DESCRIPTIONS,
@@ -1298,6 +1325,7 @@ fn window_body(primary: bool) -> impl Piece {
     let nav = nav(section)
         .style(NavStyle::Sidebar)
         .title(crate::res::str::app_title())
+        .title_mode(title_mode)
         .content_list(
             ContentList::new(pages::content_list::item_list_pane)
                 .width(320.0)

@@ -536,6 +536,10 @@ resources_data_section = 内置数据
 
 # 设置（docs/settings.md）：目录与诊断两个分组，与 Day 的“通用”分组并列。
 # “关于”窗口的标签（版本、网站）和“通用”分组的标签来自 Day 自己的目录。
+settings_nav_title = 导航标题
+settings_nav_title_large = 大标题
+settings_nav_title_inline = 行内
+settings_nav_title_automatic = 自动
 settings_show_page_descriptions = 显示页面说明
 settings_display_name = 显示名称
 settings_display_name_placeholder = 未设置

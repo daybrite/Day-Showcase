@@ -548,6 +548,10 @@ resources_data_section = بيانات مضمّنة
 
 # الإعدادات (docs/settings.md): مجموعتا الفهرس والتشخيص بجانب مجموعة «عام» من Day.
 # تسميات نافذة «حول» (الإصدار، الموقع) ومجموعة «عام» تأتي من فهرس Day نفسه.
+settings_nav_title = عنوان التنقل
+settings_nav_title_large = كبير
+settings_nav_title_inline = مضمّن
+settings_nav_title_automatic = تلقائي
 settings_show_page_descriptions = إظهار أوصاف الصفحات
 settings_display_name = الاسم المعروض
 settings_display_name_placeholder = غير محدد
