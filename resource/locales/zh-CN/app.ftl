@@ -552,6 +552,10 @@ about_id = 应用 ID
 about_os = 系统
 about_model = 型号
 about_locale = 语言
+about_fold = 折叠
+about_fold_none = 无
+about_fold_flat = 完全展开，{ $start }–{ $end } pt
+about_fold_half = 半展开，{ $start }–{ $end } pt
 
 # 焦点页（docs/focus.md）
 nav_focus = 焦点

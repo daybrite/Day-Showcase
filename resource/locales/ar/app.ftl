@@ -564,6 +564,10 @@ about_id = معرّف التطبيق
 about_os = النظام
 about_model = الطراز
 about_locale = اللغة
+about_fold = الطيّ
+about_fold_none = لا يوجد
+about_fold_flat = مفتوح بالكامل، { $start }–{ $end } نقطة
+about_fold_half = مفتوح جزئيًا، { $start }–{ $end } نقطة
 
 # صفحة التركيز (docs/focus.md)
 nav_focus = التركيز

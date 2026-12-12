@@ -494,22 +494,22 @@ fn apple_section() -> impl Piece {
         crate::res::str::apple_title(),
         (
             crate::widgets::support_banner(support),
-            button(crate::res::str::apple_sign_in())
-                .prominent()
-                .action(move || {
-                    result.set(crate::res::str::signin_working().format());
-                    day::task(async move {
-                        result.set(
-                            match day_part_auth::apple::sign_in(SignInWithApple::new()).await {
-                                Ok(credential) => {
-                                    crate::res::str::apple_signed_in(credential.user).format()
-                                }
-                                Err(e) => e.to_string(),
-                            },
-                        );
-                    });
-                })
-                .id(day::id!(apple_sign_in)),
+            // Apple's own button on iOS and macOS, which its guidelines ask for; a Day button
+            // with the same words elsewhere.
+            day_part_auth::apple::sign_in_button(crate::res::str::apple_sign_in(), move || {
+                result.set(crate::res::str::signin_working().format());
+                day::task(async move {
+                    result.set(
+                        match day_part_auth::apple::sign_in(SignInWithApple::new()).await {
+                            Ok(credential) => {
+                                crate::res::str::apple_signed_in(credential.user).format()
+                            }
+                            Err(e) => e.to_string(),
+                        },
+                    );
+                });
+            })
+            .id(day::id!(apple_sign_in)),
             label(move || result.get())
                 .font(Font::Footnote)
                 .id(day::id!(apple_result)),

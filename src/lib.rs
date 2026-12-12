@@ -516,7 +516,7 @@ fn install_settings() -> day_piece_settings::Prefs {
         // (`language-picker`), from Day's catalog.
         .group(
             general_group(res::locales::ALL)
-                .icon(res::vectors::nav_settings)
+                .icon(Symbol::Settings)
                 .row(
                     rows::toggle(
                         &SHOW_PAGE_DESCRIPTIONS,
@@ -536,7 +536,7 @@ fn install_settings() -> day_piece_settings::Prefs {
         )
         .group(
             Group::new("catalog", res::str::settings_catalog())
-                .icon(res::vectors::star)
+                .icon(Symbol::Star)
                 .subtitle(res::str::settings_catalog_subtitle())
                 // Live: starring a page from the sidebar, the toolbar or the menu moves it.
                 .row(
@@ -560,7 +560,7 @@ fn install_settings() -> day_piece_settings::Prefs {
             // on: the native toolkit compiled into the binary, the OS and device, the bundle id,
             // the active locale and the most recent app-lifecycle phase (docs/lifecycle.md).
             Group::new("diagnostics", res::str::settings_diagnostics())
-                .icon(res::vectors::nav_about)
+                .icon(Symbol::Info)
                 .subtitle(res::str::settings_diagnostics_subtitle())
                 .row(
                     rows::info(res::str::about_toolkit(), day::toolkit_name().to_string())
@@ -592,11 +592,33 @@ fn install_settings() -> day_piece_settings::Prefs {
                 .row(
                     rows::info(res::str::menus_lifecycle(), || lifecycle_log().get())
                         .id(day::id!(about_lifecycle)),
+                )
+                .row(
+                    // Live: a foldable reports its fold as it opens, folds or changes posture
+                    // (docs/size-classes.md "Folds").
+                    rows::info(res::str::about_fold(), fold_text).id(day::id!(about_fold)),
                 ),
         )
         .install();
     PREFS.with(|p| *p.borrow_mut() = Some(prefs.clone()));
     prefs
+}
+
+/// Where the window's fold lies, across the axis it divides, and how far the device is open.
+fn fold_text() -> String {
+    let Some(fold) = day::fold() else {
+        return res::str::about_fold_none().format();
+    };
+    let (start, end) = fold.span(false);
+    let (start, end) = (day::format_decimal(start, 0), day::format_decimal(end, 0));
+    match fold.posture {
+        FoldPosture::HalfOpened => {
+            res::str::about_fold_half(res::str::AboutFoldHalf { start, end }).format()
+        }
+        FoldPosture::Flat => {
+            res::str::about_fold_flat(res::str::AboutFoldFlat { start, end }).format()
+        }
+    }
 }
 
 /// The app's About (docs/settings.md), the first destination and the About entry in Settings:
@@ -773,7 +795,9 @@ struct Dest {
     title: fn() -> day::LocalizedText,
     /// A `resource/vectors/` glyph (docs/vectors.md): resolution-independent, staged per backend
     /// as whatever its nav rows load natively (VectorDrawable / catalog entry / raster cache).
-    icon: day::VectorName,
+    /// Or a standard symbol, for the rows every app has (About, Settings), which then draw as
+    /// the platform's own glyph: an SF Symbol on Apple platforms, a Material Symbol on Android.
+    icon: day::ImageName,
     page: fn() -> AnyPiece,
 }
 
@@ -796,23 +820,27 @@ struct Row {
 fn destinations() -> Vec<Dest> {
     use crate::res::vectors;
     use Group::*;
-    let d = |group: Group,
-             section: Section,
-             title: fn() -> day::LocalizedText,
-             icon: day::VectorName,
-             page: fn() -> AnyPiece| Dest {
-        section,
-        group,
-        title,
-        icon,
-        page,
-    };
+    fn d(
+        group: Group,
+        section: Section,
+        title: fn() -> day::LocalizedText,
+        icon: impl Into<day::ImageName>,
+        page: fn() -> AnyPiece,
+    ) -> Dest {
+        Dest {
+            section,
+            group,
+            title,
+            icon: icon.into(),
+            page,
+        }
+    }
     let mut all = vec![
         d(
             Overview,
             Section::About,
             crate::res::str::nav_about,
-            vectors::nav_about,
+            Symbol::Info,
             about_page,
         ),
         d(
@@ -1183,7 +1211,7 @@ fn destinations() -> Vec<Dest> {
             App,
             Section::Settings,
             crate::res::str::prefs_window_title,
-            vectors::nav_settings,
+            Symbol::Settings,
             settings_page,
         ));
     }

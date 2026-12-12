@@ -558,6 +558,10 @@ about_id = App ID
 about_os = OS
 about_model = Model
 about_locale = Locale
+about_fold = Fold
+about_fold_none = None
+about_fold_flat = Open flat, { $start }–{ $end } pt
+about_fold_half = Half open, { $start }–{ $end } pt
 
 # Focus page (docs/focus.md)
 nav_focus = Focus

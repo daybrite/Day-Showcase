@@ -557,6 +557,10 @@ about_id = Identifiant
 about_os = Système
 about_model = Modèle
 about_locale = Langue
+about_fold = Pli
+about_fold_none = Aucun
+about_fold_flat = Ouvert à plat, { $start }–{ $end } pt
+about_fold_half = Entrouvert, { $start }–{ $end } pt
 
 # Page Focus (docs/focus.md)
 nav_focus = Focus
