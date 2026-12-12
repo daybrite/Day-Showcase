@@ -364,7 +364,7 @@ dependencies = [
 
 [[package]]
 name = "day-part-auth"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "day-async",
  "day-bridge",
