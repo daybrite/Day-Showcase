@@ -171,16 +171,12 @@ mod engine {
             let task = day::task(async move {
                 let result = worker
                     .observe(move |db| {
-                        let count = db
-                            .query::<Track>()
-                            .filter(fetch.pred.clone())
-                            .live_count()
-                            .try_get()?;
+                        // One-shot reads: the projection reruns after each commit anyway.
+                        let count = db.query::<Track>().filter(fetch.pred.clone()).count()?;
                         let rows = db
                             .query::<Track>()
                             .filter(fetch.pred.clone())
                             .sort(Track::id().asc())
-                            .live()
                             .try_collect()?;
                         let resident = db.cache::<Track>().with_untracked(|rows| rows.len());
                         Ok((rows, count, resident))
