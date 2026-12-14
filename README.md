@@ -47,6 +47,10 @@ Recent framework examples:
   readout. On Android, share text or a web link to Day Showcase from another app.
 - **List → Options → Inset grouped:** compare the native grouped style with the plain list,
   including section headers, selection, and row reordering.
+- **Controls → Composed** shows custom artwork on a native button. Press it to
+  check the shared count and the press, hover and focus feedback.
+- **Stack** uses the Navigation Title preference when opening the first detail.
+  Push a second detail to see the default compact title on mobile.
 - **Stack → Arm 3 Back presses:** an app-level Back handler with a persistent test bar. Pushed
   pages and covers handle Back before the app counter; the fullscreen cover also has its own
   Dismiss toolbar action on iOS. On Android, try the system Back gesture as well as the test bar.

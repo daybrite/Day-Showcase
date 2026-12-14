@@ -1491,3 +1491,6 @@ async_data_loading = 正在加载…
 async_data_failed = 请求失败。
 async_data_refreshing = 正在刷新…
 async_data_retained = 刷新失败，仍显示之前的数据。
+
+nav_gpu_surface = GPU 表面
+detail_gpu_surface = 环绕由 GPU 模拟和绘制的螺旋星系。

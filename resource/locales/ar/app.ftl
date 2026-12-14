@@ -1528,3 +1528,6 @@ async_data_loading = جارٍ التحميل…
 async_data_failed = فشل الطلب.
 async_data_refreshing = جارٍ التحديث…
 async_data_retained = فشل التحديث؛ لا تزال البيانات السابقة معروضة.
+
+nav_gpu_surface = سطح الرسومات
+detail_gpu_surface = استكشف مجرّة حلزونية تحاكيها وحدة معالجة الرسومات وترسمها.

@@ -1507,3 +1507,6 @@ async_data_loading = Chargement…
 async_data_failed = La requête a échoué.
 async_data_refreshing = Actualisation…
 async_data_retained = Échec de l’actualisation ; les données précédentes restent affichées.
+
+nav_gpu_surface = Surface GPU
+detail_gpu_surface = Explorez une galaxie spirale simulée et dessinée par le processeur graphique.

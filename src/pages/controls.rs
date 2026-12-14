@@ -155,14 +155,11 @@ impl Catalog {
     }
 }
 
-/// A button composed from a glyph and a label rather than a native control. Its look follows an
-/// `InteractionState`: a wash while hovered, a deeper one and a ring while pressed, a ring while
-/// it holds focus. Native buttons draw these states themselves; this is how a composed one
-/// gets them.
+/// Custom artwork follows the native button's hover, press and focus events.
 fn composed_button(st: Catalog) -> impl Piece {
     let state = InteractionState::new();
     let accent = crate::palette::SKY;
-    row((
+    let content = row((
         vector(crate::res::vectors::nav_controls)
             .tint(accent)
             .frame(18.0, 18.0),
@@ -188,11 +185,12 @@ fn composed_button(st: Catalog) -> impl Piece {
             .fill(fill)
             .corner_radius(Corner::CAPSULE)
             .border(accent, ring)
-    })
-    .interaction(state)
-    .on_tap(move || st.press())
-    .a11y(|a| a.role(Role::Button).label(crate::res::str::ctl_press()))
-    .id(day::id!(btn_composed))
+    });
+    button(crate::res::str::ctl_press())
+        .content(content)
+        .interaction(state)
+        .action(move || st.press())
+        .id(day::id!(btn_composed))
 }
 
 /// The button in each of its styles. Every one counts a press, so the readout beside them

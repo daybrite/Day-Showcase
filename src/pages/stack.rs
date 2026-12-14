@@ -19,6 +19,12 @@ impl Route for Drill {
             Drill::Item { id } => format!("item-{id}"),
         }
     }
+    fn title(&self) -> String {
+        match self {
+            Self::Depth(n) => crate::res::str::stack_detail_title(n.to_string()).format(),
+            Self::Item { id } => crate::res::str::stack_item_title(id.to_string()).format(),
+        }
+    }
     fn from_key(key: &str) -> Option<Self> {
         if let Some(id) = key.strip_prefix("item-") {
             return id.parse().ok().map(|id| Drill::Item { id });
@@ -272,6 +278,13 @@ pub(crate) fn stack_page() -> AnyPiece {
         .padding(20.0),
     );
     nav_stack(path, root)
+        .page_style(|key| match key {
+            // The first detail follows Settings. Deeper pages keep the compact bar.
+            Some(Drill::Depth(1) | Drill::Item { .. }) => {
+                PageStyle::new().title_mode(crate::title_mode())
+            }
+            _ => PageStyle::new(),
+        })
         .destination(move |d: &Drill| {
             // The typed value arrives parsed: match, don't split strings.
             let (title, depth) = match d {

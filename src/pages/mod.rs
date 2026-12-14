@@ -17,6 +17,7 @@ pub(crate) mod feedback;
 pub(crate) mod feeds;
 pub(crate) mod focus;
 pub(crate) mod gestures;
+pub(crate) mod gpu_surface;
 pub(crate) mod grid;
 pub(crate) mod images;
 pub(crate) mod keyboard;

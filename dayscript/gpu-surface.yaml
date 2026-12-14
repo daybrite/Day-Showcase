@@ -1,0 +1,10 @@
+name: showcase-gpu-surface
+description: Open the Galaxy page, change its palette, and pause and resume the simulation.
+flow:
+  - navigate: { route: gpu-surface }
+  - wait_for: { id: demo_piece }
+  - select: { id: demo_palette, index: 1 }
+  - tap: { id: demo_pause }
+  - assert_text: { id: demo_pause, key: day_piece_gpu_surface_wgpu::demo_resume }
+  - tap: { id: demo_pause }
+  - assert_text: { id: demo_pause, key: day_piece_gpu_surface_wgpu::demo_pause }

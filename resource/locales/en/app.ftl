@@ -1517,3 +1517,6 @@ async_data_loading = Loading…
 async_data_failed = The request failed.
 async_data_refreshing = Refreshing…
 async_data_retained = Refresh failed; previous data is still shown.
+
+nav_gpu_surface = GPU Surface
+detail_gpu_surface = Orbit a spiral galaxy simulated and drawn on the GPU.

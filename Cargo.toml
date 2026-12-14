@@ -121,6 +121,7 @@ day-piece-lottie-gallery = "0.*"
 # against a checkout.
 day-piece-charts = "0.*"
 day-piece-charts-gallery = "0.*"
+day-piece-gpu-surface-wgpu = { version = "0.*", features = ["galaxy"] }
 # The Maps page offers OpenStreetMap via the canvas renderer plus the target's native provider. Its sample island supports
 # offline walkthroughs. From crates.io like the other pieces; `day patch --local
 # ../day-piece-map` builds against a checkout.
