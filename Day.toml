@@ -10,7 +10,7 @@ id = "dev.daybrite.showcase"
 # default is the id\'s last segment, which is not what this app published.
 scheme = "dayshowcase"
 title = "Day Showcase"
-build = 44
+build = 48
 targets = [
   "macos-appkit",
   "macos-gtk",
