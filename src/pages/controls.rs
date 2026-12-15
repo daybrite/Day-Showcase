@@ -278,6 +278,14 @@ fn buttons_section(st: Catalog) -> impl Piece {
                     }
                 })
                 .icon_only()
+                .icon_tint(move || {
+                    if playing.get() {
+                        crate::palette::CORAL
+                    } else {
+                        crate::palette::TEAL
+                    }
+                })
+                .selected(playing)
                 .action(move || playing.set(!playing.get()))
                 .id(day::id!(btn_icon_only)),
             ),
@@ -429,6 +437,8 @@ fn text_section(st: Catalog) -> impl Piece {
             labeled(
                 crate::res::str::ctl_text_field(),
                 text_field(st.name)
+                    .outlined()
+                    .leading_icon(Symbol::Edit)
                     .placeholder(crate::res::str::name_placeholder())
                     .id(day::id!(name_field)),
             ),
