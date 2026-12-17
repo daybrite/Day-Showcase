@@ -1228,7 +1228,7 @@ dependencies = [
 
 [[package]]
 name = "day-showcase"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "day-app",
  "day-build",
