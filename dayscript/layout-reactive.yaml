@@ -1,5 +1,5 @@
 name: layout-reactive
-description: Expand and collapse a disclosure group, then resize and translate a mounted shape.
+description: Resize a shape, expand a form, then change line spacing and baseline alignment.
 flow:
   - wait_for: { id: nav }
   - navigate: { route: layout }
@@ -44,3 +44,17 @@ flow:
   - input: { id: layout_disclosure_nickname, text: "" }
   - tap: { id: layout_disclosure_header }
   - assert_missing: { id: layout_disclosure_details }
+  - navigate: { route: text }
+  - assert_route: { route: text }
+  - scroll_to: { id: text_spacing_lines }
+  - set_value: { id: text_spacing_lines, value: 2.0 }
+  - assert_visible: { id: text_spacing_sample }
+  - set_value: { id: text_spacing_lines, value: 1.2 }
+  - scroll_to: { id: text_baseline_toggle }
+  - assert_visible: { id: text_baseline_total:baseline }
+  - toggle: { id: text_baseline_toggle, value: false }
+  - assert_visible: { id: text_baseline_total:centered }
+  - assert_missing: { id: text_baseline_total:baseline }
+  - toggle: { id: text_baseline_toggle, value: true }
+  - assert_visible: { id: text_baseline_total:baseline }
+  - assert_missing: { id: text_baseline_total:centered }
