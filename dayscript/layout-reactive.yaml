@@ -65,3 +65,8 @@ flow:
   - toggle: { id: text_baseline_toggle, value: true }
   - assert_visible: { id: text_baseline_total:baseline }
   - assert_missing: { id: text_baseline_total:centered }
+  # The second label expands horizontally. It still shares the caption's text spacing.
+  - scroll_to: { id: text_script:cjk }
+  - assert_visible: { id: text_script:cjk }
+  - scroll_to: { id: text_script:rtl-in-ltr }
+  - assert_visible: { id: text_script:rtl-in-ltr }

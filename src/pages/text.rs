@@ -527,7 +527,6 @@ fn decorations(on: bool) -> impl Piece {
                             .id(day::id!(text_figures_oldstyle)),
                     ),
                 ))
-                .spacing(2.0)
                 .align(HAlign::Leading),
             ),
         ),
@@ -801,7 +800,6 @@ fn scripts(on: bool) -> impl Piece {
                     .grow(Dimension::Width),
             ),
         ))
-        .spacing(2.0)
         .align(HAlign::Leading)
         .grow(Dimension::Width)
     };
