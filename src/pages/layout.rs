@@ -183,8 +183,9 @@ fn stacks_section() -> impl Piece {
                 .fill(crate::palette::CORAL)
                 .frame(56.0, 64.0),
         ))
+        // This example shows the toolkit's natural row gap. The fit examples below
+        // use explicit spacing so their wrap thresholds are comparable.
         .align(align)
-        .spacing(Space::M)
         .id(day::id!(layout_stack))
     };
     crate::gallery::panel(

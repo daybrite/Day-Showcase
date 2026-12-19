@@ -28,6 +28,13 @@ flow:
       name: layout-reactive-reset
       title: { en: "Layout controls", fr: "Contrôles de disposition", ar: "عناصر التحكم بالتخطيط", zh-CN: "布局控件" }
       source: src/pages/layout.rs
+  # Alignment changes should keep the tallest swatch's height at every toolkit gap.
+  - scroll_to: { id: layout_stack }
+  - assert_frame: { id: layout_stack, height: 64 }
+  - select: { id: layout_align, index: 0 }
+  - assert_frame: { id: layout_stack, height: 64 }
+  - select: { id: layout_align, index: 1 }
+  - assert_frame: { id: layout_stack, height: 64 }
   - scroll_to: { id: layout_disclosure_header }
   - assert_missing: { id: layout_disclosure_details }
   - tap: { id: layout_disclosure_header }
