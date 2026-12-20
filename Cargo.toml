@@ -129,6 +129,11 @@ day-piece-map = "0.*"
 day-piece-map-canvas = "0.*"
 day-piece-map-apple = "0.*"
 day-piece-map-google = "0.*"
+# The PDF page's viewer. One renderer on every backend, Hayro drawing onto Day's canvas, so there
+# is no per-backend feature line and the web shows the same pages. Its sample document is this
+# app's own (resource/assets/pdf). From crates.io like the other pieces; `day patch --local
+# ../day-piece-pdf` builds against a checkout.
+day-piece-pdf = "0.*"
 
 # day-piece-camera renders on iOS, Android and HarmonyOS; the front-end compiles everywhere and
 # `day_piece_camera::support()` decides at run time whether the Camera page is listed. Its own
@@ -156,6 +161,31 @@ undocumented_unsafe_blocks = "warn"
 # `unwrap()` aborts the app with no explanation. Return the error, or use `expect("…")` with the
 # invariant that makes the failure impossible. Tests are exempt (clippy.toml).
 unwrap_used = "warn"
+
+# The PDF page's viewer draws every pixel of a page in Rust, and unoptimized that takes about a
+# second a page. Debug builds optimize the crates that do the drawing, so a page arrives in a
+# debug build about as soon as it does in a release build, and a walkthrough's capture of the
+# page shows it drawn. The list is the renderer, its rasterizer, and its font, image and
+# compression decoders.
+[profile.dev.package]
+hayro = { opt-level = 2 }
+hayro-interpret = { opt-level = 2 }
+hayro-syntax = { opt-level = 2 }
+hayro-font = { opt-level = 2 }
+hayro-cmap = { opt-level = 2 }
+vello_cpu = { opt-level = 2 }
+vello_common = { opt-level = 2 }
+fearless_simd = { opt-level = 2 }
+kurbo = { opt-level = 2 }
+peniko = { opt-level = 2 }
+color = { opt-level = 2 }
+skrifa = { opt-level = 2 }
+read-fonts = { opt-level = 2 }
+zune-jpeg = { opt-level = 2 }
+pic-scale = { opt-level = 2 }
+moxcms = { opt-level = 2 }
+pxfm = { opt-level = 2 }
+zlib-rs = { opt-level = 2 }
 
 # Its own workspace root, which is what `day new app` generates too. Without this, cloning the app
 # into a directory that is itself a cargo workspace (daybrite/day's CI checks it out inside the

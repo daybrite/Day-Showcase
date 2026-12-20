@@ -2019,6 +2019,37 @@ flow:
   - select: { id: lottie_animation, index: 7, only_on: [ios-uikit] }
   - assert_text: { id: lottie_model_frames, text: "93 @ 30 fps", only_on: [ios-uikit] }
 
+  # PDF (day-piece-pdf): one renderer on every target, Hayro drawing onto Day's canvas. The page
+  # opens on its bundled tour (resource/assets/pdf/tour.pdf), so this section touches neither
+  # the network nor a file picker; dayscript/pdf.yaml opens a file as well. The page label
+  # follows the viewer, which the buttons only ask: each assertion on it proves that a
+  # document was read and a page was turned.
+  - navigate: { route: pdf }
+  - assert_route: { route: pdf }
+  - wait_for: { id: pdf_viewer }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 1, count: 5 }, timeout_secs: 15 }
+  - assert_text: { id: pdf_status, key: pdf_sample_name }
+  # The label is set when the document is read, a moment before its first page is drawn.
+  - pause: { secs: 1.5 }
+  - screenshot:
+      name: pdf
+      title: { en: "PDF", fr: "PDF", ar: "PDF", zh-CN: "PDF" }
+      source: src/pages/pdf.rs
+  # The third page holds the photographs, the picture with transparency and the pixel images.
+  - tap: { id: pdf_next }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 2, count: 5 } }
+  - tap: { id: pdf_next }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 3, count: 5 } }
+  - pause: { secs: 1.5 }
+  - screenshot:
+      name: pdf-pictures
+      title: { en: "PDF · pictures", fr: "PDF · images", ar: "PDF · الصور", zh-CN: "PDF · 图片" }
+      source: src/pages/pdf.rs
+  # Back to the first page so the page reads pristine if a later variant revisits it.
+  - tap: { id: pdf_previous }
+  - tap: { id: pdf_previous }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 1, count: 5 } }
+
   # Native web view (docs/webview.md): each toolkit's native browser, on the page's default
   # Embedded tab: a whole site bundled under resource/assets/web/minisite/, served through
   # web_view_inline on the backends with a local-content arm. The walkthrough never selects the

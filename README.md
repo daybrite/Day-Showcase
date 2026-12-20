@@ -59,10 +59,10 @@ Recent framework examples:
 list behaviors. These examples require the matching Day changes when building from a checkout;
 use `day launch --patch-local ../day -t macos-appkit` until those APIs are published.
 
-Thirty-four screens in eight groups, each a working demo of the pieces it names: an overview;
+More than fifty screens in eight groups, each a working demo of the pieces it names: an overview;
 the controls (a catalogue of every control Day ships, text, text editing, date and time, focus, keyboard);
 layout and grid; navigation and window chrome; data (list, tree, model, query); graphics and
-media (canvas, charts, animation, resources, video, Lottie, map, web view); the platform (device and
+media (canvas, charts, animation, resources, video, Lottie, map, PDF, web view); the platform (device and
 sensors, network and HTTP, notifications and badge, push notifications, speech, sound and
 haptics, files and storage, security); and
 the app's own tooling (localization, scripting, tweaks, benchmark, crash reporting). A page whose
@@ -100,6 +100,9 @@ platform cannot run stays, with a note.
   permissions, the keychain and the biometric prompt, OpenID Connect sign-in through the system's
   auth browser with passkeys, Sign in with Apple and Google, a media player, the system web view,
   per-platform widget tweaks, and a crash report you can trigger on purpose.
+- **PDF.** A document viewer that draws the same pages on every platform, the web included,
+  with one renderer written in Rust. It opens on a bundled five-page tour of embedded fonts,
+  photographs, transparency, gradients and links, and the Open button shows any other PDF.
 
 Every screen is translated into English, French, Arabic, and Simplified Chinese. Switching the
 language at runtime lays every screen out again, mirrored for Arabic.

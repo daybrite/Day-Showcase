@@ -19,11 +19,13 @@
 use day::prelude::*;
 use day_part_location::{Accuracy, LocationError};
 use day_part_permissions::{self as perms, Permission};
+use day_piece_map::tour::{Tour, WORLD_CAPITALS};
 use day_piece_map::{LngLat, MapStatus, MapView, Marker, MarkerId};
 // Keep provider dependencies available for Day's automatic backend feature discovery.
 use day_piece_map_apple as _;
 use day_piece_map_canvas::{CanvasMapView, map, sample};
 use day_piece_map_google as _;
+use std::{cell::RefCell, ops::ControlFlow, rc::Rc};
 
 use crate::res::str as tr;
 use crate::widgets::heading;
@@ -169,6 +171,7 @@ pub(crate) fn map_page() -> AnyPiece {
     let view = MapView::new(center, zoom);
     let canvas_view = CanvasMapView::with_view(view);
     let provider = Signal::new(Provider::Canvas);
+    let world_tour = WorldTour::new(view);
     // Which sight each marker on the map stands for, so the tap readout names it.
     let marks: Signal<Vec<(MarkerId, Sight)>> = Signal::new(Vec::new());
     let flights = Signal::new(0usize);
@@ -242,56 +245,74 @@ pub(crate) fn map_page() -> AnyPiece {
         .icon(Symbol::Location)
         .icon_only()
         .enabled(move || locating.get() != Some(Locating::Busy))
-        .action(move || {
-            locating.set(Some(Locating::Busy));
-            day::task(async move {
-                if !perms::request_future(Permission::Location)
-                    .await
-                    .is_granted()
-                {
-                    locating.set(Some(Locating::Failed("denied")));
-                    return;
-                }
-                match day_part_location::current_future(Accuracy::Balanced).await {
-                    Ok(fix) => {
-                        let at = LngLat::new(fix.longitude, fix.latitude);
-                        here.set(Some(at));
-                        view.fly_to(at, FLY_ZOOM);
-                        locating.set(None);
+        .action({
+            let tour = world_tour.clone();
+            move || {
+                tour.pause();
+                locating.set(Some(Locating::Busy));
+                day::task(async move {
+                    if !perms::request_future(Permission::Location)
+                        .await
+                        .is_granted()
+                    {
+                        locating.set(Some(Locating::Failed("denied")));
+                        return;
                     }
-                    Err(error) => locating.set(Some(Locating::Failed(failure(&error)))),
-                }
-            });
+                    match day_part_location::current_future(Accuracy::Balanced).await {
+                        Ok(fix) => {
+                            let at = LngLat::new(fix.longitude, fix.latitude);
+                            here.set(Some(at));
+                            view.fly_to(at, FLY_ZOOM);
+                            locating.set(None);
+                        }
+                        Err(error) => locating.set(Some(Locating::Failed(failure(&error)))),
+                    }
+                });
+            }
         })
         .id(day::id!(map_locate));
 
-    // The camera calls: fly between the two sights, frame both, turn by 45°, back to north up.
+    // The camera calls: fly between the two sights, frame both, turn by 45°, back to north up,
+    // and the World Tour. Each call takes the camera from a tour in progress.
+    let paused = {
+        let tour = world_tour.clone();
+        move |then: fn(MapView, Source, Signal<usize>)| {
+            let tour = tour.clone();
+            move || {
+                tour.pause();
+                then(view, source.get_untracked(), flights);
+            }
+        }
+    };
     let buttons = row((
         button(tr::map_fly())
             .bordered()
-            .action(move || {
+            .action(paused(|view, source, flights| {
                 let n = flights.get_untracked() + 1;
                 flights.set(n);
-                view.fly_to(source.get_untracked().sights()[n % 2].at(), FLY_ZOOM);
-            })
+                view.fly_to(source.sights()[n % 2].at(), FLY_ZOOM);
+            }))
             .id(day::id!(map_fly)),
         button(tr::map_fit())
             .bordered()
-            .action(move || {
-                let [a, b] = source.get_untracked().sights().map(Sight::at);
+            .action(paused(|view, source, _| {
+                let [a, b] = source.sights().map(Sight::at);
                 let sw = LngLat::new(a.lng.min(b.lng), a.lat.min(b.lat));
                 let ne = LngLat::new(a.lng.max(b.lng), a.lat.max(b.lat));
                 view.fit_bounds(sw, ne, FIT_PADDING);
-            })
+            }))
             .id(day::id!(map_fit)),
         button(tr::map_rotate())
             .bordered()
-            .action(move || view.rotate_to(view.bearing.get_untracked() + 45.0))
+            .action(paused(|view, _, _| {
+                view.rotate_to(view.bearing.get_untracked() + 45.0);
+            }))
             .id(day::id!(map_rotate)),
         button(tr::map_north())
             .bordered()
-            .action(move || view.reset_north())
+            .action(paused(|view, _, _| view.reset_north()))
             .id(day::id!(map_north)),
+        world_tour.clone().button(),
     ))
     .spacing(Space::S)
     .fit(RowFit::Wrap { run_spacing: 8.0 });
@@ -403,6 +424,7 @@ pub(crate) fn map_page() -> AnyPiece {
         )
         .grow(Dimension::Both),
         buttons,
+        world_tour.caption(),
         readout,
         tap,
         note,
@@ -453,4 +475,121 @@ fn map_failure(code: &str) -> String {
         _ => tr::map_load_failed(),
     }
     .format()
+}
+
+/// The World Tour: flies the shared camera through the world's capitals, a step each display
+/// frame, so every provider follows the same path. Its button starts and pauses the tour, and
+/// a gesture on the map pauses it too. It resumes where it stopped, or flies on from wherever
+/// the user left the map.
+#[derive(Clone)]
+struct WorldTour {
+    view: MapView,
+    running: Signal<bool>,
+    /// The stop it is heading for or showing: its name, number and the number of stops.
+    stop: Signal<Option<(String, usize, usize)>>,
+    tour: Rc<RefCell<Option<Tour>>>,
+    frames: Rc<RefCell<Option<day::frame::FrameHandle>>>,
+}
+
+impl WorldTour {
+    fn new(view: MapView) -> WorldTour {
+        let tour = WorldTour {
+            view,
+            running: Signal::new(false),
+            stop: Signal::new(None),
+            tour: Rc::default(),
+            frames: Rc::default(),
+        };
+        // A gesture on the map takes the camera over from the tour.
+        let paused = tour.clone();
+        day::reactive::bind_seeded(
+            view.gesture.get_untracked(),
+            move || view.gesture.get(),
+            move |_: &u64| paused.pause(),
+        );
+        tour
+    }
+
+    fn pause(&self) {
+        drop(self.frames.borrow_mut().take());
+        self.running.set(false);
+    }
+
+    fn toggle(&self) {
+        if self.running.get_untracked() {
+            self.pause();
+            return;
+        }
+        let (center, zoom) = (
+            self.view.center.get_untracked(),
+            self.view.zoom.get_untracked(),
+        );
+        {
+            let mut slot = self.tour.borrow_mut();
+            match slot.as_mut() {
+                Some(tour) if !tour.is_finished() => tour.resume(center, zoom),
+                _ => *slot = Some(Tour::new(WORLD_CAPITALS, center, zoom)),
+            }
+        }
+        let (view, tour, running, stop) = (self.view, self.tour.clone(), self.running, self.stop);
+        let handle = day::frame::subscribe(move |frame| {
+            let mut slot = tour.borrow_mut();
+            let Some(tour) = slot.as_mut() else {
+                return ControlFlow::Break(());
+            };
+            // A stall (the app in the background, say) resumes rather than skipping ahead.
+            let (center, zoom) = tour.advance(frame.delta.as_secs_f64().min(0.25));
+            view.jump_to(center, zoom);
+            let (index, count) = tour.progress();
+            let next = tour.stop().map(|s| (s.name.to_owned(), index + 1, count));
+            if next != stop.get_untracked() {
+                stop.set(next);
+            }
+            if tour.is_finished() {
+                running.set(false);
+                return ControlFlow::Break(());
+            }
+            ControlFlow::Continue(())
+        });
+        *self.frames.borrow_mut() = Some(handle);
+        self.running.set(true);
+    }
+
+    fn button(self) -> impl Piece {
+        let running = self.running;
+        button(tr::map_world_tour())
+            .bordered()
+            .icon(move || {
+                if running.get() {
+                    Symbol::Pause
+                } else {
+                    Symbol::Play
+                }
+            })
+            .action(move || self.toggle())
+            .id(day::id!(map_world_tour))
+    }
+
+    /// The stop the tour is at, while it has one: nothing otherwise.
+    fn caption(&self) -> impl Piece {
+        let stop = self.stop;
+        when(
+            move || stop.get().is_some(),
+            move || {
+                label(move || {
+                    stop.get().map_or_else(String::new, |(name, index, count)| {
+                        tr::map_world_tour_stop(tr::MapWorldTourStop {
+                            name,
+                            index: i64::try_from(index).unwrap_or(0),
+                            count: i64::try_from(count).unwrap_or(0),
+                        })
+                        .format()
+                    })
+                })
+                .font(Font::Footnote)
+                .tabular()
+                .id(day::id!(map_tour_stop))
+            },
+        )
+    }
 }

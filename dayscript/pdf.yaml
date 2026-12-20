@@ -1,0 +1,61 @@
+# Copyright © The Daybrite Project
+# SPDX-License-Identifier: MPL-2.0
+name: showcase-pdf
+description: Open the PDF page on its bundled tour, turn pages, zoom, and open a file.
+flow:
+  - navigate: { route: pdf }
+  - assert_route: { route: pdf }
+  - wait_for: { id: pdf_viewer }
+
+  # The tour opens by itself: five pages, named over the document.
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 1, count: 5 } }
+  - assert_text: { id: pdf_status, key: pdf_sample_name }
+  - assert_native: { id: pdf_previous, enabled: false }
+  - assert_native: { id: pdf_sample, enabled: false }
+  - pause: { secs: 1.0 }
+  - screenshot: pdf
+
+  # Turning pages. The label follows the viewer, which the buttons only ask.
+  - tap: { id: pdf_next }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 2, count: 5 } }
+  - assert_native: { id: pdf_previous, enabled: true }
+  - pause: { secs: 1.0 }
+  - screenshot: pdf-fonts
+  - tap: { id: pdf_next }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 3, count: 5 } }
+  - pause: { secs: 1.0 }
+  - screenshot: pdf-pictures
+  - tap: { id: pdf_next }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 4, count: 5 } }
+  - pause: { secs: 1.0 }
+  - screenshot: pdf-drawing
+  - tap: { id: pdf_next }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 5, count: 5 } }
+  - assert_native: { id: pdf_next, enabled: false }
+  - pause: { secs: 1.0 }
+  - screenshot: pdf-wide
+
+  # Zooming in leaves the fit, and the fit button returns to it.
+  - assert_native: { id: pdf_zoom_fit, enabled: false }
+  - tap: { id: pdf_zoom_in }
+  - assert_native: { id: pdf_zoom_fit, enabled: true }
+  - pause: { secs: 1.0 }
+  - screenshot: pdf-zoomed
+  - tap: { id: pdf_zoom_fit }
+  - assert_native: { id: pdf_zoom_fit, enabled: false }
+  - tap: { id: pdf_previous }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 4, count: 5 } }
+
+  # A document from a file. The file is the tour in this repository, which the GTK, Qt and
+  # Windows targets can reach by its path. A phone and a browser tab cannot, and the AppKit
+  # app is sandboxed: it reads the file a person picks in the system's panel, and no path a
+  # script names. The document opens under its file name, and Sample returns to the bundled copy.
+  - dialog_mode: { mode: scripted, only_on: [gtk, qt, windows] }
+  - tap: { id: pdf_open, only_on: [gtk, qt, windows] }
+  - respond: { path: "${project}/resource/assets/pdf/tour.pdf", only_on: [gtk, qt, windows] }
+  - assert_text: { id: pdf_status, text: "tour.pdf", only_on: [gtk, qt, windows] }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 1, count: 5 }, only_on: [gtk, qt, windows] }
+  - tap: { id: pdf_sample, only_on: [gtk, qt, windows] }
+  - assert_text: { id: pdf_status, key: pdf_sample_name }
+  - assert_text: { id: pdf_position, key: pdf_position, args: { page: 1, count: 5 }, only_on: [gtk, qt, windows] }
+  - assert_native: { id: pdf_sample, enabled: false }
