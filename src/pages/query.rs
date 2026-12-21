@@ -296,7 +296,10 @@ pub(crate) fn query_page() -> AnyPiece {
         // A custom row: the list gives it the platform's side margins (docs/list.md).
         row((
             label(move || slot.title().read()).grow(Dimension::Both),
-            when(move || slot.starred().read(), || label("★")),
+            when(
+                move || slot.starred().read(),
+                || label("★").a11y(|a| a.label(crate::res::str::query_starred_mark())),
+            ),
         ))
         .spacing(Space::S)
         .id_of(move || day::id!(query_row, slot.item().key()))

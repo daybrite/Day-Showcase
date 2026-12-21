@@ -226,8 +226,12 @@ pub(crate) fn model_page() -> AnyPiece {
                         move |&id| {
                             let it = tasks().elem(id);
                             row((
-                                text_field(it.title()).id(day::id!(model_name)),
-                                toggle(it.done()).id(day::id!(model_done)),
+                                text_field(it.title())
+                                    .a11y(|a| a.label(crate::res::str::field_name()))
+                                    .id(day::id!(model_name)),
+                                toggle(it.done())
+                                    .a11y(|a| a.label(crate::res::str::field_done()))
+                                    .id(day::id!(model_done)),
                             ))
                             .spacing(Space::S)
                         },
@@ -258,7 +262,10 @@ pub(crate) fn model_page() -> AnyPiece {
             // A custom row: the list gives it the platform's side margins (docs/list.md).
             row((
                 label(move || slot.title().read()).grow(Dimension::Both),
-                when(move || slot.done().read(), || label("✓")),
+                when(
+                    move || slot.done().read(),
+                    || label("✓").a11y(|a| a.label(crate::res::str::field_done())),
+                ),
             ))
             .spacing(Space::S)
             .id_of(move || day::id!(model_row, slot.item().key()))

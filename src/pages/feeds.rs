@@ -477,9 +477,11 @@ fn picture_row(slot: ItemSlot<usize, usize>) -> impl Piece {
     });
     row((
         // Both axes are fixed, so the row keeps its size while the picture loads.
+        // The name beside it speaks for the picture.
         async_image(bytes)
             .rounded(8.0)
             .placeholder_color(gallery::INSET)
+            .a11y(|a| a.decorative())
             .frame(THUMB_SIDE, THUMB_SIDE),
         column((
             label(move || (PICTURES[slot.key()].name)().format())

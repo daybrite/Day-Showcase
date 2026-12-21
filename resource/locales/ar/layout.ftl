@@ -6,6 +6,7 @@
 layout_lanes_title = المسارات
 layout_lanes_note = انقر على بعض المربعات ثم غيّر حجم النافذة: تنتقل بين المسارات وتبقى مضاءة.
 layout_lanes_balanced = متوازنة
+layout_lanes_tile = المربع { $number }
 layout_weights_title = التمدد الموزون
 layout_weights_middle = حصة الوسط
 layout_weight = { $w }×

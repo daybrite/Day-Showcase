@@ -125,7 +125,9 @@ pub(crate) fn tweaks_page() -> AnyPiece {
             crate::gallery::note(crate::res::str::tweaks_label_caption()),
             row((
                 label(crate::res::str::text_selectable_toggle()).font(Font::Caption),
-                toggle(label_sel).id(day::id!(tweak_label_selectable)),
+                toggle(label_sel)
+                    .id(day::id!(tweak_label_selectable))
+                    .a11y(|a| a.label(crate::res::str::text_selectable_toggle())),
             ))
             .spacing(Space::S),
             when(

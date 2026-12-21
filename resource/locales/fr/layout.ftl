@@ -6,6 +6,7 @@
 layout_lanes_title = Colonnes
 layout_lanes_note = Touchez quelques tuiles, puis redimensionnez la fenêtre : elles changent de colonne et restent allumées.
 layout_lanes_balanced = Équilibrées
+layout_lanes_tile = Tuile { $number }
 layout_weights_title = Extension pondérée
 layout_weights_middle = Part du milieu
 layout_weight = { $w }×

@@ -754,7 +754,10 @@ fn planets_card() -> AnyPiece {
                     }
                 })
                 .corner_radius(12.0)
-                .a11y(|a| a.label(crate::res::str::keyboard_planets_row_label()))
+                .a11y(move |a| {
+                    a.label(crate::res::str::keyboard_planets_row_label())
+                        .value(move || (PLANETS[selected.get().min(last)].name)().format())
+                })
                 // The id names the rounded container, the view that takes focus, where a
                 // plain `.id` would name the row inside it.
                 .wrapper_id(day::id!(kb_planets_row))
@@ -954,6 +957,7 @@ fn suggest_card() -> AnyPiece {
             row((
                 text_field(text)
                     .placeholder(crate::res::str::keyboard_suggest_placeholder())
+                    .a11y(|a| a.label(crate::res::str::keyboard_suggest_placeholder()))
                     .on_submit(pick)
                     .select(select, move || range.get_untracked())
                     .on_key(move |key: &KeyEvent| match key.key {

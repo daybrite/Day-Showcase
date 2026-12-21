@@ -6,6 +6,7 @@
 layout_lanes_title = 分栏
 layout_lanes_note = 点亮几个方块，再调整窗口大小：它们换到别的栏，仍保持点亮。
 layout_lanes_balanced = 均衡
+layout_lanes_tile = 方块 { $number }
 layout_weights_title = 按权重扩展
 layout_weights_middle = 中间份额
 layout_weight = { $w }×

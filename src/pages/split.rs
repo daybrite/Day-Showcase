@@ -226,6 +226,10 @@ fn canvas_pane(st: Scene) -> impl Piece {
                 );
             }
         })
+        .a11y(|a| {
+            a.role(Role::Image)
+                .label(crate::res::str::split_form_title())
+        })
         .id(day::id!(split_canvas))
         .grow(Dimension::Both),
         label(move || {

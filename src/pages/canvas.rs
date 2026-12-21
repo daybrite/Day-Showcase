@@ -306,13 +306,15 @@ fn dial_card() -> AnyPiece {
             canvas(move |draw, size| {
                 staged(draw, size, |draw, size| draw_dial(draw, size, load.get()));
             })
-            .height(230.0 + 2.0 * PAD)
-            .grow(Dimension::Width)
+            // Before the size: `.a11y` annotates the node built so far, and `.height` wraps the
+            // canvas in a layout node with no native view.
             .a11y(move |a| {
                 a.role(Role::Meter)
                     .label(crate::res::str::canvas_dial_title())
                     .value(move || format!("{:.0}", shown()))
             })
+            .height(230.0 + 2.0 * PAD)
+            .grow(Dimension::Width)
             .id(day::id!(canvas_dial)),
             picker(
                 preset,
@@ -559,8 +561,11 @@ fn clock_card() -> AnyPiece {
         crate::res::str::canvas_clock_title(),
         crate::res::str::canvas_clock_subtitle(),
         canvas(move |draw, size| draw_clock(draw, size, seconds.get()))
+            .a11y(|a| {
+                a.role(Role::Image)
+                    .label(crate::res::str::canvas_clock_title())
+            })
             .frame(CLOCK_SIDE, CLOCK_SIDE)
-            .a11y(|a| a.label(crate::res::str::canvas_clock_title()))
             .id(day::id!(canvas_clock))
             .aligned(Alignment::Center)
             .grow(Dimension::Width),
@@ -720,10 +725,14 @@ fn glyph(name: day::LocalizedText, id: ElementId, paint: fn(&mut Draw)) -> impl 
                 paint,
             );
         })
+        .a11y(move |a| a.role(Role::Image).label(spoken.clone()))
         .frame(GLYPH_TILE, GLYPH_TILE)
-        .a11y(move |a| a.label(spoken.clone()))
         .id(id),
-        label(name).font(Font::Footnote).secondary(),
+        // The glyph already speaks this name.
+        label(name)
+            .font(Font::Footnote)
+            .secondary()
+            .a11y(|a| a.hidden()),
     ))
     .spacing(Space::S)
     .align(HAlign::Center)
@@ -757,9 +766,12 @@ fn compositing_card() -> AnyPiece {
                     draw_compositing(draw, size, logo.as_ref());
                 });
             })
+            .a11y(|a| {
+                a.role(Role::Image)
+                    .label(crate::res::str::canvas_compositing_title())
+            })
             .height(132.0 + 2.0 * PAD)
             .grow(Dimension::Width)
-            .a11y(|a| a.label(crate::res::str::canvas_compositing_title()))
             .id(day::id!(canvas_compositing))
             .background(stage_color)
             .corner_radius(12.0),
@@ -772,9 +784,12 @@ fn compositing_card() -> AnyPiece {
             .grow(Dimension::Width),
             gallery::note(crate::res::str::canvas_compositing_blend()),
             canvas(draw_blends)
+                .a11y(|a| {
+                    a.role(Role::Image)
+                        .label(crate::res::str::canvas_compositing_blend())
+                })
                 .height(BLEND_HEIGHT)
                 .grow(Dimension::Width)
-                .a11y(|a| a.label(crate::res::str::canvas_compositing_blend()))
                 .id(day::id!(canvas_blends))
                 .background(stage_color)
                 .corner_radius(12.0),
@@ -990,6 +1005,7 @@ fn sketch_card() -> AnyPiece {
                 };
                 strokes.with(|drawn| draw_sketch(draw, size, &letters, drawn));
             })
+            .a11y(|a| a.label(crate::res::str::canvas_sketch_title()))
             .height(200.0)
             .grow(Dimension::Width)
             .on_drag(move |drag| match drag.phase {
@@ -1000,7 +1016,6 @@ fn sketch_card() -> AnyPiece {
                     }
                 }),
             })
-            .a11y(|a| a.label(crate::res::str::canvas_sketch_title()))
             .id(day::id!(canvas_sketch)),
             // The kit's caption, laid out here so the count itself carries the id.
             row((
@@ -1248,6 +1263,10 @@ fn text_card() -> AnyPiece {
                     },
                 );
             })
+            .a11y(|a| {
+                a.role(Role::Image)
+                    .label(crate::res::str::canvas_text_title())
+            })
             .height(H)
             .grow(Dimension::Width)
             .id(day::id!(canvas_text)),
@@ -1371,6 +1390,10 @@ fn anchors_card() -> AnyPiece {
                 }
             }
         })
+        .a11y(|a| {
+            a.role(Role::Image)
+                .label(crate::res::str::canvas_anchors_title())
+        })
         .height(H)
         .grow(Dimension::Width)
         .id(day::id!(canvas_anchors)),
@@ -1434,6 +1457,7 @@ fn interaction_card() -> AnyPiece {
                     d.fill(disc(p, 2.5), CORAL);
                 }
             })
+            .a11y(|a| a.label(crate::res::str::canvas_interaction_title()))
             .height(H)
             .grow(Dimension::Width)
             .on_hover(move |at| hover.set(at))
@@ -1513,9 +1537,12 @@ fn image_card() -> AnyPiece {
                 // a stretched logo would misrepresent the very thing this card is showing.
                 draw_fitted(d, &bitmap, Rect::new(0.0, 0.0, size.width, size.height));
             })
+            .a11y(|a| {
+                a.role(Role::Image)
+                    .label(crate::res::str::canvas_image_title())
+            })
             .height(180.0)
             .grow(Dimension::Width)
-            .a11y(|a| a.label(crate::res::str::canvas_image_title()))
             .id(day::id!(canvas_image)),
             label(move || readout.get()).id(day::id!(canvas_image_readout)),
         )),

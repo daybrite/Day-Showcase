@@ -81,6 +81,7 @@ pub(crate) fn crash_page() -> AnyPiece {
                     // Read-only, no spell-correction squiggles; still selectable so the report is
                     // copyable.
                     text_area(report)
+                        .a11y(|a| a.label(crate::res::str::crash_report_section()))
                         .editable(false)
                         .spellcheck(false)
                         .min_lines(8)

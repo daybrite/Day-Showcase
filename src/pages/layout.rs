@@ -375,6 +375,13 @@ fn lanes_section() -> impl Piece {
                         .font(Font::Caption)
                         .secondary(),
                 ))
+                // A tap lights the tile, which only its fill shows: say it is a control and
+                // whether it is lit.
+                .a11y(move |a| {
+                    a.role(Role::Button)
+                        .label(crate::res::str::layout_lanes_tile(index as i64 + 1))
+                        .selected(move || on.get())
+                })
                 .height(*height)
                 .grow(Dimension::Width)
                 .on_tap(move || on.update(|on| *on = !*on))

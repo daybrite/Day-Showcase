@@ -429,6 +429,7 @@ fn photo_section() -> impl Piece {
     crate::gallery::panel(
         crate::res::str::menus_photo_section(),
         (image(crate::res::images::day_logo)
+            .a11y(|a| a.label(crate::res::str::menus_photo_label()))
             .frame(96.0, 96.0)
             .corner_radius(12.0)
             .id(day::id!(menus_photo_target))

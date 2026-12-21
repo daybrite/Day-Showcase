@@ -25,7 +25,9 @@ pub(crate) fn text_page() -> AnyPiece {
         day::id!(text_title),
         row((
             label(crate::res::str::text_selectable_toggle()).font(Font::Subheadline),
-            toggle(sel_on).id(day::id!(text_selectable_toggle)),
+            toggle(sel_on)
+                .a11y(|a| a.label(crate::res::str::text_selectable_toggle()))
+                .id(day::id!(text_selectable_toggle)),
         ))
         .spacing(Space::S)
         .any(),
@@ -957,6 +959,7 @@ fn markdown_live(on: bool, md: Signal<String>) -> impl Piece {
         crate::res::str::text_markdown_section(),
         (
             text_area(md)
+                .a11y(|a| a.label(crate::res::str::text_md_input_label()))
                 .min_lines(3)
                 .max_lines(5)
                 .id(day::id!(text_md_input)),
@@ -1003,7 +1006,9 @@ fn baseline() -> impl Piece {
             crate::widgets::support_banner(support),
             row((
                 label(crate::res::str::text_baseline_toggle()).font(Font::Subheadline),
-                toggle(aligned).id(day::id!(text_baseline_toggle)),
+                toggle(aligned)
+                    .a11y(|a| a.label(crate::res::str::text_baseline_toggle()))
+                    .id(day::id!(text_baseline_toggle)),
             ))
             .spacing(Space::S),
             when(
@@ -1031,6 +1036,7 @@ fn baseline_rows(align: VAlign, qty: Signal<String>, due: Signal<DayDate>) -> im
         row((
             lead(crate::res::str::text_baseline_quantity()),
             text_field(qty)
+                .a11y(|a| a.label(crate::res::str::text_baseline_quantity()))
                 .width(70.0)
                 .id(day::id!(text_baseline_qty, tag)),
             label(crate::res::str::text_baseline_unit()).font(Font::Caption),

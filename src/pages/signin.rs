@@ -292,6 +292,7 @@ fn oidc_section() -> impl Piece {
                 move || {
                     text_field(issuer)
                         .placeholder(crate::res::str::signin_issuer_placeholder())
+                        .a11y(|a| a.label(crate::res::str::signin_issuer_label()))
                         .id(day::id!(signin_issuer_field))
                 },
             ),
@@ -300,6 +301,7 @@ fn oidc_section() -> impl Piece {
                 move || {
                     text_field(client_id)
                         .placeholder(crate::res::str::signin_client_id_placeholder())
+                        .a11y(|a| a.label(crate::res::str::signin_client_id_label()))
                         .id(day::id!(signin_client_id))
                 },
             ),
@@ -458,6 +460,7 @@ fn passkeys_section() -> impl Piece {
                 .id(day::id!(passkeys_available)),
             text_field(rp)
                 .placeholder(crate::res::str::passkeys_rp_placeholder())
+                .a11y(|a| a.label(crate::res::str::passkeys_rp_label()))
                 .id(day::id!(passkeys_rp)),
             // Two long labels outgrow a phone-portrait row: side by side where they fit, stacked on
             // a Compact window (docs/size-classes.md).
@@ -528,6 +531,7 @@ fn google_section() -> impl Piece {
             crate::widgets::support_banner(support),
             text_field(server_client_id)
                 .placeholder(crate::res::str::google_client_placeholder())
+                .a11y(|a| a.label(crate::res::str::google_client_placeholder()))
                 .id(day::id!(google_client)),
             button(crate::res::str::google_sign_in())
                 .prominent()

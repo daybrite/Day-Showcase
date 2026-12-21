@@ -246,10 +246,13 @@ fn flux_card() -> AnyPiece {
                     }
                 },
             ),
-            flux.id(day::id!(canvas_area))
-                .height(210.0)
-                .grow(Dimension::Width)
-                .a11y(|a| a.label(crate::res::str::charts_flux_title())),
+            flux.a11y(|a| {
+                a.role(Role::Image)
+                    .label(crate::res::str::charts_flux_title())
+            })
+            .id(day::id!(canvas_area))
+            .height(210.0)
+            .grow(Dimension::Width),
             key((
                 kit::legend(
                     Tone::Accent.color(),
@@ -397,10 +400,13 @@ fn spectra_card() -> AnyPiece {
                 crate::res::str::charts_spectra_visible(),
             ),
             ridges
+                .a11y(|a| {
+                    a.role(Role::Image)
+                        .label(crate::res::str::charts_spectra_title())
+                })
                 .id(day::id!(canvas_ridge))
                 .height(250.0)
-                .grow(Dimension::Width)
-                .a11y(|a| a.label(crate::res::str::charts_spectra_title())),
+                .grow(Dimension::Width),
         )),
     )
     .trailing(
@@ -545,10 +551,13 @@ fn nights_card() -> AnyPiece {
                 crate::res::str::charts_nights_closed(CLOSED.len() as i64),
                 || Tone::Danger.color(),
             ),
-            grid.id(day::id!(canvas_matrix))
-                .height(186.0)
-                .grow(Dimension::Width)
-                .a11y(|a| a.label(crate::res::str::charts_nights_title())),
+            grid.a11y(|a| {
+                a.role(Role::Image)
+                    .label(crate::res::str::charts_nights_title())
+            })
+            .id(day::id!(canvas_matrix))
+            .height(186.0)
+            .grow(Dimension::Width),
             row((
                 label(crate::res::str::charts_nights_less())
                     .font(Font::Caption)
@@ -657,10 +666,13 @@ fn mirror_card() -> AnyPiece {
         crate::res::str::charts_mirror_subtitle(),
         body((
             ranges
+                .a11y(|a| {
+                    a.role(Role::Image)
+                        .label(crate::res::str::charts_mirror_title())
+                })
                 .id(day::id!(canvas_dumbbell))
                 .height(30.0 * BANDS.len() as f64 + 28.0)
-                .grow(Dimension::Width)
-                .a11y(|a| a.label(crate::res::str::charts_mirror_title())),
+                .grow(Dimension::Width),
             key((
                 kit::legend(
                     SystemColor::SecondaryText,

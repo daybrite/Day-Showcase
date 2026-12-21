@@ -162,6 +162,7 @@ fn composed_button(st: Catalog) -> impl Piece {
     let content = row((
         vector(crate::res::vectors::nav_controls)
             .tint(accent)
+            .decorative()
             .frame(18.0, 18.0),
         label(crate::res::str::ctl_press()).single_line(),
     ))

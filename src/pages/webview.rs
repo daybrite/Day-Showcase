@@ -110,6 +110,7 @@ fn js_console(tab: Signal<WebTab>, js_remote: JsHandle, js_embedded: JsHandle) -
     row((
         text_area(script)
             .placeholder(crate::res::str::webview_js_hint())
+            .a11y(|a| a.label(crate::res::str::webview_js_label()))
             .min_lines(3)
             .max_lines(3)
             .spellcheck(false)
@@ -140,6 +141,7 @@ fn js_console(tab: Signal<WebTab>, js_remote: JsHandle, js_embedded: JsHandle) -
             .id(day::id!(webview_js_run)),
         text_area(result)
             .placeholder(crate::res::str::webview_js_result_hint())
+            .a11y(|a| a.label(crate::res::str::webview_js_result_label()))
             .min_lines(3)
             .max_lines(3)
             .editable(false)
@@ -184,6 +186,7 @@ fn remote_pane(js: JsHandle) -> impl Piece {
         row((
             text_field(url)
                 .placeholder(crate::res::str::webview_url_hint())
+                .a11y(|a| a.label(crate::res::str::webview_url_label()))
                 .id(day::id!(webview_url)),
             button(crate::res::str::webview_go())
                 .prominent()

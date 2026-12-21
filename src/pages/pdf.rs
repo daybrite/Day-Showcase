@@ -210,6 +210,7 @@ fn unlock(r: Reader) -> impl Piece {
     row((
         secure_field(r.typed)
             .placeholder(crate::res::str::pdf_password())
+            .a11y(|a| a.label(crate::res::str::pdf_password()))
             .id(day::id!(pdf_password))
             .min_width(170.0)
             .grow(Dimension::Width),

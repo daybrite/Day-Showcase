@@ -272,7 +272,10 @@ pub(crate) fn support_banner(support: Support) -> Option<AnyPiece> {
             // it here would leave it grey on the backends whose `vector` piece has no tint arm
             // (Qt, web; docs/vectors.md), and the icon has to read as a caution mark rather
             // than as the first letter of the sentence beside it.
-            vector(crate::res::vectors::support_warning.clone()).frame(18.0, 18.0),
+            // Decorative: the sentence beside it says the same.
+            vector(crate::res::vectors::support_warning.clone())
+                .decorative()
+                .frame(18.0, 18.0),
             // `grow_w`, not `grow`: the label takes the width but keeps the height of its text,
             // so the row is exactly as tall as the wrapped sentence.
             label(text)

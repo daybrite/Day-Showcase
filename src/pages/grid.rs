@@ -253,7 +253,13 @@ fn sun_glyph(size: f64) -> impl Piece {
             .stroke(SUN, size * 0.07),
         );
     }
-    shape_group(shapes).frame(size, size)
+    // The forecast's condition is in the drawing alone, so it says it in words.
+    shape_group(shapes)
+        .a11y(|a| {
+            a.role(Role::Image)
+                .label(crate::res::str::grid_weather_sunny())
+        })
+        .frame(size, size)
 }
 
 /// A storm cloud: rounded-rect body, two ellipse puffs, and a `polygon` lightning bolt.
@@ -275,6 +281,10 @@ fn storm_glyph(size: f64) -> impl Piece {
         ])
         .fill(BOLT),
     ])
+    .a11y(|a| {
+        a.role(Role::Image)
+            .label(crate::res::str::grid_weather_storm())
+    })
     .frame(size, size)
 }
 

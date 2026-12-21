@@ -654,6 +654,7 @@ fn strip_chart(
             }
         }
     })
+    .a11y(|a| a.role(Role::Image).label(crate::res::str::sensor_history()))
     .id(id)
     .height(56.0)
 }
@@ -855,7 +856,15 @@ fn battery_view(level: Signal<f64>, charging: Signal<bool>) -> impl Piece {
     .a11y(move |a| {
         a.role(Role::Meter)
             .label(crate::res::str::nav_battery())
-            .value(move || format!("{:.0}%", level.get()))
+            .value(move || {
+                let percent = format!("{:.0}%", level.get());
+                // The bolt is the only sign of charging on the drawing, so the value says it.
+                if charging.get() {
+                    crate::res::str::battery_value_charging(percent).format()
+                } else {
+                    percent
+                }
+            })
     })
     .id(day::id!(battery))
     .frame(260.0, 120.0)

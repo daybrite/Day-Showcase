@@ -6,6 +6,7 @@
 layout_lanes_title = Lanes
 layout_lanes_note = Tap a few tiles, then resize the window: they change lanes and stay lit.
 layout_lanes_balanced = Balanced
+layout_lanes_tile = Tile { $number }
 layout_weights_title = Weighted grow
 layout_weights_middle = Middle share
 layout_weight = { $w }×

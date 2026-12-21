@@ -136,6 +136,7 @@ pub(crate) fn scripting_page() -> AnyPiece {
                 crate::gallery::panel(
                     crate::res::str::scripting_script_title(),
                     (text_area(buf)
+                        .a11y(|a| a.label(crate::res::str::scripting_script_title()))
                         .min_lines(12)
                         .max_lines(24)
                         .id(day::id!(scripting_buffer)),),
@@ -281,6 +282,7 @@ pub(crate) fn scripting_page() -> AnyPiece {
                                     .id(day::id!(scripting_delay_dec)),
                                 text_field(delay_text)
                                     .placeholder(DEFAULT_DELAY)
+                                    .a11y(|a| a.label(crate::res::str::scripting_delay_label()))
                                     .min_width(72.0)
                                     .id(day::id!(scripting_delay)),
                                 button(crate::res::str::increment())

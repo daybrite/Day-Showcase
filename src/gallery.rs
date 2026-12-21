@@ -164,7 +164,11 @@ pub(crate) fn page_header(title: day::LocalizedText, title_id: ElementId) -> Any
         return description.any();
     }
     column((
-        label(title).font(Font::Title2).bold().id(title_id),
+        label(title)
+            .font(Font::Title2)
+            .bold()
+            .a11y(|a| a.role(Role::Heading(1)))
+            .id(title_id),
         description,
     ))
     .spacing(2.0)
@@ -228,8 +232,11 @@ impl Card {
 
     /// The finished card.
     pub(crate) fn build(self) -> AnyPiece {
+        // The title heads the card, so a screen reader can move from card to card.
         let titles = column((
-            label(self.title).font(Font::Headline),
+            label(self.title)
+                .font(Font::Headline)
+                .a11y(|a| a.role(Role::Heading(2))),
             self.subtitle
                 .map(|text| label(text).font(Font::Footnote).secondary()),
         ))
@@ -283,7 +290,9 @@ pub(crate) fn card_page(
 /// explanation, as a settings group has.
 pub(crate) fn group(title: day::LocalizedText, body: impl Piece) -> AnyPiece {
     column((
-        label(title).font(Font::Headline),
+        label(title)
+            .font(Font::Headline)
+            .a11y(|a| a.role(Role::Heading(2))),
         body.grow(Dimension::Width),
     ))
     .spacing(Space::M)

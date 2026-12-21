@@ -231,6 +231,7 @@ fn biometrics_section() -> impl Piece {
             }),
             text_field(reason)
                 .placeholder(crate::res::str::biometrics_reason_placeholder())
+                .a11y(|a| a.label(crate::res::str::biometrics_reason_label()))
                 .id(day::id!(biometrics_reason)),
             labeled(
                 crate::res::str::biometrics_credential_label(),

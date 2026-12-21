@@ -571,11 +571,24 @@ fn sprite_card() -> AnyPiece {
         column((
             row((
                 phase_player(sheet, position)
+                    .a11y(move |a| {
+                        a.role(Role::Image)
+                            .label(strings::images_frames_label())
+                            .value(move || {
+                                strings::images_frames_count(strings::ImagesFramesCount {
+                                    n: (phase_index(position.get()) + 1) as i64,
+                                    total: PHASES as i64,
+                                })
+                                .format()
+                            })
+                    })
                     .frame(84.0, 84.0)
                     .background(gallery::INSET)
                     .corner_radius(FRAME_RADIUS)
                     .id(day::id!(images_frames_player)),
+                // The player beside it speaks the phase this outlines.
                 sheet_view(sheet, position)
+                    .a11y(|a| a.decorative())
                     .height(84.0)
                     .grow(Dimension::Width),
             ))
@@ -598,7 +611,9 @@ fn sprite_card() -> AnyPiece {
             label(strings::images_frames_play())
                 .font(Font::Footnote)
                 .secondary(),
-            toggle(playing).id(day::id!(images_frames_play)),
+            toggle(playing)
+                .a11y(|a| a.label(strings::images_frames_play()))
+                .id(day::id!(images_frames_play)),
         ))
         .spacing(Space::S)
         .align(VAlign::Center),
@@ -659,6 +674,7 @@ fn fade_tile(loader: &Loader, fade: Signal<u32>, name: day::LocalizedText) -> An
             zstack((
                 vector(vectors::nav_images)
                     .tint(SystemColor::TertiaryText)
+                    .decorative()
                     .frame(26.0, 26.0),
                 shot(bitmap, Mode::Fill)
                     .grow(Dimension::Both)
@@ -882,6 +898,7 @@ fn download_card() -> AnyPiece {
                 zstack((
                     vector(vectors::nav_images)
                         .tint(SystemColor::TertiaryText)
+                        .decorative()
                         .frame(30.0, 30.0),
                     shot(bitmap, Mode::Fill).grow(Dimension::Both),
                 ))

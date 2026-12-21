@@ -90,6 +90,7 @@ fn speech_section() -> impl Piece {
             crate::widgets::support_message(day::id!(speech_support), support_text),
             text_field(phrase)
                 .placeholder(crate::res::str::speech_phrase())
+                .a11y(|a| a.label(crate::res::str::speech_phrase_label()))
                 .id(day::id!(speech_text)),
             row((
                 button(crate::res::str::speech_speak())
@@ -143,6 +144,7 @@ fn clipboard_section() -> impl Piece {
         (
             text_field(draft)
                 .placeholder(crate::res::str::clipboard_placeholder())
+                .a11y(|a| a.label(crate::res::str::clipboard_field_label()))
                 .id(day::id!(clipboard_field)),
             row((
                 button(crate::res::str::clipboard_copy())
@@ -1139,6 +1141,8 @@ fn badge_section() -> impl Piece {
                 row((
                     button(crate::res::str::badge_minus())
                         .bordered()
+                        // The title is a bare sign; the spoken name says what it does.
+                        .a11y(|a| a.label(crate::res::str::decrement()))
                         .enabled(move || supported && count.get() > 0.0)
                         .action(move || count.set((count.get() - 1.0).max(0.0)))
                         .id(day::id!(badge_minus)),
@@ -1147,6 +1151,7 @@ fn badge_section() -> impl Piece {
                         .id(day::id!(badge_value)),
                     button(crate::res::str::badge_plus())
                         .bordered()
+                        .a11y(|a| a.label(crate::res::str::increment()))
                         .enabled(move || supported && count.get() < 99.0)
                         .action(move || count.set((count.get() + 1.0).min(99.0)))
                         .id(day::id!(badge_plus)),
@@ -1208,6 +1213,7 @@ fn files_section() -> impl Piece {
             crate::widgets::support_banner(crate::support::cap(Cap::FileDialogs)),
             text_field(content)
                 .placeholder(crate::res::str::files_placeholder())
+                .a11y(|a| a.label(crate::res::str::files_field_label()))
                 .id(day::id!(files_content)),
             row((
                 button(crate::res::str::files_open())
@@ -1323,6 +1329,7 @@ fn storage_section() -> impl Piece {
         (
             text_field(note)
                 .placeholder(crate::res::str::storage_placeholder())
+                .a11y(|a| a.label(crate::res::str::storage_placeholder()))
                 .id(day::id!(fs_note)),
             row((
                 button(crate::res::str::storage_save())

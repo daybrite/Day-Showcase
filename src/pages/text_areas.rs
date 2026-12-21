@@ -139,6 +139,7 @@ fn plain_sections() -> (impl Piece, impl Piece, impl Piece) {
             .spellcheck(spellcheck)
             .min_lines(5)
             .max_lines(5)
+            .a11y(|a| a.label(crate::res::str::textareas_editor_section()))
             .id(day::id!(textareas_editor)),),
     );
 
@@ -431,6 +432,7 @@ fn styled_sections() -> (AnyPiece, AnyPiece, AnyPiece) {
             .spacing(Space::S)
             .fit(RowFit::Wrap { run_spacing: 8.0 }),
             text_area(exported)
+                .a11y(|a| a.label(crate::res::str::textareas_export_output()))
                 .editable(false)
                 .min_lines(4)
                 .max_lines(8)

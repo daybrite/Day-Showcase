@@ -803,7 +803,9 @@ fn shadows_card() -> AnyPiece {
             label(text::styles_shadows_lift())
                 .font(Font::Footnote)
                 .secondary(),
-            toggle(lifted).id(day::id!(styles_shadows_lift)),
+            toggle(lifted)
+                .a11y(|a| a.label(text::styles_shadows_lift()))
+                .id(day::id!(styles_shadows_lift)),
         ))
         .spacing(Space::S)
         .align(VAlign::Center),
@@ -964,7 +966,9 @@ fn layers_card() -> AnyPiece {
             label(text::styles_layers_clip())
                 .font(Font::Footnote)
                 .secondary(),
-            toggle(clip).id(day::id!(styles_clip_toggle)),
+            toggle(clip)
+                .a11y(|a| a.label(text::styles_layers_clip()))
+                .id(day::id!(styles_clip_toggle)),
         ))
         .spacing(Space::S)
         .align(VAlign::Center),
