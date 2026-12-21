@@ -30,9 +30,8 @@ permissions:
 jobs:
   release-lock:
     name: Compile with the published Day lock
-    # The main-push platform matrix tests Day main. Compile the same app with
-    # its committed release graph as well, before anyone prepares a tag.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # The nightly matrix tests the newest compatible crates. Also check the exact release lock.
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

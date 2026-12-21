@@ -194,7 +194,8 @@ Pushes to Showcase's `main` branch test against Day's `main` so framework APIs a
 demos can land together. CI resolves the Day commit once per run and uses its CLI.
 Pull requests (including Dependabot's daily grouped updates), version tags and release
 events use the checked-in crates.io lock and its matching published CLI. The nightly build
-tests the newest compatible published Day crates. Manual branch runs use the checked-in
+tests the newest compatible published Day crates and separately compiles the workspace
+against the checked-in release lock. Manual branch runs use the checked-in
 lock by default and can select Day's main branch with **day-main**.
 
 To refresh the release lock locally, run `cargo update` followed by `cargo metadata --locked`
