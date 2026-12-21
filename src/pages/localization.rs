@@ -126,14 +126,14 @@ fn plurals_section() -> impl Piece {
         crate::res::str::loc_plurals_section(),
         (row((
             button(crate::res::str::decrement())
-                .icon(Symbol::Remove)
+                .icon(crate::res::vectors::minus.symbol())
                 .icon_only()
                 .bordered()
                 .action(move || count.update(|c| *c = (*c - 1).max(0)))
                 .id(day::id!(plural_remove)),
             label(crate::res::str::plural_items(count)).id(day::id!(plural_label)),
             button(crate::res::str::increment())
-                .icon(Symbol::Add)
+                .icon(crate::res::vectors::plus.symbol())
                 .icon_only()
                 .prominent()
                 .action(move || count.update(|c| *c += 1))

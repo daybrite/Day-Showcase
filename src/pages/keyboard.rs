@@ -108,7 +108,7 @@ fn reading(
 
 /// A bordered button showing only `symbol`, named `title` for a screen reader.
 fn icon_button(
-    symbol: Symbol,
+    symbol: day::ImageName,
     title: day::LocalizedText,
     id: ElementId,
     action: impl Fn() + 'static,
@@ -312,24 +312,34 @@ fn probe_card() -> AnyPiece {
                 .grow(Dimension::Width),
             row((
                 gallery::actions((
-                    icon_button(Symbol::Back, start_title, start_id, move || {
-                        nudge(start_dx, 0);
-                    }),
                     icon_button(
-                        Symbol::Up,
+                        crate::res::vectors::chevron_backward.symbol(),
+                        start_title,
+                        start_id,
+                        move || {
+                            nudge(start_dx, 0);
+                        },
+                    ),
+                    icon_button(
+                        crate::res::vectors::chevron_up.symbol(),
                         crate::res::str::keyboard_probe_up(),
                         day::id!(kb_probe_up),
                         move || nudge(0, -1),
                     ),
                     icon_button(
-                        Symbol::Down,
+                        crate::res::vectors::chevron_down.symbol(),
                         crate::res::str::keyboard_probe_down(),
                         day::id!(kb_probe_down),
                         move || nudge(0, 1),
                     ),
-                    icon_button(Symbol::Forward, end_title, end_id, move || {
-                        nudge(-start_dx, 0);
-                    }),
+                    icon_button(
+                        crate::res::vectors::chevron_forward.symbol(),
+                        end_title,
+                        end_id,
+                        move || {
+                            nudge(-start_dx, 0);
+                        },
+                    ),
                     button(crate::res::str::keyboard_probe_center())
                         .action(home)
                         .id(day::id!(kb_probe_center)),
@@ -955,13 +965,13 @@ fn suggest_card() -> AnyPiece {
                     .id(day::id!(kb_suggest_field))
                     .grow(Dimension::Width),
                 icon_button(
-                    Symbol::Up,
+                    crate::res::vectors::chevron_up.symbol(),
                     crate::res::str::keyboard_suggest_previous(),
                     day::id!(kb_suggest_up),
                     move || walk(false),
                 ),
                 icon_button(
-                    Symbol::Down,
+                    crate::res::vectors::chevron_down.symbol(),
                     crate::res::str::keyboard_suggest_next(),
                     day::id!(kb_suggest_down),
                     move || walk(true),

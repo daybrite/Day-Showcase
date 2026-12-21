@@ -96,7 +96,7 @@ pub(crate) fn stack_page() -> AnyPiece {
         (
             crate::gallery::note(crate::res::str::system_back_hint()),
             button(crate::res::str::system_back_arm())
-                .icon(Symbol::History)
+                .icon(crate::res::vectors::clock_arrow_circlepath.symbol())
                 .action(move || {
                     back.back_handled.set(0);
                     back.back_pending.set(3);

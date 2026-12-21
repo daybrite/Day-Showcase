@@ -120,7 +120,7 @@ pub(crate) fn star() -> Command {
     .enabled(|| active_section().is_some())
     .checked(|| active_section().is_some_and(is_starred))
     .shortcut(Shortcut::primary("d"))
-    .icon(Symbol::Star)
+    .icon(crate::res::vectors::star.symbol())
 }
 
 // ── Pseudo-locale ───────────────────────────────────────────────────────────────────────────

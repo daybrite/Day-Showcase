@@ -57,7 +57,7 @@ pub(crate) fn camera_page() -> AnyPiece {
             .overlay_aligned(
                 Alignment::TopTrailing,
                 button(tr::camera_close_photo())
-                    .icon(Symbol::Close)
+                    .icon(crate::res::vectors::xmark.symbol())
                     .icon_only()
                     .tint(Color::hex(0x343438))
                     .action(move || {
@@ -72,7 +72,7 @@ pub(crate) fn camera_page() -> AnyPiece {
             let review = review.overlay_aligned(
                 Alignment::TopLeading,
                 button(tr::camera_share_photo())
-                    .icon(Symbol::Share)
+                    .icon(crate::res::vectors::square_and_arrow_up.symbol())
                     .icon_only()
                     .tint(Color::hex(0x343438))
                     .action(move || {
@@ -89,7 +89,7 @@ pub(crate) fn camera_page() -> AnyPiece {
     )
     .otherwise(move || {
         let capture = button(tr::camera_take_photo())
-            .icon(Symbol::Camera)
+            .icon(crate::res::vectors::camera.symbol())
             .icon_only()
             .tint(Color::WHITE)
             .enabled(ready)

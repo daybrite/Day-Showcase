@@ -242,7 +242,7 @@ pub(crate) fn map_page() -> AnyPiece {
     // only when nobody has decided yet, so one call covers the first tap and every later one.
     // Both awaits resume on the main thread, where CoreLocation wants its manager made.
     let locate = button(tr::map_locate())
-        .icon(Symbol::Location)
+        .icon(crate::res::vectors::location.symbol())
         .icon_only()
         .enabled(move || locating.get() != Some(Locating::Busy))
         .action({
@@ -561,9 +561,9 @@ impl WorldTour {
             .bordered()
             .icon(move || {
                 if running.get() {
-                    Symbol::Pause
+                    crate::res::vectors::pause_fill.symbol()
                 } else {
-                    Symbol::Play
+                    crate::res::vectors::play_fill.symbol()
                 }
             })
             .action(move || self.toggle())

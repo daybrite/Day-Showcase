@@ -139,7 +139,7 @@ fn controls(r: Reader) -> impl Piece {
     let showing = move || r.pages.get() > 0;
     let open = row((
         button(crate::res::str::pdf_open())
-            .icon(Symbol::Open)
+            .icon(crate::res::vectors::open__folder.symbol())
             .bordered()
             .action(move || r.open())
             .id(day::id!(pdf_open)),
@@ -154,7 +154,7 @@ fn controls(r: Reader) -> impl Piece {
     .align(VAlign::Center);
     let pages = row((
         button(crate::res::str::pdf_previous())
-            .icon(Symbol::Up)
+            .icon(crate::res::vectors::chevron_up.symbol())
             .icon_only()
             .bordered()
             .enabled(move || r.page.get() > 0)
@@ -165,7 +165,7 @@ fn controls(r: Reader) -> impl Piece {
             .single_line()
             .id(day::id!(pdf_position)),
         button(crate::res::str::pdf_next())
-            .icon(Symbol::Down)
+            .icon(crate::res::vectors::chevron_down.symbol())
             .icon_only()
             .bordered()
             .enabled(move || r.page.get() + 1 < r.pages.get())
@@ -176,21 +176,21 @@ fn controls(r: Reader) -> impl Piece {
     .align(VAlign::Center);
     let zoom = row((
         button(crate::res::str::pdf_zoom_out())
-            .icon(Symbol::ZoomOut)
+            .icon(crate::res::vectors::minus_magnifyingglass.symbol())
             .icon_only()
             .bordered()
             .enabled(showing)
             .action(move || r.viewer.zoom_out())
             .id(day::id!(pdf_zoom_out)),
         button(crate::res::str::pdf_zoom_fit())
-            .icon(Symbol::ZoomReset)
+            .icon(crate::res::vectors::zoom__1_magnifyingglass.symbol())
             .icon_only()
             .bordered()
             .enabled(move || showing() && r.zoom.get() != PdfZoom::FitWidth)
             .action(move || r.zoom.set(PdfZoom::FitWidth))
             .id(day::id!(pdf_zoom_fit)),
         button(crate::res::str::pdf_zoom_in())
-            .icon(Symbol::ZoomIn)
+            .icon(crate::res::vectors::plus_magnifyingglass.symbol())
             .icon_only()
             .bordered()
             .enabled(showing)

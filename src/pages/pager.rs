@@ -153,14 +153,14 @@ fn tour_card() -> AnyPiece {
     let controls = row((
         button(strings::pager_previous())
             .bordered()
-            .icon(Symbol::Back)
+            .icon(crate::res::vectors::chevron_backward.symbol())
             .enabled(move || !busy.get() && at() > 0)
             .action(move || turn(state, -1))
             .id(day::id!(pager_previous)),
         indicator,
         button(strings::pager_next())
             .bordered()
-            .icon(Symbol::Forward)
+            .icon(crate::res::vectors::chevron_forward.symbol())
             .enabled(move || !busy.get() && at() + 1 < SIGHTS.len())
             .action(move || turn(state, 1))
             .id(day::id!(pager_next)),

@@ -909,7 +909,7 @@ fn markdown_view() -> impl Piece {
             row((
                 button(crate::res::str::text_md_stream())
                     .bordered()
-                    .icon(Symbol::Play)
+                    .icon(crate::res::vectors::play_fill.symbol())
                     .enabled(move || !streaming.get())
                     .action(start)
                     .id(day::id!(text_md_stream)),
@@ -929,7 +929,7 @@ fn markdown_view() -> impl Piece {
                 .selectable_text()
                 .code_accessory(move |code| {
                     button(crate::res::str::text_md_copy())
-                        .icon(Symbol::Copy)
+                        .icon(crate::res::vectors::doc_on_doc.symbol())
                         .icon_only()
                         .plain()
                         .action(move || {

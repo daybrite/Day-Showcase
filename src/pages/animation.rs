@@ -270,7 +270,7 @@ fn easing_card() -> AnyPiece {
     )
     .trailing(
         button(crate::res::str::animation_easing_play())
-            .icon(Symbol::Play)
+            .icon(crate::res::vectors::play_fill.symbol())
             .bordered()
             .action(move || {
                 progress.set(0.0);

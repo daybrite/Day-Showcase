@@ -32,14 +32,17 @@ pub(crate) struct ToolbarDemo {
 ///
 /// Exactly one mode is in force, so this is what a segmented control is for: the platform draws
 /// the three as one grouped control, announces them as one radio group, and keeps the exclusivity
-/// itself. The sun/auto/moon glyphs are the standard symbols, so each desktop draws its own.
+/// itself. The appearance glyphs use app vectors with SF Symbols on Apple platforms.
 fn appearance_item(mode: Signal<usize>) -> ToolbarEntry {
     toolbar_segmented(
         day::id!(tb_theme),
         vec![
-            segment(crate::res::str::cmd_appearance_light()).icon(Symbol::Light),
-            segment(crate::res::str::cmd_appearance_system()).icon(Symbol::Auto),
-            segment(crate::res::str::cmd_appearance_dark()).icon(Symbol::Dark),
+            segment(crate::res::str::cmd_appearance_light())
+                .icon(crate::res::vectors::sun_max.symbol()),
+            segment(crate::res::str::cmd_appearance_system())
+                .icon(crate::res::vectors::circle_lefthalf_filled.symbol()),
+            segment(crate::res::str::cmd_appearance_dark())
+                .icon(crate::res::vectors::moon.symbol()),
         ],
         mode,
     )
@@ -137,7 +140,7 @@ pub(crate) fn window_items() -> impl Fn() -> Vec<ToolbarEntry> + 'static {
             // A plain command: another window on the same app state (docs/windows.md), the same
             // thing File ▸ New Window does.
             toolbar_button(day::id!(tb_new), crate::res::str::toolbar_new())
-                .icon(Symbol::New)
+                .icon(crate::res::vectors::square_and_pencil.symbol())
                 .enabled(|| capability(Cap::MultiWindow) != Support::Unsupported)
                 .action(move || {
                     day::open_new_window();
@@ -156,7 +159,7 @@ pub(crate) fn window_items() -> impl Fn() -> Vec<ToolbarEntry> + 'static {
             // in the app puts on the clipboard.
             items.push(
                 toolbar_button(day::id!(tb_extra), crate::res::str::toolbar_extra())
-                    .icon(Symbol::Copy)
+                    .icon(crate::res::vectors::doc_on_doc.symbol())
                     .tooltip(crate::res::str::toolbar_extra_tooltip())
                     .action(move || {
                         let info = format!(
@@ -188,10 +191,9 @@ pub(crate) fn page_commands(sec: crate::Section) -> Vec<ToolbarEntry> {
     // only this item changes, and a search in progress is undisturbed.
     let demo = state();
     vec![
-        // "Show Source": open this page's source on GitHub. The standard symbol, which every
-        // toolkit draws from its own set: SF Symbols on Apple, Day's Material glyphs on Android.
+        // Open this page's source on GitHub.
         toolbar_button(day::id!(tb_source), crate::res::str::show_source())
-            .icon(Symbol::Code)
+            .icon(crate::res::vectors::chevron_left_forwardslash_chevron_right.symbol())
             .tooltip(crate::res::str::show_source())
             .enabled(move || demo.source_enabled.get())
             .action(move || crate::open_source_of(sec)),

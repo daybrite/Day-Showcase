@@ -261,7 +261,7 @@ fn sharing_section() -> impl Piece {
                 || crate::gallery::note(t::share_demo_fallback()),
             ),
             button(t::share_demo_open())
-                .icon(Symbol::Share)
+                .icon(crate::res::vectors::square_and_arrow_up.symbol())
                 .enabled(share_support() != Support::Unsupported)
                 .id(day::id!(share_demo_open))
                 .action(move || {
@@ -269,12 +269,12 @@ fn sharing_section() -> impl Piece {
                         .title(t::app_title().format())
                         .action(
                             share_action(t::share_demo_remember())
-                                .symbol(Symbol::Book)
+                                .symbol(crate::res::vectors::book.symbol())
                                 .action(remember),
                         )
                         .action(
                             share_action(t::share_demo_clear())
-                                .symbol(Symbol::History)
+                                .symbol(crate::res::vectors::clock_arrow_circlepath.symbol())
                                 .action(clear),
                         )
                         .anchor(day::id!(share_demo_open))
@@ -544,14 +544,14 @@ fn commands_section() -> impl Piece {
         move || count.update(|n| *n += 1),
     )
     .enabled(move || count.get() < 3)
-    .icon(Symbol::Add);
+    .icon(crate::res::vectors::plus.symbol());
     let reset = Command::new(
         day::id!(command_reset),
         crate::res::str::anim_reset_label(),
         move || count.set(0),
     )
     .enabled(move || count.get() != 0)
-    .icon(Symbol::Refresh);
+    .icon(crate::res::vectors::arrow_clockwise.symbol());
     let (menu_add, menu_reset) = (add.clone(), reset.clone());
     crate::gallery::panel(
         crate::res::str::commands_title(),

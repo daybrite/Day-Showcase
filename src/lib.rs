@@ -533,7 +533,7 @@ fn install_settings() -> day_piece_settings::Prefs {
         // (`language-picker`), from Day's catalog.
         .group(
             general_group(res::locales::ALL)
-                .icon(Symbol::Settings)
+                .icon(crate::res::vectors::gearshape.symbol())
                 .row(
                     rows::choice(
                         &TITLE_MODE,
@@ -569,7 +569,7 @@ fn install_settings() -> day_piece_settings::Prefs {
         )
         .group(
             Group::new("catalog", res::str::settings_catalog())
-                .icon(Symbol::Star)
+                .icon(crate::res::vectors::star.symbol())
                 .subtitle(res::str::settings_catalog_subtitle())
                 // Live: starring a page from the sidebar, the toolbar or the menu moves it.
                 .row(
@@ -593,7 +593,7 @@ fn install_settings() -> day_piece_settings::Prefs {
             // on: the native toolkit compiled into the binary, the OS and device, the bundle id,
             // the active locale and the most recent app-lifecycle phase (docs/lifecycle.md).
             Group::new("diagnostics", res::str::settings_diagnostics())
-                .icon(Symbol::Info)
+                .icon(crate::res::vectors::info_circle.symbol())
                 .subtitle(res::str::settings_diagnostics_subtitle())
                 .row(
                     rows::info(res::str::about_toolkit(), day::toolkit_name().to_string())
@@ -661,7 +661,7 @@ fn about() -> day_piece_settings::About {
     use day_piece_settings::{About, Section as Rows, rows};
     // The address under a link's title on Android, as a Material list item's supporting text;
     // an iOS link cell is its tinted title alone.
-    let link = |title: day::LocalizedText, url: &'static str, icon: Symbol| {
+    let link = |title: day::LocalizedText, url: &'static str, icon: day::ImageName| {
         let row = rows::link(title, url).icon(icon);
         if cfg!(target_os = "android") {
             row.caption(url.trim_start_matches("https://"))
@@ -705,7 +705,7 @@ fn about() -> day_piece_settings::About {
                     link(
                         res::str::day_about_website(),
                         "https://daybrite.dev",
-                        Symbol::Home,
+                        crate::res::vectors::house.symbol(),
                     )
                     .id(day::id!(about_website)),
                 )
@@ -713,13 +713,17 @@ fn about() -> day_piece_settings::About {
                     link(
                         res::str::about_docs(),
                         "https://daybrite.dev/docs",
-                        Symbol::Book,
+                        crate::res::vectors::book.symbol(),
                     )
                     .id(day::id!(about_docs)),
                 )
                 .row(
-                    link(res::str::day_about_source(), SOURCE_REPO, Symbol::Code)
-                        .id(day::id!(about_source)),
+                    link(
+                        res::str::day_about_source(),
+                        SOURCE_REPO,
+                        crate::res::vectors::chevron_left_forwardslash_chevron_right.symbol(),
+                    )
+                    .id(day::id!(about_source)),
                 ),
         )
         .licenses(unwrap_paragraphs(include_str!("../LICENSE")))
@@ -828,8 +832,7 @@ struct Dest {
     title: fn() -> day::LocalizedText,
     /// A `resource/vectors/` glyph (docs/vectors.md): resolution-independent, staged per backend
     /// as whatever its nav rows load natively (VectorDrawable / catalog entry / raster cache).
-    /// Or a standard symbol, for the rows every app has (About, Settings), which then draw as
-    /// the platform's own glyph: an SF Symbol on Apple platforms, a Material Symbol on Android.
+    /// Marked vectors request their SF Symbol on UIKit and AppKit.
     icon: day::ImageName,
     page: fn() -> AnyPiece,
 }
@@ -873,7 +876,7 @@ fn destinations() -> Vec<Dest> {
             Overview,
             Section::About,
             crate::res::str::nav_about,
-            Symbol::Info,
+            crate::res::vectors::info_circle.symbol(),
             about_page,
         ),
         d(
@@ -1055,7 +1058,7 @@ fn destinations() -> Vec<Dest> {
             Graphics,
             Section::GpuSurface,
             crate::res::str::nav_gpu_surface,
-            Symbol::Star,
+            crate::res::vectors::star.symbol(),
             pages::gpu_surface::gpu_surface_page,
         ),
         d(
@@ -1258,7 +1261,7 @@ fn destinations() -> Vec<Dest> {
             App,
             Section::Settings,
             crate::res::str::prefs_window_title,
-            Symbol::Settings,
+            crate::res::vectors::gearshape.symbol(),
             settings_page,
         ));
     }
@@ -1526,7 +1529,7 @@ fn window_body(primary: bool) -> impl Piece {
                     .id(day::id!(system_back_status))
                     .grow(Dimension::Width),
                     button(res::str::system_back_press())
-                        .icon(Symbol::History)
+                        .icon(crate::res::vectors::clock_arrow_circlepath.symbol())
                         .action(|| {
                             nav_back();
                         })

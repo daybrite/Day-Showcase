@@ -248,7 +248,7 @@ fn buttons_section(st: Catalog) -> impl Piece {
             labeled(
                 crate::res::str::ctl_disabled(),
                 button(press())
-                    .icon(Symbol::Close)
+                    .icon(crate::res::vectors::xmark.symbol())
                     .enabled(false)
                     .action(move || st.press())
                     .id(day::id!(btn_disabled)),
@@ -256,7 +256,7 @@ fn buttons_section(st: Catalog) -> impl Piece {
             labeled(
                 crate::res::str::ctl_icon_label(),
                 button(press())
-                    .icon(Symbol::Add)
+                    .icon(crate::res::vectors::plus.symbol())
                     .action(move || st.press())
                     .id(day::id!(btn_icon_label)),
             ),
@@ -272,9 +272,9 @@ fn buttons_section(st: Catalog) -> impl Piece {
                 .bordered()
                 .icon(move || {
                     if playing.get() {
-                        Symbol::Pause
+                        crate::res::vectors::pause_fill.symbol()
                     } else {
-                        Symbol::Play
+                        crate::res::vectors::play_fill.symbol()
                     }
                 })
                 .icon_only()
@@ -438,7 +438,7 @@ fn text_section(st: Catalog) -> impl Piece {
                 crate::res::str::ctl_text_field(),
                 text_field(st.name)
                     .outlined()
-                    .leading_icon(Symbol::Edit)
+                    .leading_icon(crate::res::vectors::pencil.symbol())
                     .placeholder(crate::res::str::name_placeholder())
                     .id(day::id!(name_field)),
             ),

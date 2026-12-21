@@ -204,28 +204,28 @@ fn remote_pane(js: JsHandle) -> impl Piece {
         // History controls, enabled from what the engine reports. "Stop" is the demo's cancel.
         row((
             button(crate::res::str::webview_back())
-                .icon(Symbol::Back)
+                .icon(crate::res::vectors::chevron_backward.symbol())
                 .icon_only()
                 .bordered()
                 .enabled(move || history && page.get().can_go_back)
                 .action(move || back.notify())
                 .id(day::id!(webview_back)),
             button(crate::res::str::webview_forward())
-                .icon(Symbol::Forward)
+                .icon(crate::res::vectors::chevron_forward.symbol())
                 .icon_only()
                 .bordered()
                 .enabled(move || history && page.get().can_go_forward)
                 .action(move || forward.notify())
                 .id(day::id!(webview_forward)),
             button(crate::res::str::webview_stop())
-                .icon(Symbol::Close)
+                .icon(crate::res::vectors::xmark.symbol())
                 .icon_only()
                 .bordered()
                 .enabled(move || history && page.get().loading)
                 .action(move || stop.notify())
                 .id(day::id!(webview_stop)),
             button(crate::res::str::webview_reload())
-                .icon(Symbol::Refresh)
+                .icon(crate::res::vectors::arrow_clockwise.symbol())
                 .icon_only()
                 .bordered()
                 .action(move || reload.notify())
@@ -309,14 +309,14 @@ fn embedded_pane(js: JsHandle) -> impl Piece {
     column((
         row((
             button(crate::res::str::webview_back())
-                .icon(Symbol::Back)
+                .icon(crate::res::vectors::chevron_backward.symbol())
                 .icon_only()
                 .bordered()
                 .enabled(move || page.get().can_go_back)
                 .action(move || back.notify())
                 .id(day::id!(webview_embedded_back)),
             button(crate::res::str::webview_forward())
-                .icon(Symbol::Forward)
+                .icon(crate::res::vectors::chevron_forward.symbol())
                 .icon_only()
                 .bordered()
                 .enabled(move || page.get().can_go_forward)

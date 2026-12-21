@@ -10,7 +10,7 @@ pub(crate) fn items_page() -> impl Piece {
     let scene = Scene::ambient();
     editor_pane(scene).grow(Dimension::Both).toolbar(
         toolbar_button(day::id!(tb_delete), res::str::cmd_delete())
-            .icon(Symbol::Delete)
+            .icon(crate::res::vectors::trash.symbol())
             .tooltip(res::str::cmd_delete())
             .enabled(move || scene.selected.get().is_some())
             .action(move || scene.delete_selected()),
@@ -86,7 +86,7 @@ pub(crate) fn item_list_pane() -> impl Piece {
     .grow(Dimension::Both)
     .toolbar(
         toolbar_button(day::id!(tb_add), res::str::cmd_add())
-            .icon(Symbol::Add)
+            .icon(crate::res::vectors::plus.symbol())
             .tooltip(res::str::cmd_add())
             .placement(ToolbarPlacement::Primary)
             .action(move || scene.new_item()),

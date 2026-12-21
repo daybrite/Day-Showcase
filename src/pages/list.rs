@@ -268,7 +268,7 @@ pub(crate) fn list_page() -> AnyPiece {
             row((
                 button(crate::res::str::list_insert())
                     .bordered()
-                    .icon(Symbol::Add)
+                    .icon(crate::res::vectors::plus.symbol())
                     .action(move || {
                         let n = total.get_untracked() + 1;
                         let at = visible.get_untracked().start.max(1);
@@ -506,7 +506,7 @@ fn demo_list(o: ListOptions, st: ListState) -> AnyPiece {
             let key = rows.get_untracked()[index];
             vec![
                 swipe_action(crate::res::str::menu_open())
-                    .symbol(Symbol::Open)
+                    .symbol(crate::res::vectors::open__folder.symbol())
                     .action(move || activated.set(key)),
             ]
         })
@@ -518,13 +518,17 @@ fn demo_list(o: ListOptions, st: ListState) -> AnyPiece {
             } else {
                 crate::res::str::list_swipe_select()
             };
-            vec![swipe_action(text).symbol(Symbol::Check).action(move || {
-                selected.update(|s| {
-                    if !s.remove(&key) {
-                        s.insert(key);
-                    }
-                })
-            })]
+            vec![
+                swipe_action(text)
+                    .symbol(crate::res::vectors::checkmark.symbol())
+                    .action(move || {
+                        selected.update(|s| {
+                            if !s.remove(&key) {
+                                s.insert(key);
+                            }
+                        })
+                    }),
+            ]
         })
     } else {
         list
@@ -584,7 +588,7 @@ fn demo_row(row: ItemSlot<i64, i64>, o: ListOptions, selected: Signal<BTreeSet<i
     let title = move || crate::res::str::list_row(n()).format();
     if o.native_items {
         let item = list_item(title)
-            .symbol(Symbol::Document)
+            .symbol(crate::res::vectors::doc.symbol())
             .icon_tint(tint)
             .detail(move || format!("#{}", n()))
             .checked(move || selected.with(|s| s.contains(&n())));

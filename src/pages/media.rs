@@ -581,13 +581,13 @@ fn player_card(deck: Deck) -> AnyPiece {
             .align(VAlign::Center),
             gallery::actions((
                 button(tr::media_play())
-                    .icon(Symbol::Play)
+                    .icon(crate::res::vectors::play_fill.symbol())
                     .icon_only()
                     .prominent()
                     .action(move || play.notify())
                     .id(day::id!(media_play)),
                 button(tr::media_pause())
-                    .icon(Symbol::Pause)
+                    .icon(crate::res::vectors::pause_fill.symbol())
                     .icon_only()
                     .bordered()
                     .action(move || pause.notify())

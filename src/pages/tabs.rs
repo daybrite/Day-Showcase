@@ -139,14 +139,14 @@ fn overview_extra(clicks: Signal<i64>) -> impl Piece {
     column((
         row((
             button(crate::res::str::decrement())
-                .icon(Symbol::Remove)
+                .icon(crate::res::vectors::minus.symbol())
                 .icon_only()
                 .bordered()
                 .action(move || clicks.update(|c| *c -= 1))
                 .id(day::id!(tab_one_dec)),
             label(crate::res::str::counter_value(clicks)).id(day::id!(tab_one_count)),
             button(crate::res::str::increment())
-                .icon(Symbol::Add)
+                .icon(crate::res::vectors::plus.symbol())
                 .icon_only()
                 .prominent()
                 .action(move || clicks.update(|c| *c += 1))

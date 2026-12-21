@@ -168,7 +168,7 @@ fn timeline(log: Log) -> AnyPiece {
     let controls = row((
         button(strings::feeds_add())
             .prominent()
-            .icon(Symbol::Add)
+            .icon(crate::res::vectors::plus.symbol())
             .action(move || log.append())
             .id(day::id!(feeds_add)),
         labeled(
