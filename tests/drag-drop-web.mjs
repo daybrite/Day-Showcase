@@ -1,6 +1,6 @@
 // Copyright © The Daybrite Project
 // SPDX-License-Identifier: MPL-2.0
-// DAY_WEB_DRIVER adapter: navigate with dayscript/drag-drop.yaml. The screenshot
+// DAY_WEB_DRIVER adapter: navigate with drag-drop.yaml or collection-reorder.yaml. The screenshot
 // request exercises real Chromium mouse input, then returns the resulting page.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -15,7 +15,27 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1000, height: 900 } });
 await page.goto(url);
 let tested = false;
+async function reorder() {
+  const tile = n => page.locator('[draggable="true"]').filter({
+    has: page.getByLabel(new RegExp('^Pattern [\\u2066-\\u2069]*' + n + '[\\u2066-\\u2069]*$'))
+  });
+  const first = tile(1), second = tile(2);
+  await first.waitFor({ timeout: 3000 });
+  const a = await first.boundingBox(), b = await second.boundingBox();
+  assert.ok(a.x < b.x);
+  await first.dragTo(second);
+  await page.waitForFunction(([x, y]) => {
+    const hit = document.elementFromPoint(x, y)?.closest('[draggable="true"]');
+    const label = hit?.querySelector('[aria-label]')?.getAttribute('aria-label');
+    return label?.replace(/[\u2066-\u2069]/g, '') === 'Pattern 2';
+  }, [a.x + a.width / 2, a.y + a.height / 2], { timeout: 3000 });
+  await page.waitForTimeout(300);
+  assert.equal((await first.boundingBox()).x, b.x);
+  assert.equal((await second.boundingBox()).x, a.x);
+  console.log('Native collection drag moved the first pattern to the second slot');
+}
 async function test() {
+  if (new URL(url).searchParams.get("DAY_SCRIPT") === "collection-reorder.yaml") return reorder();
   const zones = page.locator('[draggable="true"]');
   await zones.nth(5).waitFor();
   const text = i => zones.nth(i).innerText();

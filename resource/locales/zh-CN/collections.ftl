@@ -11,4 +11,5 @@ patterns_first = 开头
 patterns_last = 末尾
 patterns_tile = 图案 { $n }
 patterns_status = { $count } 个图案 · 已加载 { $live } 个 · 已选 { $chosen } 个
-patterns_hint = 选择图案，然后切换布局或跳到末尾。
+patterns_hint = 选择图案或拖动排序。滚动时组标题会固定在顶部。
+patterns_group = 图案组 { $n }

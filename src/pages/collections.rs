@@ -8,6 +8,36 @@ use std::ops::Range;
 
 const COUNT: usize = 24_000;
 const GAP: f64 = 6.;
+const GROUP: usize = 30;
+const STRIDE: usize = GROUP + 1;
+const GROUPS: usize = COUNT / GROUP;
+
+fn position(i: usize) -> usize {
+    i + i / GROUP + 1
+}
+fn pattern_index(position: usize) -> usize {
+    position - position / STRIDE - 1
+}
+
+fn sections(mode: usize) -> CollectionSections {
+    let heading = grid_layout().item_length(34.);
+    let grid = grid_layout().columns(Columns::adaptive(108.)).spacing(GAP);
+    let mut sections = section_layout(heading).pin_header().spacing(GAP);
+    for group in 0..GROUPS {
+        let header = group * STRIDE;
+        if header > 0 {
+            sections = sections.starting_at(header, heading).pin_header();
+        }
+        sections = match mode {
+            1 => sections.starting_at(header + 1, Mosaic),
+            2 => sections
+                .starting_at(header + 1, Mosaic)
+                .starting_at(header + 7, grid),
+            _ => sections.starting_at(header + 1, grid),
+        };
+    }
+    sections
+}
 
 /// Three tiles per group. The large tile alternates sides. Compute the
 /// intersecting groups directly even when jumping to the final screen.
@@ -52,7 +82,12 @@ impl CollectionLayout for Mosaic {
             .collect()
     }
 }
-fn pattern(item: ItemSlot<usize, usize>, selected: Signal<Vec<usize>>) -> impl Piece {
+fn pattern(
+    item: ItemSlot<usize, usize>,
+    selected: Signal<Vec<usize>>,
+    hover: Signal<Option<usize>>,
+    order: Signal<Vec<usize>>,
+) -> impl Piece {
     canvas(move |draw: &mut Draw, size: Size| {
         let i = item.get();
         let colors = [INK, AMBER, TEAL, AZURE, VIOLET, CORAL, SKY];
@@ -89,6 +124,15 @@ fn pattern(item: ItemSlot<usize, usize>, selected: Signal<Vec<usize>>) -> impl P
                 );
             }
         }
+        if hover
+            .get()
+            .is_some_and(|at| order.with(|ids| ids[pattern_index(at)] == i))
+        {
+            draw.fill(
+                Shape::RoundedRect(Rect::new(0., 0., d, d), 8.),
+                Color::rgba(1., 1., 1., 0.45),
+            );
+        }
         if selected.with(|v| v.contains(&i)) {
             draw.fill(
                 Shape::Ellipse(Rect::new(d - 31., 5., 26., 26.)),
@@ -107,6 +151,9 @@ fn pattern(item: ItemSlot<usize, usize>, selected: Signal<Vec<usize>>) -> impl P
 }
 pub(crate) fn collections_page() -> AnyPiece {
     let layout = Signal::new(0_usize);
+    let order = Signal::new((0..COUNT).collect::<Vec<_>>());
+    let hover = Signal::new(None);
+
     let selected = Signal::new(Vec::<usize>::new());
     let target = Signal::new(None);
     let viewport = Signal::new(CollectionViewport::default());
@@ -129,7 +176,7 @@ pub(crate) fn collections_page() -> AnyPiece {
                 .action(move || target.set(Some(CollectionTarget::new(0))))
                 .id(day::id!(patterns_first)),
             button(crate::res::str::patterns_last())
-                .action(move || target.set(Some(CollectionTarget::new(COUNT - 1))))
+                .action(move || target.set(Some(CollectionTarget::new(position(COUNT - 1)))))
                 .id(day::id!(patterns_last)),
         ))
         .spacing(Space::S),
@@ -144,33 +191,72 @@ pub(crate) fn collections_page() -> AnyPiece {
         .font(Font::Footnote)
         .tabular()
         .id(day::id!(patterns_status)),
-        collection(indexed_items(|| COUNT, |i| i, |i| *i), move |item| {
-            pattern(item, selected)
-        })
+        collection(
+            indexed_items(
+                move || order.with(Vec::len) + GROUPS,
+                move |i| {
+                    if i.is_multiple_of(STRIDE) {
+                        COUNT + i / STRIDE
+                    } else {
+                        order.with_untracked(|ids| ids[pattern_index(i)])
+                    }
+                },
+                |i| *i,
+            ),
+            move |item| {
+                if item.get() >= COUNT {
+                    row((
+                        label(move || {
+                            crate::res::str::patterns_group((item.get() - COUNT + 1).to_string())
+                                .format()
+                        })
+                        .font(Font::Headline)
+                        .a11y(|a| a.role(Role::Heading(2))),
+                        spacer(),
+                    ))
+                    .padding(Space::S)
+                    .grow(Dimension::Both)
+                    .background(Ink::system(SystemColor::Background))
+                    .id_of(move || day::id!(pattern_group, item.get() - COUNT))
+                    .any()
+                } else {
+                    pattern(item, selected, hover, order).any()
+                }
+            },
+        )
+        .template(|i| u64::from(i.is_multiple_of(STRIDE)))
         .multi_selection(selected)
         .viewport(viewport)
         .scroll_to_item(target)
-        .layout_by(move || {
-            let tiles = grid_layout().columns(Columns::adaptive(108.)).spacing(GAP);
-            match layout.get() {
-                1 => Box::new(Mosaic),
-                2 => {
-                    let mut sections = section_layout(Mosaic).spacing(GAP);
-                    for start in (6..COUNT).step_by(30) {
-                        sections = sections.starting_at(start, tiles);
-                        if start + 24 < COUNT {
-                            sections = sections.starting_at(start + 24, Mosaic);
-                        }
-                    }
-                    Box::new(sections)
-                }
-                _ => Box::new(tiles),
-            }
+        .reorder_hover(hover)
+        .on_reorder(move |from, to| {
+            order.update(|ids| {
+                let moved = ids.remove(pattern_index(from));
+                ids.insert(pattern_index(to), moved);
+            });
         })
+        .locate(move |id| {
+            order.with_untracked(|ids| ids.iter().position(|i| i == id).map(position))
+        })
+        .layout_by(move || Box::new(sections(layout.get())))
+        .animate_layout(210)
         .grow(Dimension::Both),
     ))
     .spacing(Space::S)
     .padding(Space::M)
     .grow(Dimension::Both)
     .any()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn headers_do_not_count_as_patterns() {
+        for i in 0..COUNT {
+            assert_eq!(pattern_index(position(i)), i);
+            assert!(!position(i).is_multiple_of(STRIDE));
+        }
+        assert_eq!(position(COUNT - 1), COUNT + GROUPS - 1);
+    }
 }

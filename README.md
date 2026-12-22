@@ -88,7 +88,10 @@ platform cannot run stays, with a note.
   independently (no inter-ball collisions), and frame requests stop when they settle.
 - **Collections.** Select tiles in a library of 24,000 generated patterns. Switch between
   Grid, Mosaic and Mixed to compare an adaptive grid, a custom layout and a series of sections.
-  Jump to either end and watch the count of live cells. The [walkthrough](dayscript/collections.yaml)
+  Each set of 30 has a pinned heading. Drag a tile onto another to change the order
+  for this session. Selection follows the pattern. To exercise a native Chromium
+  drag, run `DAY_WEB_DRIVER="node $PWD/tests/drag-drop-web.mjs" day launch -t web-dom --script dayscript/collection-reorder.yaml`
+  with Playwright installed. Jump to either end and watch the count of live cells. The [walkthrough](dayscript/collections.yaml)
   runs all three layouts. This page needs the collection API in the sibling Day checkout until
   that API is published.
 - **List, Feeds, Tree, Tabs, Pager, Stack, Refresh.** The native recycling list and outline, a

@@ -6,6 +6,7 @@ flow:
   - navigate: { route: collections }
   - assert_route: { route: collections }
   - wait_for: { id: "pattern:0" }
+  - assert_visible: { id: "pattern_group:0" }
   - tap: { id: "pattern:0" }
   - pause: { secs: 0.5 }
   - screenshot: collections-grid
@@ -16,6 +17,7 @@ flow:
   - tap: { id: patterns_last }
   - wait_for: { id: "pattern:23999" }
   - assert_missing: { id: "pattern:0" }
+  - assert_visible: { id: "pattern_group:799" }
   - tap: { id: "pattern:23999" }
   - pause: { secs: 0.5 }
   - screenshot: collections-end

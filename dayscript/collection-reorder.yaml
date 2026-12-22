@@ -1,0 +1,9 @@
+# Use tests/drag-drop-web.mjs as DAY_WEB_DRIVER for real browser input.
+name: collection-reorder
+on_failure: stop
+flow:
+  - wait_for: { id: nav }
+  - navigate: { route: collections }
+  - wait_for: { id: "pattern:0" }
+  - wait_for: { id: "pattern:1" }
+  - screenshot: collections-reordered

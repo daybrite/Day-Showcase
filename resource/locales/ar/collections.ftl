@@ -11,4 +11,5 @@ patterns_first = البداية
 patterns_last = النهاية
 patterns_tile = النمط { $n }
 patterns_status = الأنماط { $count } · المحمّلة { $live } · المحدّدة { $chosen }
-patterns_hint = حدّد أنماطًا ثم غيّر التخطيط أو انتقل إلى النهاية.
+patterns_hint = حدّد الأنماط أو اسحبها لترتيبها. يبقى عنوان المجموعة ظاهرًا عند التمرير.
+patterns_group = المجموعة { $n }

@@ -11,4 +11,5 @@ patterns_first = First
 patterns_last = Last
 patterns_tile = Pattern { $n }
 patterns_status = { $count } patterns · { $live } loaded · { $chosen } selected
-patterns_hint = Select patterns, then change the layout or jump to the end.
+patterns_hint = Select patterns or drag a tile to reorder. Scroll to see each set’s pinned heading.
+patterns_group = Set { $n }
