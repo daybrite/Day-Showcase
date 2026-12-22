@@ -61,7 +61,7 @@ use `day launch --patch-local ../day -t macos-appkit` until those APIs are publi
 
 More than fifty screens in eight groups, each a working demo of the pieces it names: an overview;
 the controls (a catalogue of every control Day ships, text, text editing, date and time, focus, keyboard);
-layout and grid; navigation and window chrome; data (list, tree, model, query); graphics and
+layout, grid and collections; navigation and window chrome; data (list, tree, model, query); graphics and
 media (canvas, charts, animation, resources, video, Lottie, map, PDF, web view); the platform (device and
 sensors, network and HTTP, notifications and badge, push notifications, speech, sound and
 haptics, files and storage, security); and
@@ -86,6 +86,11 @@ platform cannot run stays, with a note.
   drives fixed-step physics; minimum/maximum/average callback FPS uses a rolling two-second window,
   excludes paused intervals, and starts fresh on each bounce, count change, or Reset. Marbles move
   independently (no inter-ball collisions), and frame requests stop when they settle.
+- **Collections.** Select tiles in a library of 24,000 generated patterns. Switch between
+  Grid, Mosaic and Mixed to compare an adaptive grid, a custom layout and a series of sections.
+  Jump to either end and watch the count of live cells. The [walkthrough](dayscript/collections.yaml)
+  runs all three layouts. This page needs the collection API in the sibling Day checkout until
+  that API is published.
 - **List, Feeds, Tree, Tabs, Pager, Stack, Refresh.** The native recycling list and outline, a
   timeline that follows its newest entry, a list whose rows download pictures, tab, pager and
   stack navigation, a fullscreen cover with half, large and locked sheets, and pull to refresh.

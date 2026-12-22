@@ -641,6 +641,17 @@ flow:
       title: { en: "Grid · spanning", fr: "Grille · fusion de cellules", ar: "الشبكة · الامتداد", zh-CN: "网格 · 跨行列" }
       source: src/pages/grid.rs
 
+  # One viewport and selection shared across three collection layouts.
+  - navigate: { route: collections }
+  - wait_for: { id: "pattern:0" }
+  - tap: { id: "pattern:0" }
+  - select: { id: pattern_layout, index: 2 }
+  - pause: { secs: 0.5, animation: true }
+  - screenshot:
+      name: collections
+      title: { en: "Collections", fr: "Collections", ar: "المجموعات", zh-CN: "集合" }
+      source: src/pages/collections.rs
+
   # ---------------------------------------------------------------------------------------------
   # Navigation & chrome
   # ---------------------------------------------------------------------------------------------

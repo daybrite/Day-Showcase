@@ -1,0 +1,28 @@
+name: collections
+description: Exercise keyed selection, a custom mosaic, and a distant scroll.
+on_failure: stop
+flow:
+  - wait_for: { id: nav }
+  - navigate: { route: collections }
+  - assert_route: { route: collections }
+  - wait_for: { id: "pattern:0" }
+  - tap: { id: "pattern:0" }
+  - pause: { secs: 0.5 }
+  - screenshot: collections-grid
+  - select: { id: pattern_layout, index: 1 }
+  - wait_for: { id: "pattern:0" }
+  - pause: { secs: 0.5 }
+  - screenshot: collections-mosaic
+  - tap: { id: patterns_last }
+  - wait_for: { id: "pattern:23999" }
+  - assert_missing: { id: "pattern:0" }
+  - tap: { id: "pattern:23999" }
+  - pause: { secs: 0.5 }
+  - screenshot: collections-end
+  - select: { id: pattern_layout, index: 2 }
+  - wait_for: { id: "pattern:23999" }
+  - tap: { id: patterns_first }
+  - wait_for: { id: "pattern:0" }
+  - assert_missing: { id: "pattern:23999" }
+  - pause: { secs: 0.5 }
+  - screenshot: collections-mixed
