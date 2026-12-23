@@ -1,3 +1,12 @@
+# Its own workspace root, which is what `day new app` generates too. Without this, cloning the app
+# into a directory that is itself a cargo workspace (daybrite/day's CI checks it out inside the
+# framework checkout) makes cargo walk up, find that workspace, and refuse to build a package the
+# workspace does not list as a member.
+[workspace]
+
+[workspace.package]
+version = "0.8.3"
+
 [package]
 name = "day-showcase"
 version.workspace = true
@@ -187,12 +196,6 @@ moxcms = { opt-level = 2 }
 pxfm = { opt-level = 2 }
 zlib-rs = { opt-level = 2 }
 
-# Its own workspace root, which is what `day new app` generates too. Without this, cloning the app
-# into a directory that is itself a cargo workspace (daybrite/day's CI checks it out inside the
-# framework checkout) makes cargo walk up, find that workspace, and refuse to build a package the
-# workspace does not list as a member.
-[workspace]
-
 [package.metadata.day.android]
 java = ["platform/android/java"]
 
@@ -225,6 +228,3 @@ day-persistence = "0.*"
 # The Sign-in page's demo provider is a loopback HTTP server inside the app, which a browser page
 # cannot run; the web build signs in to a provider you name instead.
 day-part-auth = { version = "0.*", features = ["demo-provider"] }
-
-[workspace.package]
-version = "0.8.3"
