@@ -15,39 +15,6 @@ fn page_task(future: impl std::future::Future<Output = ()> + 'static) -> day::Ta
     handle
 }
 
-#[cfg(test)]
-mod task_tests {
-    use super::*;
-    use std::cell::Cell;
-
-    #[test]
-    fn leaving_the_scope_cancels_pending_work() {
-        struct PendingWork(Rc<Cell<bool>>);
-        impl Drop for PendingWork {
-            fn drop(&mut self) {
-                self.0.set(true);
-            }
-        }
-        let dropped = Rc::new(Cell::new(false));
-        let scope = Scope::child();
-        let handle = scope.enter(|| {
-            let work = PendingWork(dropped.clone());
-            let signal = Signal::new(true);
-            page_task(async move {
-                let _work = work;
-                assert!(signal.get_untracked());
-                std::future::pending::<()>().await;
-                // This would panic after navigation if the task could resume.
-                assert!(signal.get_untracked());
-            })
-        });
-        assert!(!handle.is_finished());
-        scope.dispose();
-        assert!(handle.is_finished());
-        assert!(dropped.get());
-    }
-}
-
 fn base_url() -> String {
     #[cfg(not(target_arch = "wasm32"))]
     {
@@ -711,4 +678,37 @@ fn statistics_section(st: Model) -> impl Piece {
             }),
         ),
     )
+}
+
+#[cfg(test)]
+mod task_tests {
+    use super::*;
+    use std::cell::Cell;
+
+    #[test]
+    fn leaving_the_scope_cancels_pending_work() {
+        struct PendingWork(Rc<Cell<bool>>);
+        impl Drop for PendingWork {
+            fn drop(&mut self) {
+                self.0.set(true);
+            }
+        }
+        let dropped = Rc::new(Cell::new(false));
+        let scope = Scope::child();
+        let handle = scope.enter(|| {
+            let work = PendingWork(dropped.clone());
+            let signal = Signal::new(true);
+            page_task(async move {
+                let _work = work;
+                assert!(signal.get_untracked());
+                std::future::pending::<()>().await;
+                // This would panic after navigation if the task could resume.
+                assert!(signal.get_untracked());
+            })
+        });
+        assert!(!handle.is_finished());
+        scope.dispose();
+        assert!(handle.is_finished());
+        assert!(dropped.get());
+    }
 }
